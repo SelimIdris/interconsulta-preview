@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Das Zeichen – Interconsulta Audit AG</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html { background: var(--ivory); -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; color: var(--navy); background: var(--ivory); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: min(100% - 2 * var(--margin), 1200px); margin-inline: auto; }
+    .serif { font-family: var(--font-serif); font-weight: 400; font-variation-settings: 'opsz' 48; }
+    .muted { color: var(--muted-light); }
+    .kicker { display: flex; align-items: center; gap: 0.7rem; font-size: 0.84rem; color: var(--muted-light); }
+    .kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--peacock); }
+    [data-theme] { background: var(--bg); color: var(--fg); }
+    [data-theme='forest'] .muted { color: color-mix(in srgb, var(--ivory) 72%, var(--navy)); }
+
+    .mark { display: block; overflow: visible; height: auto; }
+    .mark__type { fill: var(--mark-line, var(--navy)); }
+    .mark__rule { fill: var(--mark-eye, var(--peacock)); transform-box: fill-box; transform-origin: left center; }
+    .lockup { display: inline-flex; align-items: center; gap: 0.85em; }
+    .lockup .mark { height: 2.7em; width: auto; }
+    .lockup__type { display: grid; line-height: 1; }
+    .lockup__name { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; font-variation-settings: 'opsz' 18; }
+    .lockup__suffix { margin-top: 0.45em; font-size: 0.55em; font-weight: 500; letter-spacing: 0.42em; text-transform: uppercase; opacity: 0.72; }
+    .lockup--stacked { flex-direction: column; gap: 1.2em; text-align: center; }
+    .lockup--stacked .mark { height: 4.6em; }
+    .lockup--stacked .lockup__suffix { margin-right: -0.42em; }
+
+    .top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.4rem; }
+    .top a { font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+    .top a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+    .intro { min-height: calc(100svh - 5rem); display: grid; align-content: center; justify-items: center; gap: 3.2rem; padding-block: 3rem 6rem; text-align: center; }
+    .intro .mark { height: min(42vh, 22rem); width: auto; }
+    .intro h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); line-height: 1.08; letter-spacing: -0.02em; }
+    .intro p { max-width: 36ch; margin-inline: auto; margin-top: 1rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .intro .mark__type { opacity: 0; translate: 0 90px; animation: rise 1.3s cubic-bezier(0.23, 1, 0.32, 1) 0.2s forwards; }
+      .intro .mark__rule { scale: 0 1; animation: draw 1s cubic-bezier(0.77, 0, 0.175, 1) 1.1s forwards; }
+      .intro .mark__rule--2 { animation-delay: 1.35s; }
+    }
+    @keyframes rise { to { opacity: 1; translate: 0 0; } }
+    @keyframes draw { to { scale: 1 1; } }
+
+    section { padding-block: clamp(5rem, 10vw, 8.5rem); }
+    .split { display: grid; gap: 3.5rem; }
+    @media (min-width: 900px) { .split { grid-template-columns: 6fr 6fr; gap: 6vw; align-items: center; } }
+    h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin-top: 1.2rem; }
+    .body { margin-top: 1.4rem; max-width: 46ch; }
+
+    .ideas { list-style: none; padding: 0; margin-top: 3rem; border-top: 1px solid var(--rule-light); }
+    .ideas li { display: grid; grid-template-columns: 6rem 1fr; gap: 1.8rem; align-items: center; padding-block: 1.8rem; border-bottom: 1px solid var(--rule-light); }
+    .ideas svg { width: 6rem; }
+    .ideas h3 { font-size: 1.3rem; line-height: 1.2; }
+    .ideas p { margin-top: 0.3rem; color: var(--muted-light); max-width: 56ch; }
+    .i-line { fill: color-mix(in srgb, var(--navy) 35%, transparent); }
+    .i-rule { fill: var(--peacock); }
+    .i-tick { fill: color-mix(in srgb, var(--navy) 45%, transparent); }
+
+    /* Bilanz-Beispiel */
+    .sheet { background: #fbfaf7; border-radius: 3px; padding: clamp(1.8rem, 4vw, 3rem); box-shadow: 0 1px 2px rgb(28 51 38 / 0.08), 0 24px 50px -24px rgb(28 51 38 / 0.35); font-variant-numeric: tabular-nums; }
+    .sheet__head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted-light); padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule-light); }
+    .sheet__row { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.1rem); }
+    .sheet__row span:last-child { text-align: right; }
+    .sheet__total { margin-top: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--navy); font-weight: 500; }
+    .sheet__total span:last-child { position: relative; padding-bottom: 0.55rem; }
+    .sheet__total span:last-child::after { content: ''; position: absolute; left: -0.4rem; right: 0; bottom: 0; height: 7px; border-block: 2px solid var(--peacock); transform-origin: left; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sheet__total span:last-child::after { transform: scaleX(0); transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1) 0.3s; }
+      .sheet.is-in .sheet__total span:last-child::after { transform: none; }
+    }
+    .sheet__note { margin-top: 1.4rem; font-size: 0.8rem; color: var(--muted-light); }
+    .arrow { display: flex; align-items: center; gap: 1.2rem; margin-top: 2.4rem; font-size: 0.9rem; color: var(--muted-light); }
+    .arrow .mark { height: 4.2rem; width: auto; }
+
+    .grid { display: grid; gap: 1.25rem; margin-top: 3rem; }
+    @media (min-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } .grid .wide { grid-column: 1 / -1; } }
+    .tile { min-height: 18rem; display: grid; place-items: center; padding: 3rem 2rem; border-radius: 4px; font-size: clamp(1rem, 0.8rem + 1vw, 1.45rem); }
+    .tile.wide { min-height: 22rem; font-size: clamp(1.1rem, 0.7rem + 1.8vw, 2.2rem); }
+    .tile--paper { background: var(--ivory); border: 1px solid var(--rule-light); }
+    .tile--stone { background: var(--stone); }
+    .tile--forest { background: var(--navy); color: var(--ivory); --mark-line: var(--ivory); --mark-eye: var(--copper-light); }
+    .tile--copper { background: var(--peacock); color: var(--ivory); --mark-line: var(--ivory); --mark-eye: var(--navy); }
+    .tile .solo { height: 9rem; width: auto; }
+    .cap { margin-top: 0.8rem; font-size: 0.84rem; color: var(--muted-light); }
+
+    .sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; padding: 3rem 2rem; border: 1px solid var(--rule-light); border-radius: 4px; }
+    .sizes figure { display: grid; gap: 0.8rem; justify-items: start; }
+    .sizes figcaption { font-size: 0.8rem; color: var(--muted-light); }
+
+    .apps { display: grid; gap: 2.5rem; margin-top: 3rem; }
+    @media (min-width: 900px) { .apps { grid-template-columns: 7fr 5fr; align-items: start; } }
+    .desk { background: var(--stone); border-radius: 4px; padding: clamp(2rem, 5vw, 4rem); display: grid; gap: 1.6rem; justify-items: center; }
+    .card { width: min(100%, 23rem); aspect-ratio: 85 / 55; border-radius: 3px; box-shadow: 0 1px 2px rgb(28 51 38 / 0.08), 0 18px 40px -18px rgb(28 51 38 / 0.35); }
+    .card--front { background: var(--navy); display: grid; place-items: center; --mark-line: var(--ivory); --mark-eye: var(--copper-light); }
+    .card--front .mark { height: 42%; width: auto; }
+    .card--back { background: #fbfaf7; padding: 7% 8%; display: grid; grid-template-rows: auto 1fr auto; font-size: clamp(0.62rem, 1.9vw, 0.8rem); line-height: 1.5; transform: rotate(-2deg); }
+    .card--back .lockup { font-size: 0.95em; }
+    .card__name { font-family: var(--font-serif); font-size: 1.45em; }
+    .card__role { color: var(--muted-light); }
+    .card__foot { display: flex; justify-content: space-between; gap: 0.8em; white-space: nowrap; font-size: 0.86em; margin-top: 0.9em; padding-top: 0.7em; border-top: 1px solid var(--rule-light); color: var(--muted-light); }
+    .report { background: #fbfaf7; aspect-ratio: 210 / 297; border-radius: 2px; padding: 12% 11%; display: grid; grid-template-rows: auto 1fr auto; box-shadow: 0 1px 2px rgb(28 51 38 / 0.08), 0 24px 50px -24px rgb(28 51 38 / 0.4); }
+    .report .lockup { font-size: clamp(0.6rem, 1.3vw, 0.85rem); }
+    .report__title { font-family: var(--font-serif); font-size: clamp(1.3rem, 0.9rem + 1.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.01em; padding-bottom: 0.8rem; border-bottom: 6px double var(--peacock); display: inline-block; }
+    .report__sub { margin-top: 0.8rem; font-size: 0.82rem; color: var(--muted-light); }
+    .tab { margin-top: 2.5rem; background: #e9e5dc; border-radius: 10px 10px 0 0; padding: 0.55rem 0.9rem 0; display: flex; }
+    .tab span { display: inline-flex; align-items: center; gap: 0.55rem; background: var(--ivory); border-radius: 8px 8px 0 0; padding: 0.55rem 1rem; font-size: 0.8rem; }
+    .tab img { width: 16px; height: 16px; }
+
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin-top: 3rem; }
+    .sw { border-radius: 4px; padding: 6rem 1.2rem 1.2rem; font-size: 0.84rem; line-height: 1.45; }
+    .sw strong { display: block; font-weight: 500; font-size: 0.95rem; }
+
+    .closing { text-align: center; }
+    .closing .mark { height: 6rem; width: auto; margin: 0 auto 2rem; }
+    .closing p { max-width: 40ch; margin: 1.2rem auto 0; }
+    .closing a.btn { display: inline-flex; margin-top: 2.2rem; padding: 0.95rem 1.6rem; border-radius: 999px; background: var(--ivory); color: var(--navy); text-decoration: none; font-weight: 500; font-size: 0.92rem; }
+    .closing a.btn:hover { background: var(--copper-light); }
+    .apps > div, .split > *, .grid > * { min-width: 0; }
+    .desk { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 520px) { .card__foot { white-space: normal; flex-direction: column; gap: 0.1em; } .arrow { flex-wrap: wrap; } }
+    footer { padding-block: 2rem 3rem; font-size: 0.84rem; color: var(--muted-light); text-align: center; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><symbol id="m" viewBox="0 0 1372 1865"><g class="mark__type" transform="translate(0 1500) scale(1 -1)"><path transform="translate(-49 0)" d="M268 1202Q205 1202 168.5 1245.0Q132 1288 132 1341Q132 1394 168.5 1432.5Q205 1471 268 1471Q331 1471 365.5 1432.5Q400 1394 400 1341Q400 1288 365.5 1245.0Q331 1202 268 1202ZM376 1055V860V57L519 27V0H49V27L192 57V856Q181 863 159.0 877.0Q137 891 108.5 909.0Q80 927 49 946V964L372 1055Z"/><path transform="translate(464 0)" d="M599 1044Q695 1044 756.5 1024.0Q818 1004 847.0 971.0Q876 938 876 899Q876 868 863.5 845.0Q851 822 828.5 810.0Q806 798 774 798Q766 798 749.0 817.5Q732 837 707.5 865.5Q683 894 652.0 923.0Q621 952 586.0 971.5Q551 991 513 991Q440 991 384.0 949.0Q328 907 296.5 819.5Q265 732 265 595Q265 428 305.0 323.5Q345 219 423.0 171.0Q501 123 616 123Q696 123 770.0 156.5Q844 190 893 258L908 247Q849 148 788.5 89.5Q728 31 662.0 5.5Q596 -20 518 -20Q393 -20 292.5 38.5Q192 97 133.5 211.5Q75 326 75 494Q75 614 114.0 714.5Q153 815 224.0 889.0Q295 963 390.5 1003.5Q486 1044 599 1044Z"/></g><rect class="mark__rule mark__rule--1" x="0" y="1675" width="1372" height="62"/><rect class="mark__rule mark__rule--2" x="0" y="1803" width="1372" height="62"/></symbol></defs>
+  </svg>
+
+  <header class="wrap top">
+    <span class="lockup" style="font-size:0.95rem"><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span>
+    <a href="../">← Zur Website</a>
+  </header>
+
+  <main>
+    <div class="wrap intro">
+      <svg class="mark" viewBox="0 0 1372 1865" role="img" aria-label="Das Zeichen von Interconsulta: die Buchstaben ic über einem doppelten Strich"><g class="mark__type" transform="translate(0 1500) scale(1 -1)"><path transform="translate(-49 0)" d="M268 1202Q205 1202 168.5 1245.0Q132 1288 132 1341Q132 1394 168.5 1432.5Q205 1471 268 1471Q331 1471 365.5 1432.5Q400 1394 400 1341Q400 1288 365.5 1245.0Q331 1202 268 1202ZM376 1055V860V57L519 27V0H49V27L192 57V856Q181 863 159.0 877.0Q137 891 108.5 909.0Q80 927 49 946V964L372 1055Z"/><path transform="translate(464 0)" d="M599 1044Q695 1044 756.5 1024.0Q818 1004 847.0 971.0Q876 938 876 899Q876 868 863.5 845.0Q851 822 828.5 810.0Q806 798 774 798Q766 798 749.0 817.5Q732 837 707.5 865.5Q683 894 652.0 923.0Q621 952 586.0 971.5Q551 991 513 991Q440 991 384.0 949.0Q328 907 296.5 819.5Q265 732 265 595Q265 428 305.0 323.5Q345 219 423.0 171.0Q501 123 616 123Q696 123 770.0 156.5Q844 190 893 258L908 247Q849 148 788.5 89.5Q728 31 662.0 5.5Q596 -20 518 -20Q393 -20 292.5 38.5Q192 97 133.5 211.5Q75 326 75 494Q75 614 114.0 714.5Q153 815 224.0 889.0Q295 963 390.5 1003.5Q486 1044 599 1044Z"/></g><rect class="mark__rule mark__rule--1" x="0" y="1675" width="1372" height="62"/><rect class="mark__rule mark__rule--2" x="0" y="1803" width="1372" height="62"/></svg>
+      <div>
+        <p class="kicker" style="justify-content:center">Das neue Zeichen</p>
+        <h1 class="serif" style="margin-top:1.2rem">Zwei Buchstaben, zwei Striche.<br>Unterm Strich: Klarheit.</h1>
+        <p class="muted">Ein Zeichen, das aus der Sprache der Buchhaltung kommt und sofort sagt, was Interconsulta tut.</p>
+      </div>
+    </div>
+
+    <section data-theme="sand">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">01 Die Herkunft</p>
+          <h2 class="serif">Der Strich, den jede Bilanz kennt.</h2>
+          <p class="body">In jeder Jahresrechnung steht er: der doppelte Strich unter der Schlusssumme. Er sagt: Hier ist gerechnet, geprüft und abgeschlossen.</p>
+          <p class="body muted">Wir haben ihn aus der Bilanz genommen und unter unseren Namen gesetzt. Für Fachleute ist er sofort vertraut, für alle anderen ein ruhiges, klares Bild.</p>
+          <div class="arrow"><span>Aus der Bilanz</span><span aria-hidden="true">→</span><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg><span>ins Zeichen</span></div>
+        </div>
+        <div class="sheet" data-io>
+          <div class="sheet__head"><span>Beispiel</span><span>CHF</span></div>
+          <div class="sheet__row"><span>Flüssige Mittel</span><span>412’860.15</span></div>
+          <div class="sheet__row"><span>Forderungen</span><span>1’284’300.00</span></div>
+          <div class="sheet__row"><span>Vorräte</span><span>655’020.00</span></div>
+          <div class="sheet__row sheet__total"><span>Total</span><span>2’352’180.15</span></div>
+          <p class="sheet__note">Illustration, keine echten Kundendaten.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-theme="light">
+      <div class="wrap">
+        <p class="kicker">02 Die Idee</p>
+        <h2 class="serif">Drei Gedanken in einer Form.</h2>
+        <ul class="ideas">
+          <li>
+            <svg viewBox="0 0 120 72" aria-hidden="true"><rect class="i-line" x="38" y="8" width="70" height="3"/><rect class="i-line" x="58" y="22" width="50" height="3"/><rect class="i-line" x="48" y="36" width="60" height="3"/><rect class="i-rule" x="12" y="56" width="96" height="3.4"/><rect class="i-rule" x="12" y="64" width="96" height="3.4"/></svg>
+            <div><h3 class="serif">Unterm Strich zählt Klarheit</h3><p>Der Doppelstrich steht für das Ergebnis unserer Arbeit: geprüft, vollständig, abgeschlossen. Und er erinnert an die Redewendung, die jeder kennt.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 72" aria-hidden="true"><rect class="i-rule" x="12" y="30" width="96" height="3.4"/><rect class="i-rule" x="12" y="46" width="96" height="3.4"/><rect class="i-tick" x="10" y="22" width="1.6" height="34"/><rect class="i-tick" x="108.4" y="22" width="1.6" height="34"/></svg>
+            <div><h3 class="serif">Zwei Striche, gleich lang</h3><p>Soll und Haben, Sie und wir: zwei Seiten, gleich gewichtet. So lebt auch der Leitsatz «Auf Augenhöhe» im Zeichen weiter.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 72" aria-hidden="true"><svg x="36" y="2" width="48" height="66" viewBox="0 0 1372 1865"><use href="#m"/></svg></svg>
+            <div><h3 class="serif">Klein geschrieben, gross gemeint</h3><p>Die Kleinbuchstaben ic stehen für Interconsulta: nahbar statt abgehoben, gesetzt in derselben Schrift wie die ganze Website.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-theme="light" style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">03 Zeichen und Name</p>
+        <h2 class="serif">Ruhig, beständig, ohne Mode.</h2>
+        <p class="body">Neben dem Zeichen steht der Name in gesperrten Grossbuchstaben der Hausschrift. Eine Schrift, zwei Farben, kein Effekt.</p>
+        <div class="grid">
+          <div class="tile tile--paper wide"><span class="lockup"><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span></div>
+          <div class="tile tile--forest"><span class="lockup lockup--stacked"><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span></div>
+          <div class="tile tile--stone"><span class="lockup lockup--stacked"><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span></div>
+          <div class="tile tile--copper"><svg class="mark solo" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg></div>
+          <div class="tile tile--paper"><svg class="mark solo" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg></div>
+        </div>
+        <div class="sizes" aria-label="Das Zeichen in verschiedenen Grössen">
+          <figure><svg class="mark" viewBox="0 0 1372 1865" style="height:120px;width:auto" aria-hidden="true"><use href="#m"/></svg><figcaption>120 px</figcaption></figure>
+          <figure><svg class="mark" viewBox="0 0 1372 1865" style="height:64px;width:auto" aria-hidden="true"><use href="#m"/></svg><figcaption>64 px</figcaption></figure>
+          <figure><svg class="mark" viewBox="0 0 1372 1865" style="height:36px;width:auto" aria-hidden="true"><use href="#m"/></svg><figcaption>36 px</figcaption></figure>
+          <figure><img src="../assets/favicon.svg" width="32" height="32" alt=""><figcaption>App-Symbol</figcaption></figure>
+          <figure><img src="../assets/favicon.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+        </div>
+        <p class="cap">Zwei Buchstaben und zwei Striche: bis zur kleinsten Grösse lesbar.</p>
+      </div>
+    </section>
+
+    <section data-theme="light" style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">04 Im Alltag</p>
+        <h2 class="serif">Vom Briefkopf bis zum Browser.</h2>
+        <div class="apps">
+          <div>
+            <div class="desk">
+              <div class="card card--front"><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg></div>
+              <div class="card card--back">
+                <span class="lockup"><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span>
+                <div style="align-self:end"><p class="card__name">Claudio Piubel</p><p class="card__role">Inhaber</p></div>
+                <div class="card__foot"><span>Waaggasse 5, 8001 Zürich</span><span>+41 44 360 30 43</span></div>
+              </div>
+            </div>
+            <p class="cap">Visitenkarte: vorne nur das Zeichen, hinten der Name.</p>
+            <div class="tab" aria-hidden="true"><span><img src="../assets/favicon.svg" alt="">Interconsulta Audit AG</span></div>
+            <p class="cap">Im Browser-Tab.</p>
+          </div>
+          <div>
+            <div class="report">
+              <span class="lockup"><svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span>
+              <div style="align-self:end">
+                <p class="report__title">Bericht der Revisionsstelle</p>
+                <p class="report__sub">zur Jahresrechnung 2026</p>
+              </div>
+              <span></span>
+            </div>
+            <p class="cap">Deckblatt eines Revisionsberichts: der Doppelstrich als wiederkehrendes Element. Muster, keine echten Kundendaten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-theme="sand">
+      <div class="wrap">
+        <p class="kicker">05 Farben</p>
+        <h2 class="serif">Vier Farben. Mehr braucht es nicht.</h2>
+        <div class="swatches">
+          <div class="sw" style="background:var(--navy);color:var(--ivory)"><strong>Waldgrün</strong>#1C3326<br>Buchstaben, Schrift</div>
+          <div class="sw" style="background:var(--peacock);color:var(--ivory)"><strong>Kupfer</strong>#A85D1C<br>Der Doppelstrich, Akzente</div>
+          <div class="sw" style="background:var(--stone)"><strong>Stein</strong>#E6E1D7<br>Flächen</div>
+          <div class="sw" style="background:var(--ivory);border:1px solid var(--rule-light)"><strong>Papier</strong>#F8F6F1<br>Grund</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" data-theme="forest">
+      <div class="wrap" style="--mark-line: var(--ivory); --mark-eye: var(--copper-light)">
+        <svg class="mark" viewBox="0 0 1372 1865" aria-hidden="true"><use href="#m"/></svg>
+        <h2 class="serif">Unterm Strich: Auf Augenhöhe. Mit Weitblick.</h2>
+        <p class="muted">Der Leitsatz bleibt. Das Zeichen setzt den Schlussstrich darunter.</p>
+        <a class="btn" href="../">Zur Website, Version 9</a>
+      </div>
+    </section>
+  </main>
+  <footer>Entwurf · Prototyp, nicht veröffentlicht</footer>
+  <script>
+    (function () {
+      var el = document.querySelector('[data-io]');
+      if (!el) return;
+      if (!('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+      new IntersectionObserver(function (es, io) {
+        es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } });
+      }, { threshold: 0.5 }).observe(el);
+    })();
+  </script>
+</body>
+</html>
