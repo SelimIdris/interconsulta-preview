@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interconsulta Audit AG – Prototyp Version 7</title>
+  <meta name="description" content="Interconsulta Audit AG: Revision, Unternehmensberatung und Rechnungswesen in Zürich. Auf Augenhöhe. Mit Weitblick.">
+  <!-- Prototyp: nicht indexieren -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Vor dem ersten Rendern: Sprache, Bewegung, Intro festlegen (kein Flackern)
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = localStorage.getItem('ic-lang');
+        var l = (q === 'de' || q === 'en') ? q : (s === 'de' || s === 'en') ? s : 'de';
+        d.lang = l === 'en' ? 'en' : 'de-CH';
+        d.dataset.lang = l;
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!calm) d.classList.add('motion-ok');
+        // Intro nur beim ersten Besuch pro Sitzung und ohne Deep-Link
+        if (!calm && !location.hash && !sessionStorage.getItem('ic-intro')) d.classList.add('intro-run');
+      } catch (e) { d.dataset.lang = 'de'; }
+    })();
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-t="ui.skip">Zum Inhalt springen</a>
+
+  <!-- Intro (dekorativ, ca. 1.5 s, nur beim ersten Besuch) -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__mark">
+      <svg class="mark mark--intro" viewBox="0 0 44 28" aria-hidden="true" focusable="false"><circle class="mark__c mark__c--l" cx="16" cy="14" r="12" pathLength="100"/><circle class="mark__c mark__c--r" cx="28" cy="14" r="12" pathLength="100"/><path class="mark__eye" d="M22 3.608A12 12 0 0 1 22 24.392A12 12 0 0 1 22 3.608Z"/></svg>
+      <span class="intro__suffix">Interconsulta Audit AG</span>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" data-theme="light" data-state="top">
+    <div class="site-header__inner">
+      <a class="wordmark" href="#home" data-t-attr="aria-label:ui.homeLink">
+        <span class="lockup"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true" focusable="false"><circle class="mark__c mark__c--l" cx="16" cy="14" r="12" pathLength="100"/><circle class="mark__c mark__c--r" cx="28" cy="14" r="12" pathLength="100"/><path class="mark__eye" d="M22 3.608A12 12 0 0 1 22 24.392A12 12 0 0 1 22 3.608Z"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span>
+      </a>
+
+      <nav class="site-nav" data-t-attr="aria-label:ui.mainNav">
+        <ul class="site-nav__list" data-slot="nav"></ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <div class="lang-switch" role="group" data-t-attr="aria-label:ui.langSwitch">
+          <a class="lang-switch__link" data-lang-link="de" hreflang="de-CH" lang="de-CH" href="?lang=de">DE</a>
+          <a class="lang-switch__link" data-lang-link="en" hreflang="en" lang="en" href="?lang=en">EN</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-t-attr="aria-label:ui.menuLabel">
+          <span class="menu-toggle__text" data-t="ui.menuOpen">Menü</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-theme="dark" hidden>
+    <nav class="menu__nav" data-t-attr="aria-label:ui.mainNav">
+      <ol class="menu__list" data-slot="menu"></ol>
+    </nav>
+    <div class="menu__foot" data-slot="menufoot"></div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" data-section="home" data-theme="light" aria-labelledby="hero-title" data-slot="hero"></section>
+
+    <div class="marquee" data-theme="sand" aria-hidden="true" data-slot="marquee"></div>
+
+    <section class="section services" data-section="services" data-theme="dark" data-slot="services"></section>
+    <section class="section portrait" data-section="portrait" data-theme="light" data-slot="portrait"></section>
+    <section class="section team" data-section="team" data-theme="light" data-slot="team"></section>
+    <section class="section jobs" data-section="jobs" data-theme="sand" data-slot="jobs"></section>
+    <section class="section contact" data-section="contact" data-theme="dark" data-slot="contact"></section>
+  </main>
+
+  <footer class="site-footer" data-theme="forest" data-slot="footer"></footer>
+
+  <button class="to-top" type="button" data-action="to-top" hidden>
+    <span class="to-top__arrow" aria-hidden="true">↑</span>
+    <span class="to-top__label" data-t="ui.backToTop">Nach oben</span>
+  </button>
+
+  <div class="sr-only" role="status" aria-live="polite" data-slot="status"></div>
+
+  <noscript>
+    <div class="noscript">
+      <p><strong>Interconsulta Audit AG</strong>, Waaggasse 5, CH-8001 Zürich</p>
+      <p><a href="tel:+41443603043">+41 44 360 30 43</a> · <a href="mailto:info@interconsulta.ch">info@interconsulta.ch</a></p>
+      <p>Für die vollständige Seite bitte JavaScript aktivieren. Please enable JavaScript to view the full page.</p>
+    </div>
+  </noscript>
+</body>
+</html>
