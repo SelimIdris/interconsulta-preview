@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interconsulta – vier Richtungen (Prototyp Version 12)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%23111%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #111; color: #111; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; }
+img, svg { display: block; }
+:root { --m: clamp(1.25rem, 4vw, 3.5rem); --ease: cubic-bezier(.23, 1, .32, 1); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Auswahl-Leiste ---------- */
+.pick { position: fixed; left: 50%; bottom: max(.9rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; display: flex; gap: .25rem; padding: .3rem; border-radius: 999px; background: rgb(20 20 20 / .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgb(0 0 0 / .25); font: 500 .8rem/1 'Instrument Sans', system-ui, sans-serif; }
+.pick a { display: flex; align-items: center; gap: .45rem; padding: .62rem .9rem; border-radius: 999px; color: #f1ede4; text-decoration: none; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease; }
+.pick a b { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1px solid rgb(241 237 228 / .4); font-weight: 600; font-size: .72rem; }
+.pick a[aria-current='true'] { background: #f1ede4; color: #141414; }
+.pick a[aria-current='true'] b { border-color: #141414; }
+@media (max-width: 760px) { .pick a span { display: none; } .pick a { padding: .5rem; } }
+
+/* ---------- Gemeinsames Gerüst ---------- */
+.prop { position: relative; }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr; overflow: clip; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.4rem var(--m); position: relative; z-index: 2; }
+.bar nav ul { display: flex; gap: clamp(1rem, 2.2vw, 2.2rem); }
+.bar nav a { text-decoration: none; }
+@media (max-width: 860px) { .bar nav { display: none; } }
+.menu { display: none; }
+@media (max-width: 860px) { .menu { display: inline-flex; } }
+.about { padding: clamp(3rem, 7vw, 6rem) var(--m) clamp(5rem, 9vw, 8rem); }
+.about__in { max-width: 82rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+@media (max-width: 960px) { .about__in { grid-template-columns: 1fr; } }
+.about__tag { font: 600 .72rem/1 'Instrument Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; opacity: .6; }
+.about h2 { margin-top: 1rem; }
+.about__txt p { margin-top: 1rem; max-width: 34rem; text-wrap: pretty; }
+.about__txt p:first-of-type { margin-top: 1.4rem; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; }
+.tile { border-radius: 6px; padding: 1.4rem; display: grid; place-items: center; min-height: 11rem; position: relative; }
+.tile > small { position: absolute; left: .9rem; bottom: .7rem; font: 500 .68rem/1 'Instrument Sans', sans-serif; letter-spacing: .06em; opacity: .55; }
+.tile--w { grid-column: span 4; } .tile--h { grid-column: span 2; } .tile--3 { grid-column: span 3; }
+.sizes { display: flex; align-items: flex-end; gap: 1.1rem; }
+@media (max-width: 560px) { .tile--w, .tile--h, .tile--3 { grid-column: span 6; } }
+
+/* =========================================================
+   A · INS LOT  (Schweizer Typografie)
+   ========================================================= */
+.pa { --paper: #f3f2ee; --ink: #121212; --red: #d9381e; --grey: #8b8a85; background: var(--paper); color: var(--ink); font-family: 'Archivo', sans-serif; }
+.pa .bar { font: 500 .9rem/1 'Archivo', sans-serif; border-bottom: 1px solid rgb(18 18 18 / .14); }
+.lgA { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); }
+.lgA svg { width: 2.6rem; height: auto; }
+.lgA__w { font: 750 1.32rem/1 'Archivo', sans-serif; font-stretch: 88%; letter-spacing: -.03em; }
+.lgA__w small { display: block; font: 500 .56rem/1 'Archivo', sans-serif; font-stretch: 100%; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin-top: .28rem; }
+.pa .menu { font: 600 .9rem/1 'Archivo'; }
+.pa__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.25rem; padding: clamp(2rem, 5vh, 4rem) var(--m) clamp(5.5rem, 10vh, 7rem); align-content: space-between; position: relative; }
+.pa__grid::before { content: ''; position: absolute; inset: 0 var(--m); background: repeating-linear-gradient(90deg, rgb(18 18 18 / .05) 0 1px, transparent 1px calc((100% + 1.25rem) / 12)); pointer-events: none; }
+.pa__kick { grid-column: 1 / 7; font: 500 .82rem/1.45 'Archivo'; color: var(--grey); max-width: 30rem; }
+.pa__kick b { color: var(--red); font-weight: 600; }
+.pa__mark { grid-column: 8 / 13; grid-row: 1 / 3; align-self: center; justify-self: end; width: min(100%, 30rem); }
+.pa h1 { grid-column: 1 / 9; align-self: end; font: 800 clamp(3.2rem, .8rem + 8.2vw, 10.4rem)/.86 'Archivo'; font-stretch: 78%; letter-spacing: -.045em; margin-top: 3rem; }
+.pa h1 em { font-style: normal; color: var(--red); }
+.pa__foot { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.25rem; margin-top: clamp(2rem, 5vh, 3.5rem); padding-top: 1.2rem; border-top: 2px solid var(--ink); }
+.pa__lead { grid-column: 1 / 6; }
+.pa__foot p { font-size: 1.05rem; line-height: 1.5; }
+.pa__foot ol { grid-column: 7 / 13; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; font: 600 .95rem/1.25 'Archivo'; }
+.pa__foot ol span { display: block; font: 500 .72rem/1 'Archivo'; color: var(--red); margin-bottom: .5rem; }
+.btnA { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.3rem; padding: 1rem 1.3rem; background: var(--ink); color: var(--paper); text-decoration: none; font: 600 .92rem/1 'Archivo'; transition: background-color 180ms ease, transform 160ms var(--ease); }
+.btnA:active { transform: scale(.97); }
+@media (hover: hover) { .btnA:hover { background: var(--red); } }
+@media (max-width: 860px) {
+  .pa__mark { grid-column: 1 / 13; grid-row: auto; justify-self: start; width: 62%; margin-top: 2rem; }
+  .pa h1 { grid-column: 1 / 13; }
+  .pa__lead, .pa__foot ol { grid-column: 1 / 13; }
+  .pa__foot ol { margin-top: 1.5rem; }
+  .pa__kick { grid-column: 1 / 13; }
+}
+/* Waage: Balken kippt, pendelt aus */
+.beam { transform-origin: 60px 52px; transform-box: view-box; }
+.pa .about { background: var(--paper); border-top: 1px solid rgb(18 18 18 / .14); }
+.pa .about h2 { font: 800 clamp(2rem, 1.2rem + 2.6vw, 3.4rem)/.95 'Archivo'; font-stretch: 80%; letter-spacing: -.035em; }
+
+/* =========================================================
+   B · GEPRÜFTES VERTRAUEN  (Privatbank-Eleganz)
+   ========================================================= */
+.pb { --night: #0f1b2d; --night2: #15243a; --cream: #efe7d8; --brass: #c29d62; background: var(--night); color: var(--cream); font-family: 'Jost', sans-serif; }
+.pb .bar { font: 500 .78rem/1 'Jost'; letter-spacing: .16em; text-transform: uppercase; }
+.lgB { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--cream); }
+.lgB svg { width: 3rem; height: 3rem; color: var(--brass); }
+.lgB__w { font: 500 1.05rem/1 'Bodoni Moda', serif; letter-spacing: .26em; text-transform: uppercase; }
+.lgB__w small { display: block; font: 400 .58rem/1 'Jost'; letter-spacing: .34em; color: var(--brass); margin-top: .4rem; }
+.pb__stage { display: grid; place-items: center; text-align: center; padding: 2rem var(--m) clamp(6rem, 12vh, 8rem); position: relative; }
+.pb__seal { position: absolute; left: 50%; top: 50%; width: min(78vh, 92vw); transform: translate(-50%, -54%); color: var(--brass); opacity: .1; pointer-events: none; }
+.pb__seal .ring { transform-origin: 50% 50%; transform-box: view-box; animation: spin 140s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pb__meta { font: 500 .72rem/1 'Jost'; letter-spacing: .3em; text-transform: uppercase; color: var(--brass); display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.pb__meta::before, .pb__meta::after { content: ''; width: 2.6rem; height: 1px; background: currentColor; opacity: .6; }
+.pb h1 { margin-top: 2.2rem; font: 400 clamp(2.6rem, .9rem + 5.6vw, 7.4rem)/1 'Bodoni Moda', serif; letter-spacing: -.02em; max-width: 15ch; }
+.pb h1 span { display: block; }
+.pb h1 em { color: var(--brass); }
+.pb__sub { margin: 2rem auto 0; max-width: 34rem; font-size: 1.08rem; line-height: 1.65; color: rgb(239 231 216 / .78); }
+.pb__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-top: 2.6rem; align-items: center; }
+.btnB { display: inline-flex; padding: 1.05rem 1.7rem; border: 1px solid var(--brass); color: var(--cream); text-decoration: none; font: 500 .76rem/1 'Jost'; letter-spacing: .22em; text-transform: uppercase; transition: background-color 220ms ease, color 220ms ease, transform 160ms var(--ease); }
+.btnB:active { transform: scale(.97); }
+@media (hover: hover) { .btnB:hover { background: var(--brass); color: var(--night); } }
+.pb__tel { font: 400 1rem/1 'Bodoni Moda', serif; font-style: italic; color: rgb(239 231 216 / .8); text-decoration: none; }
+.pb__rule { position: absolute; left: var(--m); right: var(--m); bottom: 1.6rem; display: flex; justify-content: space-between; font: 500 .66rem/1 'Jost'; letter-spacing: .24em; text-transform: uppercase; color: rgb(239 231 216 / .5); padding-top: 1rem; border-top: 1px solid rgb(194 157 98 / .25); }
+@media (max-width: 860px) { .pb__rule span:nth-child(2) { display: none; } .pb__rule { bottom: 5rem; } }
+.pb .menu { color: var(--brass); }
+.pb .about { background: var(--night2); }
+.pb .about h2 { font: 400 clamp(2rem, 1.2rem + 2.4vw, 3.3rem)/1.05 'Bodoni Moda', serif; }
+.pb .about__tag { color: var(--brass); opacity: 1; }
+
+/* =========================================================
+   C · DER ROTE FADEN  (warm, von Hand)
+   ========================================================= */
+.pc { --sand: #f1ebe1; --ink: #23201b; --thread: #b8322a; --soft: #6f675c; background: var(--sand); color: var(--ink); font-family: 'Instrument Sans', sans-serif; }
+.pc .bar { font: 500 .92rem/1 'Instrument Sans'; }
+.lgC { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); }
+.lgC svg { width: 3.4rem; height: auto; }
+.lgC__w { font: 400 1.6rem/1 'Instrument Serif', serif; letter-spacing: -.01em; }
+.pc__stage { position: relative; padding: clamp(1.5rem, 5vh, 4rem) var(--m) clamp(6rem, 12vh, 8rem); display: grid; align-content: center; }
+.pc__thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.pc__thread path { fill: none; stroke: var(--thread); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pc h1 { position: relative; font: 400 clamp(3.1rem, 1rem + 7.4vw, 9.6rem)/.95 'Instrument Serif', serif; letter-spacing: -.025em; max-width: 12ch; }
+.pc h1 em { font-style: italic; color: var(--thread); }
+.pc__row { position: relative; display: grid; grid-template-columns: minmax(0, 30rem) auto; justify-content: space-between; align-items: end; gap: 2rem; margin-top: clamp(2rem, 5vh, 3.5rem); }
+.pc__row p { font-size: 1.1rem; line-height: 1.6; color: var(--soft); text-wrap: pretty; }
+.pc__row p strong { color: var(--ink); font-weight: 500; }
+.btnC { display: inline-flex; align-items: center; gap: .7rem; padding: 1.05rem 1.5rem; border-radius: 999px; background: var(--ink); color: var(--sand); text-decoration: none; font: 500 .95rem/1 'Instrument Sans'; transition: transform 160ms var(--ease), background-color 200ms ease; }
+.btnC:active { transform: scale(.97); }
+@media (hover: hover) { .btnC:hover { background: var(--thread); } }
+.btnC i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--thread); transition: background-color 200ms ease; }
+@media (hover: hover) { .btnC:hover i { background: var(--sand); } }
+.pc__note { position: relative; margin-top: 3rem; display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; font: 500 .8rem/1.3 'Instrument Sans'; color: var(--soft); }
+@media (max-width: 760px) { .pc__row { grid-template-columns: 1fr; } .pc__thread { display: none; } }
+.pc .about { background: #e9e1d4; }
+.pc .about h2 { font: 400 clamp(2.1rem, 1.3rem + 2.6vw, 3.5rem)/1 'Instrument Serif', serif; }
+.pc .about h2 em { color: var(--thread); }
+
+/* =========================================================
+   D · KLARE VERHÄLTNISSE  (Bauhaus-Geometrie)
+   ========================================================= */
+.pd { --bone: #f2efe6; --forest: #133a2d; --ochre: #e2a62a; --brick: #c5502e; --black: #161616; background: var(--bone); color: var(--black); font-family: 'Bricolage Grotesque', sans-serif; }
+.pd .bar { font: 600 .92rem/1 'Bricolage Grotesque'; }
+.lgD { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--black); }
+.lgD svg { width: 3.1rem; height: auto; }
+.lgD__w { font: 800 1.45rem/1 'Bricolage Grotesque'; letter-spacing: -.045em; }
+.pd__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(1rem, 3vh, 2.5rem) var(--m) clamp(6rem, 12vh, 7.5rem); align-items: stretch; }
+.pd__txt { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+.pd__kick { font: 600 .85rem/1.3 'Bricolage Grotesque'; display: flex; gap: .6rem; align-items: center; }
+.pd__kick i { width: .8rem; height: .8rem; background: var(--brick); border-radius: 50%; }
+.pd h1 { font: 800 clamp(2.6rem, .6rem + 5.9vw, 7.4rem)/.88 'Bricolage Grotesque'; letter-spacing: -.035em; }
+.pd h1 span { display: block; }
+.pd h1 span:last-child { color: var(--forest); }
+.pd__txt p { font-size: 1.12rem; line-height: 1.55; max-width: 28rem; }
+.btnD { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.5rem; padding: 1.05rem 1.4rem; background: var(--forest); color: var(--bone); text-decoration: none; font: 700 .95rem/1 'Bricolage Grotesque'; border-radius: 0 999px 999px 0; transition: transform 160ms var(--ease), background-color 200ms ease; }
+.btnD:active { transform: scale(.97); }
+@media (hover: hover) { .btnD:hover { background: var(--brick); } }
+.blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .6rem; aspect-ratio: 1 / 1; max-height: 74vh; justify-self: end; width: 100%; max-width: 40rem; }
+.blk { position: relative; overflow: hidden; border: 0; padding: 0; cursor: pointer; background: var(--c, var(--forest)); border-radius: 2px; }
+.blk svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 700ms var(--ease); }
+.blk:hover svg, .blk:focus-visible svg { transform: rotate(var(--r, 90deg)); }
+.blk:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+.blk--ratio { display: grid; place-items: center; cursor: default; color: var(--bone); font: 800 clamp(1.3rem, .6rem + 2vw, 2.6rem)/1 'Bricolage Grotesque'; letter-spacing: -.04em; text-align: center; }
+.blk--ratio small { display: block; font: 600 .62rem/1.2 'Bricolage Grotesque'; letter-spacing: .04em; margin-top: .5rem; opacity: .8; }
+@media (max-width: 860px) { .pd__grid { grid-template-columns: 1fr; } .blocks { justify-self: start; max-height: none; } }
+.pd .about { background: var(--forest); color: var(--bone); }
+.pd .about h2 { font: 800 clamp(2.1rem, 1.3rem + 2.6vw, 3.6rem)/.92 'Bricolage Grotesque'; letter-spacing: -.05em; }
+
+/* Einblenden beim Laden (einmal, ohne Scroll-Tricks) */
+@media (prefers-reduced-motion: no-preference) {
+  .in { opacity: 0; transform: translateY(16px); animation: in 900ms var(--ease) forwards; animation-delay: var(--d, 0ms); }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  .pc__thread path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  .pc.is-on .pc__thread path { transition: stroke-dashoffset 2.6s cubic-bezier(.65, 0, .35, 1) .3s; stroke-dashoffset: 0; }
+}
+.menu { background: none; border: 0; padding: .5rem 0; cursor: pointer; color: inherit; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav class="pick" aria-label="Vorschläge">
+  <a href="#a" aria-current="true"><b>A</b><span>Ins Lot</span></a>
+  <a href="#b"><b>B</b><span>Geprüftes Vertrauen</span></a>
+  <a href="#c"><b>C</b><span>Der rote Faden</span></a>
+  <a href="#d"><b>D</b><span>Klare Verhältnisse</span></a>
+</nav>
+
+<main>
+<!-- ================= A ================= -->
+<section class="prop pa" id="a" aria-label="Vorschlag A: Ins Lot">
+  <div class="hero">
+    <header class="bar">
+      <a class="lgA" href="#a" aria-label="Interconsulta Audit AG">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><g class="beam"><rect x="6" y="48" width="108" height="6" fill="currentColor"/><rect x="10" y="22" width="26" height="26" fill="#d9381e"/><rect x="84" y="22" width="26" height="26" fill="currentColor"/></g><path d="M60 54 L70 70 L50 70 Z" fill="currentColor"/></svg>
+        <span class="lgA__w">interconsulta<small>Audit AG · Zürich</small></span>
+      </a>
+      <nav aria-label="Navigation A"><ul><li><a href="#a">Revision</a></li><li><a href="#a">Beratung</a></li><li><a href="#a">Rechnungswesen</a></li><li><a href="#a">Über uns</a></li><li><a href="#a">Kontakt</a></li></ul></nav>
+      <button class="menu" type="button">Menü</button>
+    </header>
+    <div class="pa__grid">
+      <p class="pa__kick in" style="--d:100ms"><b>Bilanz</b> kommt vom italienischen <i>bilancia</i>: die Waage. Unsere Adresse seit Jahrzehnten: Waaggasse 5, Zürich.</p>
+      <svg class="pa__mark in" style="--d:200ms" viewBox="0 0 120 70" aria-hidden="true" data-beam><g class="beam"><rect x="6" y="48" width="108" height="6" fill="#121212"/><rect x="10" y="22" width="26" height="26" fill="#d9381e"/><rect x="84" y="22" width="26" height="26" fill="#121212"/></g><path d="M60 54 L70 70 L50 70 Z" fill="#121212"/></svg>
+      <h1 class="in" style="--d:300ms">Wir bringen Ihre Bilanz <em>ins Lot.</em></h1>
+      <div class="pa__foot in" style="--d:450ms">
+        <div class="pa__lead"><p>Revision, Beratung und Rechnungswesen für Zürcher KMU. Unabhängig, genau, persönlich.</p><a class="btnA" href="#a">Gespräch vereinbaren <span aria-hidden="true">→</span></a></div>
+        <ol><li><span>01</span>Revision</li><li><span>02</span>Beratung</li><li><span>03</span>Rechnungs&shy;wesen</li></ol>
+      </div>
+    </div>
+  </div>
+  <div class="about">
+    <div class="about__in">
+      <div class="about__txt">
+        <p class="about__tag">Vorschlag A · Schweizer Typografie</p>
+        <h2>Ins Lot.</h2>
+        <p>Das Zeichen ist eine Waage: zwei gleich grosse Quadrate auf einem Balken, im Gleichgewicht. Links Aktiven, rechts Passiven. Wenn beide gleich schwer sind, stimmt die Bilanz.</p>
+        <p>Die Idee steckt doppelt im Namen: <i>Bilanz</i> heisst ursprünglich Waage, und das Büro liegt an der Waaggasse. Bewegen Sie oben die Maus: Die Waage kippt und pendelt sich wieder ein.</p>
+        <p>Stil: Schweizer Raster, kräftige Grotesk-Schrift, Schwarz, Papier, ein Signalrot.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile tile--w" style="background:#fff"><span class="lgA" style="font-size:1.4rem"><svg viewBox="0 0 120 70" style="width:4.4rem"><rect x="6" y="48" width="108" height="6" fill="#121212"/><rect x="10" y="22" width="26" height="26" fill="#d9381e"/><rect x="84" y="22" width="26" height="26" fill="#121212"/><path d="M60 54 L70 70 L50 70 Z" fill="#121212"/></svg><span class="lgA__w" style="font-size:1.9rem">interconsulta<small>Audit AG · Zürich</small></span></span><small>Hauptlogo</small></div>
+        <div class="tile tile--h" style="background:#d9381e"><svg viewBox="0 0 120 70" style="width:70%"><rect x="6" y="48" width="108" height="6" fill="#f3f2ee"/><rect x="10" y="22" width="26" height="26" fill="#121212"/><rect x="84" y="22" width="26" height="26" fill="#f3f2ee"/><path d="M60 54 L70 70 L50 70 Z" fill="#f3f2ee"/></svg><small style="color:#fff">Zeichen</small></div>
+        <div class="tile tile--3" style="background:#121212;color:#f3f2ee"><span class="lgA" style="color:#f3f2ee"><svg viewBox="0 0 120 70" style="width:3.6rem"><rect x="6" y="48" width="108" height="6" fill="#f3f2ee"/><rect x="10" y="22" width="26" height="26" fill="#d9381e"/><rect x="84" y="22" width="26" height="26" fill="#f3f2ee"/><path d="M60 54 L70 70 L50 70 Z" fill="#f3f2ee"/></svg><span class="lgA__w">interconsulta<small style="color:#aaa">Audit AG</small></span></span><small>Negativ</small></div>
+        <div class="tile tile--3" style="background:#e6e4dd"><div class="sizes" data-sizes="A"></div><small>Favicon und kleine Grössen</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="prop pb" id="b" aria-label="Vorschlag B: Geprüftes Vertrauen">
+  <div class="hero">
+    <header class="bar">
+      <a class="lgB" href="#b" aria-label="Interconsulta Audit AG"><svg viewBox="0 0 100 100" aria-hidden="true" data-seal="small"></svg><span class="lgB__w">Interconsulta<small>Audit AG · Zürich</small></span></a>
+      <nav aria-label="Navigation B"><ul><li><a href="#b">Revision</a></li><li><a href="#b">Beratung</a></li><li><a href="#b">Über uns</a></li><li><a href="#b">Kontakt</a></li></ul></nav>
+      <button class="menu" type="button">Menü</button>
+    </header>
+    <div class="pb__stage">
+      <svg class="pb__seal" viewBox="0 0 100 100" aria-hidden="true" data-seal="big"></svg>
+      <div>
+        <p class="pb__meta in" style="--d:100ms">Revisionsstelle seit 1964</p>
+        <h1 class="in" style="--d:250ms"><span>Vertrauen ist gut.</span> <span><em>Geprüftes</em> Vertrauen</span> <span>ist besser.</span></h1>
+        <p class="pb__sub in" style="--d:450ms">Wir prüfen die Jahresrechnungen von Zürcher Unternehmen, Stiftungen und Vereinen. Diskret, gründlich und mit der Ruhe von sechzig Jahren Erfahrung.</p>
+        <div class="pb__ctas in" style="--d:600ms"><a class="btnB" href="#b">Gespräch vereinbaren</a><a class="pb__tel" href="tel:+41443603043">+41 44 360 30 43</a></div>
+      </div>
+      <p class="pb__rule"><span>Waaggasse 5 · Zürich</span><span>RAB-zugelassen · Treuhand Suisse</span><span>Est. MCMLXIV</span></p>
+    </div>
+  </div>
+  <div class="about">
+    <div class="about__in">
+      <div class="about__txt">
+        <p class="about__tag">Vorschlag B · Privatbank-Eleganz</p>
+        <h2>Geprüftes Vertrauen.</h2>
+        <p>Ein Siegel wie auf einer Urkunde: ein I und ein C, ineinander geschoben, umlaufend Name, Ort und Gründungsjahr. Es wirkt wie eine Bank, die es seit Generationen gibt.</p>
+        <p>Das Wortspiel dreht den bekannten Satz «Vertrauen ist gut, Kontrolle ist besser» freundlich um: Wir kontrollieren, damit Vertrauen entsteht.</p>
+        <p>Stil: Nachtblau, Creme und Messing. Eine klassische Bodoni-Schrift, viel Ruhe, das Siegel dreht sich kaum merklich.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile tile--w" style="background:#efe7d8;color:#0f1b2d"><span class="lgB" style="color:#0f1b2d"><svg viewBox="0 0 100 100" data-seal="small" style="width:4.4rem;height:4.4rem;color:#9c7a42"></svg><span class="lgB__w" style="font-size:1.4rem">Interconsulta<small style="color:#9c7a42">Audit AG · Zürich</small></span></span><small>Hauptlogo</small></div>
+        <div class="tile tile--h" style="background:#c29d62;color:#0f1b2d"><svg viewBox="0 0 100 100" data-seal="small" style="width:72%;height:auto"></svg><small>Siegel</small></div>
+        <div class="tile tile--3" style="background:#0a1322;color:#efe7d8"><svg viewBox="0 0 100 100" data-mono style="width:5rem;height:5rem;color:#c29d62"></svg><small>Monogramm allein</small></div>
+        <div class="tile tile--3" style="background:#15243a;color:#efe7d8"><div class="sizes" data-sizes="B"></div><small>Favicon und kleine Grössen</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="prop pc" id="c" aria-label="Vorschlag C: Der rote Faden">
+  <div class="hero">
+    <header class="bar">
+      <a class="lgC" href="#c" aria-label="Interconsulta Audit AG"><svg viewBox="0 0 110 60" aria-hidden="true" data-ic></svg><span class="lgC__w">Interconsulta</span></a>
+      <nav aria-label="Navigation C"><ul><li><a href="#c">Leistungen</a></li><li><a href="#c">Über uns</a></li><li><a href="#c">Team</a></li><li><a href="#c">Kontakt</a></li></ul></nav>
+      <button class="menu" type="button">Menü</button>
+    </header>
+    <div class="pc__stage">
+      <svg class="pc__thread" aria-hidden="true" preserveAspectRatio="none" data-thread><path d=""/></svg>
+      <h1 class="in" style="--d:150ms">Wir verlieren nie den roten <em data-anchor>Faden.</em></h1>
+      <div class="pc__row in" style="--d:350ms">
+        <p><strong>Revision, Beratung und Rechnungswesen aus einer Hand.</strong> Von der ersten Buchung bis zum Revisionsbericht: Bei uns bleibt alles beisammen, und Sie haben immer dieselbe Ansprechperson.</p>
+        <a class="btnC" href="#c" data-anchor-end><i></i>Gespräch vereinbaren</a>
+      </div>
+      <p class="pc__note in" style="--d:500ms"><span>Waaggasse 5, Zürich</span><span>Seit 1964</span><span>Über 80 Revisionskunden</span></p>
+    </div>
+  </div>
+  <div class="about">
+    <div class="about__in">
+      <div class="about__txt">
+        <p class="about__tag">Vorschlag C · Warm und von Hand</p>
+        <h2>Der rote <em>Faden.</em></h2>
+        <p>Das Zeichen ist ein einziger roter Faden, der ohne abzusetzen ein kleines «ic» schreibt. Auf der Seite läuft derselbe Faden weiter, durch die Überschrift bis zum Knopf «Gespräch vereinbaren».</p>
+        <p>Die Botschaft: Bei Interconsulta hängt alles zusammen. Buchhaltung, Abschluss und Revision gehen nicht verloren, und der Kunde behält den Überblick.</p>
+        <p>Stil: warmes Sandpapier, Tinte, ein Rot. Eine feine Serifenschrift, menschlich statt technisch.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile tile--w" style="background:#f7f3ec"><span class="lgC"><svg viewBox="0 0 110 60" data-ic style="width:5.4rem"></svg><span class="lgC__w" style="font-size:2.3rem">Interconsulta</span></span><small>Hauptlogo</small></div>
+        <div class="tile tile--h" style="background:#b8322a"><svg viewBox="0 0 110 60" data-ic="light" style="width:76%"></svg><small style="color:#fff">Zeichen</small></div>
+        <div class="tile tile--3" style="background:#23201b;color:#f1ebe1"><span class="lgC" style="color:#f1ebe1"><svg viewBox="0 0 110 60" data-ic style="width:4.2rem"></svg><span class="lgC__w">Interconsulta</span></span><small>Negativ</small></div>
+        <div class="tile tile--3" style="background:#e1d8c9"><div class="sizes" data-sizes="C"></div><small>Favicon und kleine Grössen</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= D ================= -->
+<section class="prop pd" id="d" aria-label="Vorschlag D: Klare Verhältnisse">
+  <div class="hero">
+    <header class="bar">
+      <a class="lgD" href="#d" aria-label="Interconsulta Audit AG"><svg viewBox="0 0 60 40" aria-hidden="true" data-geo></svg><span class="lgD__w">interconsulta</span></a>
+      <nav aria-label="Navigation D"><ul><li><a href="#d">Revision</a></li><li><a href="#d">Beratung</a></li><li><a href="#d">Buchhaltung</a></li><li><a href="#d">Kontakt</a></li></ul></nav>
+      <button class="menu" type="button">Menü</button>
+    </header>
+    <div class="pd__grid">
+      <div class="pd__txt">
+        <p class="pd__kick in" style="--d:100ms"><i></i>Revision · Beratung · Rechnungswesen · Zürich</p>
+        <h1 class="in" style="--d:250ms"><span>Klare</span> <span>Verhältnisse.</span></h1>
+        <div class="in" style="--d:450ms"><p>Wir prüfen, beraten und buchen für KMU in Zürich. Damit am Ende jede Zahl im richtigen Verhältnis steht.</p><a class="btnD" href="#d">Gespräch vereinbaren <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="blocks in" style="--d:350ms" data-blocks></div>
+    </div>
+  </div>
+  <div class="about">
+    <div class="about__in">
+      <div class="about__txt">
+        <p class="about__tag">Vorschlag D · Bauhaus-Geometrie</p>
+        <h2>Klare Verhältnisse.</h2>
+        <p>Das Zeichen besteht aus zwei Grundformen: ein Balken für das I und ein Halbkreis für das C. Mehr braucht es nicht, um «IC» zu lesen.</p>
+        <p>«Klare Verhältnisse» meint zweierlei: geordnete Finanzen und Zahlen im richtigen Verhältnis, zum Beispiel Aktiven zu Passiven gleich 1 : 1. Fahren Sie oben über die Kacheln, sie drehen sich.</p>
+        <p>Stil: kräftige Farbflächen in Waldgrün, Ocker und Ziegelrot, eine fette, eigenwillige Schrift. Selbstbewusst und jung, ohne laut zu sein.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile tile--w" style="background:#f2efe6"><span class="lgD"><svg viewBox="0 0 60 40" data-geo style="width:5rem"></svg><span class="lgD__w" style="font-size:2.2rem">interconsulta</span></span><small style="color:#161616">Hauptlogo</small></div>
+        <div class="tile tile--h" style="background:#e2a62a"><svg viewBox="0 0 60 40" data-geo="mono" style="width:70%"></svg><small style="color:#161616">Zeichen</small></div>
+        <div class="tile tile--3" style="background:#161616;color:#f2efe6"><span class="lgD" style="color:#f2efe6"><svg viewBox="0 0 60 40" data-geo style="width:3.6rem"></svg><span class="lgD__w">interconsulta</span></span><small>Negativ</small></div>
+        <div class="tile tile--3" style="background:#0e2c22;color:#f2efe6"><div class="sizes" data-sizes="D"></div><small>Favicon und kleine Grössen</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- B: Siegel und Monogramm ---------- */
+  const mono = (c = 'currentColor') => `
+    <text x="44" y="71" text-anchor="middle" font-family="'Bodoni Moda', serif" font-size="62" fill="${c}">C</text>
+    <text x="61" y="71" text-anchor="middle" font-family="'Bodoni Moda', serif" font-style="italic" font-size="62" fill="${c}">I</text>`;
+  const seal = (id) => `
+    <defs><path id="${id}" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+    <g class="ring"><circle cx="50" cy="50" r="47.5" fill="none" stroke="currentColor" stroke-width=".8"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width=".5"/>
+    <text font-family="Jost, sans-serif" font-size="5.6" letter-spacing="2.3" fill="currentColor"><textPath href="#${id}">INTERCONSULTA · AUDIT AG · ZÜRICH · MCMLXIV ·</textPath></text></g>
+    <g transform="translate(50 50) scale(.5) translate(-50 -50)">${mono()}</g>`;
+  let sid = 0;
+  $$('[data-seal]').forEach((s) => { s.innerHTML = seal('sp' + (++sid)); });
+  $$('[data-mono]').forEach((s) => { s.innerHTML = mono(); });
+
+  /* ---------- C: ein Faden schreibt «ic» ---------- */
+  const IC = 'M3 50 C10 50 15 46 17 38 C19 30 19 24 19 20 M19 20 C19 14 22 9 26 10 C30 11 29 17 24 17 C20 17 21 12 25 12 M19 38 C22 47 27 51 33 50 C38 49 40 44 42 38 C45 28 52 22 60 22 C67 22 71 26 72 31 M72 31 C69 27 64 26 60 28 C53 32 51 42 55 48 C59 54 69 53 76 47 C83 41 92 42 107 42';
+  $$('[data-ic]').forEach((s) => {
+    const light = s.dataset.ic === 'light';
+    s.innerHTML = `<path d="${IC}" fill="none" stroke="${light ? '#f1ebe1' : '#b8322a'}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+
+  /* ---------- D: Balken + Halbkreis ---------- */
+  const geo = (m) => m === 'mono'
+    ? `<rect x="2" y="2" width="12" height="36" fill="#161616"/><path d="M20 2 a18 18 0 0 1 0 36 v-10 a8 8 0 0 0 0 -16 z" fill="#161616" transform="translate(40 0) scale(-1 1)"/>`
+    : `<rect x="2" y="2" width="12" height="36" fill="#133a2d"/><path d="M38 2 a18 18 0 0 0 0 36 v-10 a8 8 0 0 1 0 -16 z" fill="#c5502e"/><circle cx="54" cy="8" r="5" fill="#e2a62a"/>`;
+  $$('[data-geo]').forEach((s) => { s.innerHTML = geo(s.dataset.geo); });
+
+  /* ---------- Kleine Grössen ---------- */
+  const markA = '<svg viewBox="0 0 120 70"><rect x="6" y="48" width="108" height="6" fill="#121212"/><rect x="10" y="22" width="26" height="26" fill="#d9381e"/><rect x="84" y="22" width="26" height="26" fill="#121212"/><path d="M60 54 L70 70 L50 70 Z" fill="#121212"/></svg>';
+  const icon = {
+    A: (px) => `<span style="width:${px}px;height:${px}px;background:#f3f2ee;display:grid;place-items:center;border-radius:${px * .18}px;padding:${px * .14}px">${markA.replace('<svg', '<svg style="width:100%"')}</span>`,
+    B: (px) => `<span style="width:${px}px;height:${px}px;background:#0f1b2d;color:#c29d62;display:grid;place-items:center;border-radius:50%;padding:${px * .08}px"><svg viewBox="14 14 72 72" style="width:84%">${mono()}</svg></span>`,
+    C: (px) => `<span style="width:${px}px;height:${px}px;background:#f1ebe1;display:grid;place-items:center;border-radius:${px * .22}px;padding:${px * .1}px"><svg viewBox="0 4 110 54" style="width:100%"><path d="${IC}" fill="none" stroke="#b8322a" stroke-width="${px < 30 ? 7 : 5}" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`,
+    D: (px) => `<span style="width:${px}px;height:${px}px;background:#f2efe6;display:grid;place-items:center;padding:${px * .16}px"><svg viewBox="0 0 60 40" style="width:100%">${geo()}</svg></span>`,
+  };
+  $$('[data-sizes]').forEach((s) => { s.innerHTML = [64, 40, 28, 16].map((px) => icon[s.dataset.sizes](px)).join(''); });
+
+  /* ---------- A: Waage folgt der Maus und pendelt aus ---------- */
+  {
+    const sec = $('#a .hero');
+    const beams = $$('#a .beam');
+    let target = 0, ang = calm ? 0 : -9, vel = 0, raf = 0, running = false;
+    const loop = () => {
+      const f = (target - ang) * .05; vel = (vel + f) * .9; ang += vel;
+      beams.forEach((b) => { b.style.transform = `rotate(${ang.toFixed(3)}deg)`; });
+      if (Math.abs(vel) > .001 || Math.abs(target - ang) > .01) raf = requestAnimationFrame(loop); else running = false;
+    };
+    const kick = () => { if (!running) { running = true; raf = requestAnimationFrame(loop); } };
+    if (!calm) {
+      setTimeout(kick, 500);
+      sec.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = sec.getBoundingClientRect(); target = ((e.clientX - r.left) / r.width - .5) * 10; kick(); });
+      sec.addEventListener('pointerleave', () => { target = 0; kick(); });
+    }
+  }
+
+  /* ---------- C: roter Faden vom Logo durch die Überschrift zum Knopf ---------- */
+  {
+    const stage = $('#c .pc__stage');
+    const svg = $('[data-thread]'), path = $('path', svg);
+    const sec = $('#c');
+    function layout() {
+      const r = stage.getBoundingClientRect();
+      const w = r.width, h = r.height;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const a = $('[data-anchor]').getBoundingClientRect();
+      const b = $('[data-anchor-end]').getBoundingClientRect();
+      const ax = a.left - r.left, ay = a.bottom - r.top + 6, aw = a.width;
+      const bx = b.left - r.left + 22, by = b.top - r.top + b.height / 2;
+      const lg = $('#c .lgC svg').getBoundingClientRect();
+      const startX = lg.right - r.left - 4, startY = lg.bottom - r.top + 4;
+      const d = `M${startX} ${startY} C ${startX + 60} ${startY + 40}, ${w * .5} ${startY + 70}, ${Math.min(w - 40, ax + aw + 40)} ${ay - a.height * .9}
+        C ${ax + aw + 90} ${ay - 20}, ${ax + aw + 10} ${ay + 4}, ${ax + aw * .5} ${ay}
+        C ${ax + aw * .2} ${ay - 2}, ${ax - 10} ${ay - 2}, ${ax - 30} ${ay + 6}
+        C ${ax - 120} ${ay + 40}, ${bx - 140} ${by - 120}, ${bx - 60} ${by - 30}
+        C ${bx - 40} ${by - 10}, ${bx - 20} ${by}, ${bx} ${by}`;
+      path.setAttribute('d', d);
+      const len = path.getTotalLength();
+      path.style.setProperty('--len', len);
+    }
+    const go = () => { layout(); requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add('is-on'))); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { go(); io.disconnect(); } }, { threshold: .35 });
+      io.observe(stage);
+      layout();
+    });
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 120); });
+  }
+
+  /* ---------- D: Kacheln ---------- */
+  {
+    const C = { f: '#133a2d', o: '#e2a62a', b: '#c5502e', k: '#161616', w: '#f2efe6' };
+    const sh = {
+      quarter: (c) => `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 V0 A100 100 0 0 1 100 100 Z" fill="${c}"/></svg>`,
+      half: (c) => `<svg viewBox="0 0 100 100"><path d="M0 50 A50 50 0 0 1 100 50 Z" fill="${c}"/></svg>`,
+      circle: (c) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="${c}"/></svg>`,
+      bar: (c) => `<svg viewBox="0 0 100 100"><rect x="38" y="0" width="24" height="100" fill="${c}"/></svg>`,
+      ring: (c) => `<svg viewBox="0 0 100 100"><path d="M50 8 a42 42 0 0 1 0 84 v-26 a16 16 0 0 0 0 -32 z" fill="${c}"/></svg>`,
+      tri: (c) => `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 H100 L0 100 Z" fill="${c}"/></svg>`,
+    };
+    const tiles = [
+      ['f', 'bar', 'o', 'I wie Interconsulta'], ['w', 'ring', 'b', 'C wie Consulta'], ['o', 'quarter', 'f'],
+      ['b', 'circle', 'w'], ['ratio'], ['k', 'half', 'o'],
+      ['w', 'tri', 'f'], ['f', 'quarter', 'b'], ['o', 'bar', 'k'],
+    ];
+    $('[data-blocks]').innerHTML = tiles.map((t, i) => {
+      if (t[0] === 'ratio') return `<div class="blk blk--ratio" style="--c:${C.f}"><div>1 : 1<small>Aktiven : Passiven</small></div></div>`;
+      const [bg, s, fg, label] = t;
+      return `<button class="blk" type="button" style="--c:${C[bg]};--r:${[90, 180, -90, 90][i % 4]}deg" aria-label="${label || 'Form drehen'}">${sh[s](C[fg])}</button>`;
+    }).join('');
+    $$('.blk:not(.blk--ratio)').forEach((b) => b.addEventListener('click', () => {
+      const svg = $('svg', b); const cur = +(b.dataset.rot || 0) + 90; b.dataset.rot = cur; svg.style.transform = `rotate(${cur}deg)`;
+    }));
+  }
+
+  /* ---------- Auswahl-Leiste: aktiver Vorschlag ---------- */
+  const links = $$('.pick a');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((l) => l.setAttribute('aria-current', String(l.getAttribute('href') === '#' + e.target.id)));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('.prop').forEach((p) => io.observe(p));
+})();
+</script>
+</body>
+</html>
