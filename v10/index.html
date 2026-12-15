@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interconsulta Audit AG – Wir haken nach. (Prototyp Version 10)</title>
+  <meta name="description" content="Interconsulta Audit AG: Revision, Unternehmensberatung und Rechnungswesen in Zürich. Wir haken nach.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = localStorage.getItem('ic-lang');
+        var l = (q === 'de' || q === 'en') ? q : (s === 'de' || s === 'en') ? s : 'de';
+        d.lang = l === 'en' ? 'en' : 'de-CH';
+        d.dataset.lang = l;
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!calm) d.classList.add('motion-ok');
+        if (!calm && !location.hash && !sessionStorage.getItem('ic10-intro')) d.classList.add('intro-run');
+      } catch (e) { d.dataset.lang = 'de'; }
+    })();
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-slot="skip">Zum Inhalt springen</a>
+
+  <div class="intro" aria-hidden="true" data-slot="intro"></div>
+
+  <header class="header" data-slot="header"></header>
+  <div class="menu" id="menu" hidden data-slot="menu"></div>
+  <nav class="rail" data-slot="rail"></nav>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" data-check="home" data-slot="hero"></section>
+    <section class="idea" id="idee" data-check="idee" data-slot="idea"></section>
+    <section class="services" id="leistungen" data-check="leistungen" data-slot="services"></section>
+    <section class="probe" id="probe" data-check="probe" data-slot="probe"></section>
+    <section class="portrait" id="portrait" data-check="portrait" data-slot="portrait"></section>
+    <section class="team" id="team" data-check="team" data-slot="team"></section>
+    <section class="jobs" id="jobs" data-check="jobs" data-slot="jobs"></section>
+    <section class="contact" id="kontakt" data-check="kontakt" data-slot="contact"></section>
+  </main>
+
+  <footer class="footer" data-slot="footer"></footer>
+  <div class="sr-only" role="status" aria-live="polite" data-slot="status"></div>
+
+  <noscript>
+    <div class="noscript">
+      <p><strong>Interconsulta Audit AG</strong>, Waaggasse 5, CH-8001 Zürich</p>
+      <p><a href="tel:+41443603043">+41 44 360 30 43</a> · <a href="mailto:info@interconsulta.ch">info@interconsulta.ch</a></p>
+      <p>Für die vollständige Seite bitte JavaScript aktivieren. Please enable JavaScript to view the full page.</p>
+    </div>
+  </noscript>
+</body>
+</html>
