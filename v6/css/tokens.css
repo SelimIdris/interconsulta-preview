@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Design-Tokens – Interconsulta Audit AG
+   Kundenpalette: Navy, Peacock und Ivory dominieren (~90 %).
+   Sandstone ist der einzige Akzent. Optionale Akzente bleiben ungenutzt.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../fonts/newsreader-latin-ext-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../fonts/newsreader-latin-opsz-italic.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/hanken-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Palette Version 6: hell und freundlich.
+     Gleiche Farbfamilie wie Version 1 (Grün, Kupfer, Creme), aber aufgehellt:
+     helle Flächen dominieren, das Waldgrün ist nur noch Schriftfarbe.
+     Die Variablennamen sind Rollen aus dem ersten Entwurf. */
+  --navy: #1e3a2b;        /* Waldgrün: Schrift */
+  --ivory: #fffaf2;       /* Papierweiss: Hauptfläche */
+  --sand: #f4e7d1;        /* helles Sandbeige: Laufband, Jobs */
+  --sage: #e3ecdc;        /* zartes Salbeigrün: Dienstleistungen, Kontakt */
+  --apricot: #f8dcc0;     /* Aprikose: Chronik, Hover-Flächen */
+  --peacock: #c8701e;     /* Kupfer: grosse Akzente, Punkte */
+  --copper-btn: #a9570f;  /* Kupfer für Knopf-Hover (weisse Schrift, WCAG AA) */
+  --copper-ink: #93490a;  /* kleiner Kupfertext auf hellen Flächen */
+  --copper-deep: #884a0e;
+
+  /* Abgeleitete Töne */
+  --navy-deep: #172519;
+  --ivory-soft: color-mix(in srgb, var(--ivory) 86%, var(--navy) 6%);
+  --rule-light: color-mix(in srgb, var(--navy) 16%, var(--ivory));
+  --muted-light: color-mix(in srgb, var(--navy) 78%, var(--ivory));
+
+  /* Typografie */
+  --font-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1.0625rem;
+  --fs-md: clamp(1.15rem, 1.02rem + 0.45vw, 1.4rem);
+  --fs-lead: clamp(1.4rem, 1.1rem + 1.1vw, 2.15rem);
+  --fs-h3: clamp(1.75rem, 1.2rem + 2vw, 3.1rem);
+  --fs-h2: clamp(2.7rem, 1.4rem + 5.2vw, 6.6rem);
+  --fs-display: clamp(2.85rem, 1.35rem + 5.6vw, 7.4rem);
+  --fs-stat: clamp(3rem, 2rem + 4vw, 5.6rem);
+
+  --tracking-caps: 0.16em;
+
+  /* Raster */
+  --margin: clamp(1.25rem, 5vw, 5.5rem);
+  --gutter: clamp(1rem, 2vw, 2rem);
+  --section-pad: clamp(5.5rem, 4rem + 8vw, 11rem);
+  --header-h: 4.5rem;
+  --maxw: 1600px;
+
+  /* Bewegung */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-ui: 220ms;
+  --dur-panel: 320ms;
+  --dur-reveal: 800ms;
+
+  --radius: 2px;
+}
+
+/* Themen pro Fläche (alle hell; die Namen stammen aus Version 1) */
+[data-theme='light'] {
+  --bg: var(--ivory);
+  --fg: var(--navy);
+  --muted: var(--muted-light);
+  --rule: var(--rule-light);
+  --accent: var(--copper-ink);
+  --accent-soft: var(--apricot);
+  --accent-line: var(--peacock);
+  --focus: var(--copper-ink);
+  --btn-bg: var(--navy);
+  --btn-fg: var(--ivory);
+  --dot: var(--peacock);
+}
+[data-theme='dark'] {
+  --bg: var(--sage);
+  --fg: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 80%, var(--sage));
+  --rule: color-mix(in srgb, var(--navy) 16%, var(--sage));
+  --accent: var(--copper-ink);
+  --accent-soft: var(--ivory);
+  --accent-line: var(--peacock);
+  --focus: var(--copper-ink);
+  --btn-bg: var(--navy);
+  --btn-fg: var(--ivory);
+  --dot: var(--peacock);
+}
+[data-theme='peacock'] {
+  --bg: var(--apricot);
+  --fg: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 84%, var(--apricot));
+  --rule: color-mix(in srgb, var(--navy) 20%, transparent);
+  --accent: var(--copper-ink);
+  --accent-soft: var(--ivory);
+  --accent-line: var(--navy);
+  --focus: var(--navy);
+  --btn-bg: var(--navy);
+  --btn-fg: var(--ivory);
+  --dot: var(--navy);
+}
+[data-theme='sand'] {
+  --bg: var(--sand);
+  --fg: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 84%, var(--sand));
+  --rule: color-mix(in srgb, var(--navy) 18%, transparent);
+  --accent: var(--copper-ink);
+  --accent-soft: var(--apricot);
+  --accent-line: var(--peacock);
+  --focus: var(--navy);
+  --btn-bg: var(--navy);
+  --btn-fg: var(--ivory);
+  --dot: var(--peacock);
+}
+
+:root {
+  --fs-hero: clamp(3.2rem, 12.2vw, 14.5rem);
+  --hero-indent: 14vw;
+  --fs-giant: clamp(3rem, 1rem + 8.2vw, 10.5rem);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+:root[data-lang='en'] {
+  --fs-hero: clamp(2.5rem, 8.4vw, 10.2rem);
+  --hero-indent: 7vw;
+}
