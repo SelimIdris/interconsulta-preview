@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Das Zeichen – Interconsulta Audit AG</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html { background: var(--ivory); -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-sans); font-size: 1rem; line-height: 1.65;
+      color: var(--navy); background: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100% - 2 * var(--margin), 1200px); margin-inline: auto; }
+    .serif { font-family: var(--font-serif); font-weight: 400; font-variation-settings: 'opsz' 48; }
+    .muted { color: var(--muted-light); }
+    .kicker { display: flex; align-items: center; gap: 0.7rem; font-size: 0.84rem; color: var(--muted-light); }
+    .kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--peacock); }
+    [data-theme='forest'] .kicker, [data-theme='forest'] .muted { color: color-mix(in srgb, var(--ivory) 72%, var(--navy)); }
+    [data-theme='forest'] .kicker::before { background: var(--copper-light); }
+    [data-theme] { background: var(--bg); color: var(--fg); }
+
+    /* Zeichen */
+    .mark { display: block; overflow: visible; }
+    .mark__c { fill: none; stroke: var(--mark-line, var(--navy)); stroke-width: 1.15; vector-effect: non-scaling-stroke; }
+    .mark__dot { fill: var(--mark-eye, var(--peacock)); }
+    .lockup { display: inline-flex; align-items: center; gap: 0.85em; }
+    .lockup .mark { width: 2.6em; }
+    .lockup__type { display: grid; line-height: 1; }
+    .lockup__name { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; font-variation-settings: 'opsz' 18; }
+    .lockup__suffix { margin-top: 0.45em; font-size: 0.55em; font-weight: 500; letter-spacing: 0.42em; text-transform: uppercase; opacity: 0.72; }
+    .lockup--stacked { flex-direction: column; gap: 1.1em; text-align: center; }
+    .lockup--stacked .mark { width: 4.2em; }
+    .lockup--stacked .lockup__suffix { margin-right: -0.42em; }
+
+    /* Kopf */
+    .top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.4rem; }
+    .top a { font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+    .top a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+    /* Auftakt */
+    .intro { min-height: calc(100svh - 5rem); display: grid; align-content: center; justify-items: center; gap: 3rem; padding-block: 3rem 6rem; text-align: center; }
+    .intro .mark { width: min(78vw, 30rem); }
+    .intro .mark__c { vector-effect: none; stroke-width: 0.11; }
+    .intro h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); line-height: 1.08; letter-spacing: -0.02em; }
+    .intro p { max-width: 34ch; margin-inline: auto; margin-top: 1rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .intro .mark__c { stroke-dasharray: 101 130; stroke-dashoffset: 101; animation: draw 1.8s cubic-bezier(0.77, 0, 0.175, 1) 0.2s forwards; }
+      .intro .mark__c--l { animation-name: draw, meetL; animation-duration: 1.8s, 1.4s; animation-delay: 0.2s, 1.4s; translate: -3px 0; }
+      .intro .mark__c--r { animation-name: draw, meetR; animation-duration: 1.8s, 1.4s; animation-delay: 0.2s, 1.4s; translate: 3px 0; }
+      .intro .mark__dot { opacity: 0; transform-origin: 22px 14px; scale: 0.3; animation: open 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) 2.4s forwards; }
+    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes meetL { to { translate: 0 0; } }
+    @keyframes meetR { to { translate: 0 0; } }
+    @keyframes open { to { opacity: 1; scale: 1; } }
+
+    /* Abschnitte */
+    section { padding-block: clamp(5rem, 10vw, 8.5rem); }
+    .split { display: grid; gap: 3rem; }
+    @media (min-width: 900px) { .split { grid-template-columns: 5fr 7fr; gap: 6vw; align-items: center; } }
+    h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin-top: 1.2rem; }
+    .body { margin-top: 1.4rem; max-width: 46ch; }
+
+    .ideas { list-style: none; padding: 0; display: grid; gap: 0; margin-top: 3rem; border-top: 1px solid var(--rule-light); }
+    .ideas li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.5rem; align-items: center; padding-block: 1.8rem; border-bottom: 1px solid var(--rule-light); }
+    .ideas svg { width: 4.5rem; }
+    .ideas h3 { font-size: 1.3rem; line-height: 1.2; }
+    .ideas p { margin-top: 0.3rem; color: var(--muted-light); max-width: 52ch; }
+    .ideas .ghost .mark__c { stroke: color-mix(in srgb, var(--navy) 30%, transparent); }
+    .ideas .ghost .mark__eye { fill: color-mix(in srgb, var(--navy) 12%, transparent); }
+    .ideas .hl-c .mark__c { stroke: var(--peacock); stroke-width: 1.6; }
+
+    .construct { width: 100%; }
+    .construct text { font-family: var(--font-sans); font-size: 1.25px; fill: var(--muted-light); }
+    .construct .g { fill: none; stroke: color-mix(in srgb, var(--navy) 26%, transparent); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+    .construct .d { stroke-dasharray: 3 3; }
+    .construct .m { fill: none; stroke: var(--navy); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .construct .e { fill: var(--peacock); }
+    .construct .p { fill: var(--navy); }
+    .construct .a { fill: none; stroke: var(--peacock); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
+
+    /* Varianten */
+    .grid { display: grid; gap: 1.25rem; margin-top: 3rem; }
+    @media (min-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } .grid .wide { grid-column: 1 / -1; } }
+    .tile { min-height: 18rem; display: grid; place-items: center; padding: 3rem 2rem; border-radius: 4px; font-size: clamp(1rem, 0.8rem + 1vw, 1.45rem); }
+    .tile.wide { min-height: 22rem; font-size: clamp(1.1rem, 0.7rem + 1.8vw, 2.2rem); }
+    .tile--paper { background: var(--ivory); border: 1px solid var(--rule-light); }
+    .tile--stone { background: var(--stone); }
+    .tile--forest { background: var(--navy); color: var(--ivory); --mark-line: var(--ivory); --mark-eye: var(--copper-light); }
+    .tile--copper { background: var(--peacock); color: var(--ivory); --mark-line: var(--ivory); --mark-eye: var(--navy); }
+    .cap { margin-top: 0.8rem; font-size: 0.84rem; color: var(--muted-light); }
+
+    .sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; padding: 3rem 2rem; border: 1px solid var(--rule-light); border-radius: 4px; }
+    .sizes figure { display: grid; gap: 0.8rem; justify-items: start; }
+    .sizes figcaption { font-size: 0.8rem; color: var(--muted-light); }
+
+    /* Anwendungen */
+    .apps { display: grid; gap: 2.5rem; margin-top: 3rem; }
+    @media (min-width: 900px) { .apps { grid-template-columns: 7fr 5fr; align-items: start; } }
+    .desk { background: var(--stone); border-radius: 4px; padding: clamp(2rem, 5vw, 4rem); display: grid; gap: 1.6rem; justify-items: center; }
+    .card { width: min(100%, 23rem); aspect-ratio: 85 / 55; border-radius: 3px; box-shadow: 0 1px 2px rgb(28 51 38 / 0.08), 0 18px 40px -18px rgb(28 51 38 / 0.35); }
+    .card--front { background: var(--navy); display: grid; place-items: center; --mark-line: var(--ivory); --mark-eye: var(--copper-light); }
+    .card--front .mark { width: 28%; }
+    .card--back { background: #fbfaf7; padding: 7% 8%; display: grid; grid-template-rows: auto 1fr auto; font-size: clamp(0.62rem, 1.9vw, 0.8rem); line-height: 1.5; transform: rotate(-2deg); }
+    .card--back .lockup { font-size: 0.95em; }
+    .card--back .lockup .mark { width: 2.2em; }
+    .card__name { align-self: end; font-family: var(--font-serif); font-size: 1.45em; }
+    .card__role { color: var(--muted-light); }
+    .card__foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9em; padding-top: 0.7em; border-top: 1px solid var(--rule-light); color: var(--muted-light); }
+    .report { background: #fbfaf7; aspect-ratio: 210 / 297; border-radius: 2px; padding: 12% 11%; display: grid; grid-template-rows: auto 1fr auto; box-shadow: 0 1px 2px rgb(28 51 38 / 0.08), 0 24px 50px -24px rgb(28 51 38 / 0.4); }
+    .report .lockup { font-size: clamp(0.6rem, 1.3vw, 0.85rem); }
+    .report__title { align-self: end; font-family: var(--font-serif); font-size: clamp(1.3rem, 0.9rem + 1.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.01em; }
+    .report__sub { margin-top: 0.6rem; font-size: 0.82rem; color: var(--muted-light); }
+    .report__eye { width: 18%; margin-top: 2.2rem; }
+    .report__eye .mark__c { stroke: color-mix(in srgb, var(--navy) 35%, transparent); }
+    .tab { margin-top: 2.5rem; background: #e9e5dc; border-radius: 10px 10px 0 0; padding: 0.55rem 0.9rem 0; display: flex; }
+    .tab span { display: inline-flex; align-items: center; gap: 0.55rem; background: var(--ivory); border-radius: 8px 8px 0 0; padding: 0.55rem 1rem; font-size: 0.8rem; }
+    .tab img { width: 16px; height: 16px; }
+
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin-top: 3rem; }
+    .sw { border-radius: 4px; padding: 6rem 1.2rem 1.2rem; font-size: 0.84rem; line-height: 1.45; }
+    .sw strong { display: block; font-weight: 500; font-size: 0.95rem; }
+
+    .closing { text-align: center; }
+    .closing .mark { width: 5rem; margin: 0 auto 2rem; }
+    .closing p { max-width: 40ch; margin: 1.2rem auto 0; }
+    .closing a.btn { display: inline-flex; margin-top: 2.2rem; padding: 0.95rem 1.6rem; border-radius: 999px; background: var(--ivory); color: var(--navy); text-decoration: none; font-weight: 500; font-size: 0.92rem; }
+    .closing a.btn:hover { background: var(--copper-light); }
+    footer { padding-block: 2rem 3rem; font-size: 0.84rem; color: var(--muted-light); text-align: center; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="m" viewBox="0 0 44 28">
+        <circle class="mark__c mark__c--l" cx="16" cy="14" r="12" pathLength="100"/>
+        <circle class="mark__c mark__c--r" cx="28" cy="14" r="12" pathLength="100"/>
+        <circle class="mark__dot" cx="22" cy="14" r="1.75"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="wrap top">
+    <span class="lockup" style="font-size:0.95rem"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><circle class="mark__c" cx="16" cy="14" r="12"/><circle class="mark__c" cx="28" cy="14" r="12"/><circle class="mark__dot" cx="22" cy="14" r="1.75"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span>
+    <a href="../">← Zur Website</a>
+  </header>
+
+  <main>
+    <div class="wrap intro">
+      <svg class="mark" viewBox="0 0 44 28" role="img" aria-label="Das Zeichen von Interconsulta: zwei Kreise, deren Schnittfläche ein Auge bildet">
+        <circle class="mark__c mark__c--l" cx="16" cy="14" r="12" pathLength="100"/>
+        <circle class="mark__c mark__c--r" cx="28" cy="14" r="12" pathLength="100"/>
+        <circle class="mark__dot" cx="22" cy="14" r="1.75"/>
+      </svg>
+      <div>
+        <p class="kicker" style="justify-content:center">Das neue Zeichen</p>
+        <h1 class="serif" style="margin-top:1.2rem">Zwei Kreise auf gleicher Höhe.<br>Und ein Punkt.</h1>
+        <p class="muted">Ein Zeichen, das in einem Blick erzählt, wofür Interconsulta seit 1964 steht.</p>
+      </div>
+    </div>
+
+    <section data-theme="light">
+      <div class="wrap">
+        <p class="kicker">01 Die Idee</p>
+        <h2 class="serif">Drei Gedanken in einer Form.</h2>
+        <ul class="ideas">
+          <li>
+            <svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="16" cy="14" r="12" fill="none" stroke="var(--navy)" stroke-width="1.15" vector-effect="non-scaling-stroke"/><circle cx="28" cy="14" r="12" fill="none" stroke="var(--navy)" stroke-width="1.15" vector-effect="non-scaling-stroke"/><line x1="-2" y1="14" x2="46" y2="14" stroke="var(--peacock)" stroke-width="1.2" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/></svg>
+            <div><h3 class="serif">Auf Augenhöhe</h3><p>Zwei gleich grosse Kreise auf derselben Linie: Ihr Unternehmen und wir. Keiner steht über dem anderen. Inter heisst «dazwischen»: Unsere Arbeit liegt im gemeinsamen Raum.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="16" cy="14" r="12" fill="none" stroke="color-mix(in srgb, var(--navy) 35%, transparent)" stroke-width="1.15" vector-effect="non-scaling-stroke"/><circle cx="28" cy="14" r="12" fill="none" stroke="color-mix(in srgb, var(--navy) 35%, transparent)" stroke-width="1.15" vector-effect="non-scaling-stroke"/><path d="M22 3.608A12 12 0 0 1 22 24.392A12 12 0 0 1 22 3.608Z" fill="none" stroke="var(--peacock)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+            <div><h3 class="serif">Mit Weitblick</h3><p>Wo sich beide begegnen, entsteht die Form eines Auges. Der Leitsatz der Website wird zum Bild.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 44 28" aria-hidden="true"><circle cx="16" cy="14" r="12" fill="none" stroke="color-mix(in srgb, var(--navy) 35%, transparent)" stroke-width="1.15" vector-effect="non-scaling-stroke"/><circle cx="28" cy="14" r="12" fill="none" stroke="color-mix(in srgb, var(--navy) 35%, transparent)" stroke-width="1.15" vector-effect="non-scaling-stroke"/><circle cx="22" cy="14" r="1.75" fill="var(--peacock)"/></svg>
+            <div><h3 class="serif">Auf den Punkt</h3><p>In der Mitte des Auges sitzt ein kleiner Punkt in Kupfer: der genaue, prüfende Blick. Er ist die einzige Farbe im Zeichen und taucht auf der Website überall dort auf, wo es wichtig wird.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-theme="sand">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">02 Die Konstruktion</p>
+          <h2 class="serif">Keine Laune. Geometrie.</h2>
+          <p class="body">Der Abstand der beiden Mittelpunkte entspricht genau dem Radius. Diese Figur heisst Vesica piscis und ist eines der ältesten Zeichen für Begegnung. Höhe und Breite des Auges stehen im Verhältnis √3 zu 1. Der Punkt sitzt genau in der Mitte.</p>
+          <p class="body muted">Das passt zu einer Revisionsgesellschaft: Jedes Mass ist begründet, nichts ist zufällig. Das Zeichen lässt sich mit Zirkel und Lineal nachprüfen.</p>
+        </div>
+        <svg class="construct" viewBox="-3 -5 56 38" role="img" aria-label="Konstruktionszeichnung: Abstand der Mittelpunkte gleich Radius">
+          <line class="g d" x1="-3" y1="14" x2="47" y2="14"/>
+          <line class="g d" x1="22" y1="-2.4" x2="22" y2="33"/>
+          <line class="g d" x1="16" y1="-3" x2="16" y2="31"/>
+          <line class="g d" x1="28" y1="-3" x2="28" y2="31"/>
+          <path class="a" d="M22 3.608A12 12 0 0 1 22 24.392A12 12 0 0 1 22 3.608Z" style="stroke-dasharray:3 2"/>
+          <circle class="m" cx="16" cy="14" r="12"/>
+          <circle class="m" cx="28" cy="14" r="12"/>
+          <circle class="p" cx="16" cy="14" r="0.45"/>
+          <circle class="p" cx="28" cy="14" r="0.45"/>
+          <circle class="e" cx="22" cy="14" r="1.75"/>
+          <text x="22" y="-3.4" text-anchor="middle">Punkt: Mitte des Auges</text>
+          <line class="a" x1="16" y1="14" x2="7.515" y2="22.485"/>
+          <text x="9.2" y="19.6">r</text>
+          <line class="g" x1="16" y1="29.5" x2="28" y2="29.5"/>
+          <line class="g" x1="16" y1="28.8" x2="16" y2="30.2"/><line class="g" x1="28" y1="28.8" x2="28" y2="30.2"/>
+          <text x="22" y="32.2" text-anchor="middle">Abstand = r</text>
+          <line class="g" x1="44.5" y1="3.608" x2="44.5" y2="24.392"/>
+          <line class="g" x1="43.8" y1="3.608" x2="45.2" y2="3.608"/><line class="g" x1="43.8" y1="24.392" x2="45.2" y2="24.392"/>
+          <line class="g d" x1="22" y1="3.608" x2="44.5" y2="3.608"/><line class="g d" x1="22" y1="24.392" x2="44.5" y2="24.392"/>
+          <text x="45.6" y="14.4">r·√3</text>
+        </svg>
+      </div>
+    </section>
+
+    <section data-theme="light">
+      <div class="wrap">
+        <p class="kicker">03 Zeichen und Name</p>
+        <h2 class="serif">Ruhig, beständig, ohne Mode.</h2>
+        <p class="body">Der Name steht in gesperrten Grossbuchstaben der Hausschrift. Keine zweite Schrift, kein Effekt. Das Zeichen trägt die Idee, der Name bleibt still daneben.</p>
+        <div class="grid">
+          <div class="tile tile--paper wide"><span class="lockup"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span></div>
+          <div class="tile tile--forest"><span class="lockup lockup--stacked"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span></div>
+          <div class="tile tile--stone"><span class="lockup lockup--stacked"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span></div>
+          <div class="tile tile--copper"><svg class="mark" viewBox="0 0 44 28" style="width:9rem" aria-hidden="true"><use href="#m"/></svg></div>
+          <div class="tile tile--paper"><svg class="mark" viewBox="0 0 44 28" style="width:9rem" aria-hidden="true"><use href="#m"/></svg></div>
+        </div>
+
+        <div class="sizes" aria-label="Das Zeichen in verschiedenen Grössen">
+          <figure><svg class="mark" viewBox="0 0 44 28" style="width:120px" aria-hidden="true"><use href="#m"/></svg><figcaption>120 px</figcaption></figure>
+          <figure><svg class="mark" viewBox="0 0 44 28" style="width:64px" aria-hidden="true"><use href="#m"/></svg><figcaption>64 px</figcaption></figure>
+          <figure><svg class="mark" viewBox="0 0 44 28" style="width:36px" aria-hidden="true"><use href="#m"/></svg><figcaption>36 px</figcaption></figure>
+          <figure><img src="../assets/favicon.svg" width="32" height="32" alt=""><figcaption>App-Symbol</figcaption></figure>
+          <figure><img src="../assets/favicon.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+        </div>
+        <p class="cap">Das Zeichen bleibt bis zur kleinsten Grösse lesbar, weil es nur aus zwei Kreisen und einem Punkt besteht.</p>
+      </div>
+    </section>
+
+    <section data-theme="light" style="padding-top:0">
+      <div class="wrap">
+        <p class="kicker">04 Im Alltag</p>
+        <h2 class="serif">Vom Briefkopf bis zum Browser.</h2>
+        <div class="apps">
+          <div>
+            <div class="desk">
+              <div class="card card--front"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg></div>
+              <div class="card card--back">
+                <span class="lockup"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span>
+                <div style="align-self:end"><p class="card__name">Claudio Piubel</p><p class="card__role">Inhaber</p></div>
+                <div class="card__foot"><span>Waaggasse 5, 8001 Zürich</span><span>+41 44 360 30 43</span></div>
+              </div>
+            </div>
+            <p class="cap">Visitenkarte: vorne nur das Zeichen, hinten der Name.</p>
+            <div class="tab" aria-hidden="true"><span><img src="../assets/favicon.svg" alt="">Interconsulta Audit AG</span></div>
+            <p class="cap">Im Browser-Tab.</p>
+          </div>
+          <div>
+            <div class="report">
+              <span class="lockup"><svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg><span class="lockup__type"><span class="lockup__name">Interconsulta</span><span class="lockup__suffix">Audit AG</span></span></span>
+              <div style="align-self:end">
+                <p class="report__title">Bericht der Revisionsstelle</p>
+                <p class="report__sub">zur Jahresrechnung 2026</p>
+                <svg class="mark report__eye" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg>
+              </div>
+              <span></span>
+            </div>
+            <p class="cap">Deckblatt eines Revisionsberichts. Muster, keine echten Kundendaten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-theme="sand">
+      <div class="wrap">
+        <p class="kicker">05 Farben</p>
+        <h2 class="serif">Vier Farben. Mehr braucht es nicht.</h2>
+        <div class="swatches">
+          <div class="sw" style="background:var(--navy);color:var(--ivory)"><strong>Waldgrün</strong>#1C3326<br>Schrift, Zeichen</div>
+          <div class="sw" style="background:var(--peacock);color:var(--ivory)"><strong>Kupfer</strong>#A85D1C<br>Der Punkt, Akzente</div>
+          <div class="sw" style="background:var(--stone)"><strong>Stein</strong>#E6E1D7<br>Flächen</div>
+          <div class="sw" style="background:var(--ivory);border:1px solid var(--rule-light)"><strong>Papier</strong>#F8F6F1<br>Grund</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" data-theme="forest">
+      <div class="wrap" style="--mark-line: var(--ivory); --mark-eye: var(--copper-light)">
+        <svg class="mark" viewBox="0 0 44 28" aria-hidden="true"><use href="#m"/></svg>
+        <h2 class="serif">Auf Augenhöhe. Mit Weitblick.</h2>
+        <p class="muted">Zum ersten Mal sagt nicht nur der Satz, wofür Interconsulta steht, sondern auch das Zeichen.</p>
+        <a class="btn" href="../">Zur Website, Version 8</a>
+      </div>
+    </section>
+  </main>
+  <footer>Entwurf · Prototyp, nicht veröffentlicht</footer>
+</body>
+</html>
