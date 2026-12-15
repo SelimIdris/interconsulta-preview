@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Der Haken – das Zeichen von Interconsulta Audit AG (Prototyp Version 11)</title>
+  <meta name="description" content="Das Zeichen von Interconsulta Audit AG: Herkunft, Idee, Konstruktion und Anwendungen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c3326">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css">
+  <script>
+    (function () { var d = document.documentElement; d.classList.add('js'); try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok'); } catch (e) {} })();
+  </script>
+  <style>
+    body { background: var(--paper); }
+    .lp-top { position: fixed; inset: 0 0 auto; z-index: 50; height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--m); color: var(--paper); transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease; }
+    .lp-top.is-light { background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--forest); box-shadow: 0 1px 0 var(--rule); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .lp-top a { text-decoration: none; font: 500 .88rem/1 var(--sans); }
+    .lp-top .lockup { color: inherit; font-size: .9rem; }
+    .lp-top .lockup__word small { color: inherit; opacity: .7; }
+    .lp-top .lockup__tick { color: var(--copper-light); }
+    .lp-top.is-light .lockup__tick { color: var(--copper); }
+    .sec { padding: var(--pad) 0; }
+    .sec--forest { background: var(--forest); color: var(--paper); --rule: color-mix(in srgb, var(--paper) 17%, transparent); --muted: color-mix(in srgb, var(--paper) 72%, var(--forest)); }
+    .sec--forest .kicker__n { color: var(--copper-light); }
+    .sec--stone { background: var(--stone); --muted: color-mix(in srgb, var(--forest) 76%, var(--stone)); }
+    .sec--linen { background: var(--linen); }
+    .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
+    .two > *, .grid > * { min-width: 0; }
+    .body { font-size: clamp(1.02rem, .97rem + .25vw, 1.18rem); line-height: 1.6; text-wrap: pretty; max-width: 34rem; }
+    .body + .body { margin-top: 1rem; }
+    .serif-lead { font: 400 clamp(1.3rem, 1rem + 1.1vw, 2rem)/1.4 var(--serif); letter-spacing: -.01em; text-wrap: pretty; }
+
+    /* Hero */
+    .lp-hero { min-height: 100svh; background: var(--forest); color: var(--paper); display: grid; align-items: center; padding: 6rem 0 4rem; overflow: clip; position: relative; }
+    .lp-hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem; align-items: center; }
+    .lp-hero .kicker { color: color-mix(in srgb, var(--paper) 70%, var(--forest)); }
+    .lp-hero .kicker__n { color: var(--copper-light); }
+    .lp-hero h1 { font: 400 clamp(4rem, 1rem + 11vw, 13rem)/.86 var(--serif); letter-spacing: -.05em; }
+    .lp-hero h1 span { display: block; color: var(--copper-light); }
+    .lp-hero p.serif-lead { margin-top: 2rem; max-width: 30rem; color: color-mix(in srgb, var(--paper) 90%, var(--forest)); }
+    .lp-hero__mark { color: var(--copper-light); justify-self: end; width: min(100%, 34rem); }
+    .lp-hero__mark .tick { width: 100%; --td: 1100ms; }
+    .lp-hero .link-btn { color: var(--copper-light); margin-top: 1.6rem; }
+    .lp-hero__scroll { position: absolute; left: var(--m); bottom: 1.6rem; font: 500 .78rem/1 var(--sans); color: color-mix(in srgb, var(--paper) 60%, var(--forest)); }
+
+    /* 01 Herkunft: Kontenblatt */
+    .ledger { background: var(--sheet); padding: clamp(1.25rem, 3vw, 2.4rem); border-radius: 3px; box-shadow: 0 1px 1px rgb(28 51 38 / .06), 0 8px 18px -6px rgb(28 51 38 / .14), 0 40px 70px -30px rgb(28 51 38 / .3); transform: rotate(.8deg); font-variant-numeric: tabular-nums; }
+    .ledger__cap { display: flex; justify-content: space-between; font: 600 .78rem/1.3 var(--sans); color: var(--muted); padding-bottom: .8rem; border-bottom: 2px solid var(--forest); }
+    .ledger li { display: grid; grid-template-columns: minmax(0, 1fr) auto 2.2rem; align-items: center; gap: 1rem; padding: .7rem 0; border-bottom: 1px dashed color-mix(in srgb, var(--forest) 22%, transparent); font-size: .95rem; }
+    .ledger li b { font-weight: 500; }
+    .ledger li .tick { width: 1.35rem; color: var(--copper); --td: 380ms; }
+    .ledger li.ledger__total { border-bottom: 3px double var(--forest); font-weight: 600; padding-top: 1rem; }
+    .ledger li.ledger__total .tick { width: 2rem; --td: 700ms; }
+
+    /* 02 Drei Bedeutungen */
+    .words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+    .word { background: color-mix(in srgb, var(--paper) 6%, var(--forest)); border: 1px solid var(--rule); border-radius: 4px; padding: clamp(1.4rem, 3vw, 2.4rem); display: grid; align-content: start; gap: 1rem; min-height: 22rem; }
+    .word__art { height: 7rem; display: flex; align-items: flex-end; color: var(--copper-light); }
+    .word__art .tick { height: 100%; width: auto; }
+    .word h3 { font: 400 clamp(2rem, 1.3rem + 1.8vw, 3rem)/1 var(--serif); letter-spacing: -.02em; }
+    .word p { color: var(--muted); }
+    .word__num { position: relative; display: inline-block; font: 500 1.5rem/1 var(--sans); color: var(--paper); font-variant-numeric: tabular-nums; padding: .6rem .3rem; }
+    .word__num svg { position: absolute; inset: -18% -14%; width: 128%; height: 136%; overflow: visible; }
+    .word__num path { fill: none; stroke: var(--copper-light); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--ease-pen) 300ms; vector-effect: non-scaling-stroke; }
+    .is-in .word__num path { stroke-dashoffset: 0; }
+    .word__ticks { display: flex; gap: .2rem; align-items: flex-end; height: 100%; }
+    .word__ticks .tick { height: 45%; }
+    .word__ticks .tick:nth-child(2) { height: 70%; }
+    .word__ticks .tick:nth-child(3) { height: 100%; }
+
+    /* 03 Konstruktion */
+    .build { position: relative; background: var(--sheet); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--rule); padding: clamp(1.5rem, 4vw, 3.5rem); aspect-ratio: 1 / 1; max-height: 44rem; display: grid; place-items: center; overflow: hidden; }
+    .build::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 8.333% 8.333%; opacity: .55; }
+    .build svg { position: relative; width: 82%; height: auto; overflow: visible; }
+    .build .b-ink { fill: var(--copper); transition: opacity 500ms ease; }
+    .build.is-x .b-ink { opacity: .18; }
+    .build .b-line { fill: none; stroke: var(--forest); stroke-width: .45; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--ease-pen); }
+    .build .b-guide { fill: none; stroke: var(--forest); stroke-width: .3; stroke-dasharray: 1.4 1.4; opacity: 0; transition: opacity 600ms ease; }
+    .build .b-pt { fill: var(--forest); opacity: 0; transition: opacity 400ms ease; }
+    .build text { font: 500 3.6px var(--sans); fill: var(--forest); opacity: 0; transition: opacity 500ms ease; }
+    .build text.b-big { font: 400 6.5px var(--serif); fill: var(--copper-ink); }
+    .build.is-x .b-line { stroke-dashoffset: 0; }
+    .build.is-x .b-guide, .build.is-x .b-pt, .build.is-x text { opacity: 1; }
+    .build.is-x text, .build.is-x .b-guide { transition-delay: 600ms; }
+    .facts { display: grid; gap: 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+    .facts li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .facts strong { font: 400 1.9rem/1 var(--serif); color: var(--copper-ink); letter-spacing: -.02em; }
+    .facts span { font-size: .98rem; }
+    .facts em { font-style: normal; display: block; color: var(--muted); font-size: .9rem; }
+    .toggle { margin-top: 1.6rem; }
+
+    /* 04 Ihr Haken */
+    .pad { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: stretch; }
+    .pad__canvas { position: relative; background: var(--sheet); border-radius: 4px; box-shadow: 0 1px 1px rgb(28 51 38 / .06), 0 8px 18px -6px rgb(28 51 38 / .14); min-height: 26rem; touch-action: none; cursor: crosshair; overflow: hidden; }
+    .pad__canvas::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(transparent 0 2.4rem, color-mix(in srgb, var(--forest) 9%, transparent) 2.4rem calc(2.4rem + 1px)); pointer-events: none; }
+    .pad__canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .pad__ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; color: var(--muted); font: 400 clamp(1.2rem, 1rem + 1vw, 1.8rem)/1.3 var(--serif); padding: 2rem; transition: opacity 300ms ease; }
+    .pad.is-drawing .pad__ph, .pad.has-result .pad__ph { opacity: 0; }
+    .pad__res { background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; align-content: start; gap: 1rem; --rule: color-mix(in srgb, var(--paper) 17%, transparent); }
+    .pad__score { font: 400 clamp(4rem, 2.5rem + 4vw, 7rem)/.9 var(--serif); color: var(--copper-light); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .pad__score small { font: 500 .85rem/1 var(--sans); color: color-mix(in srgb, var(--paper) 70%, var(--forest)); letter-spacing: 0; display: block; margin-top: .6rem; }
+    .pad__msg { font: 400 1.25rem/1.4 var(--serif); }
+    .pad__tip { color: color-mix(in srgb, var(--paper) 78%, var(--forest)); font-size: .95rem; }
+    .pad__m { display: grid; gap: 0; border-top: 1px solid var(--rule); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .pad__m li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+    .pad__m li span:last-child { color: color-mix(in srgb, var(--paper) 65%, var(--forest)); }
+    .pad__res .btn { background: var(--paper); color: var(--forest); border-color: var(--paper); justify-self: start; }
+
+    /* 05 Zeichen und Name */
+    .grid { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+    .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tile { border-radius: 4px; padding: clamp(1.6rem, 4vw, 3rem); display: grid; place-items: center; min-height: 15rem; position: relative; }
+    .tile > small { position: absolute; left: 1rem; bottom: .9rem; font: 500 .72rem/1 var(--sans); opacity: .7; }
+    .tile--wide { grid-column: span 4; font-size: clamp(1.1rem, .6rem + 2vw, 2.4rem); }
+    .tile--sq { grid-column: span 2; }
+    .tile--third { grid-column: span 2; font-size: clamp(.9rem, .7rem + .6vw, 1.2rem); }
+    .tile--paper { background: var(--sheet); box-shadow: inset 0 0 0 1px var(--rule); }
+    .tile--forest { background: var(--forest); color: var(--paper); }
+    .tile--forest .lockup { color: var(--paper); }
+    .tile--forest .lockup__tick, .tile--forest .solo { color: var(--copper-light); }
+    .tile--forest .lockup__word small { color: color-mix(in srgb, var(--paper) 65%, var(--forest)); }
+    .tile--copper { background: var(--copper); color: var(--paper); }
+    .tile--copper .lockup, .tile--copper .lockup__tick, .tile--copper .lockup__word small, .tile--copper .solo { color: var(--paper); }
+    .tile--stone { background: var(--stone); }
+    .solo { width: clamp(5rem, 10vw, 8rem); color: var(--copper); }
+    .stack { display: grid; justify-items: center; gap: 1rem; }
+    .stack .tick { width: 3.4em; color: inherit; }
+    .stack b { font: 400 1.6em/1 var(--serif); }
+    .stack small { font: 500 .55em/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+    .sizes { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 2.5rem); flex-wrap: wrap; }
+    .sizes div { display: grid; justify-items: center; gap: .6rem; }
+    .sizes span { font: 500 .72rem/1 var(--sans); color: var(--muted); }
+    .sizes .tick { color: var(--copper); }
+
+    /* 06 Im Alltag */
+    .uses { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .use { border-radius: 4px; background: var(--stone); padding: clamp(1.25rem, 3vw, 2.5rem); display: grid; align-content: space-between; gap: 1.4rem; min-height: 22rem; position: relative; overflow: hidden; }
+    .use > p { font: 500 .8rem/1.3 var(--sans); color: var(--muted); }
+    .use--6 { grid-column: span 6; } .use--4 { grid-column: span 4; } .use--8 { grid-column: span 8; } .use--12 { grid-column: span 12; }
+    .flip { display: block; perspective: 1400px; background: none; border: 0; padding: 0; cursor: pointer; justify-self: center; width: min(100%, 26rem); aspect-ratio: 85 / 55; }
+    .flip__in { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 900ms var(--ease-io); }
+    .flip.is-flipped .flip__in { transform: rotateY(180deg); }
+    @media (hover: hover) and (pointer: fine) { .flip:hover .flip__in { transform: rotateY(180deg); } .flip.is-flipped:hover .flip__in { transform: none; } }
+    .flip__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px; box-shadow: 0 2px 4px rgb(28 51 38 / .12), 0 24px 40px -16px rgb(28 51 38 / .4); overflow: hidden; text-align: left; }
+    .flip__front { background: var(--forest); color: var(--copper-light); display: grid; place-items: center; }
+    .flip__front .tick { width: 30%; }
+    .flip__front span { position: absolute; left: 7%; bottom: 9%; font: 400 clamp(.8rem, .6rem + .5vw, 1rem)/1 var(--serif); color: var(--paper); }
+    .flip__back { background: var(--sheet); color: var(--forest); transform: rotateY(180deg); padding: 7% 7.5%; display: grid; align-content: space-between; }
+    .flip__back > span { display: block; }
+    .flip__back .lockup { font-size: clamp(.62rem, .5rem + .4vw, .8rem); }
+    .flip__back b { display: block; font: 400 clamp(1rem, .8rem + .7vw, 1.35rem)/1.1 var(--serif); }
+    .flip__back i { font-style: normal; display: block; font-size: clamp(.62rem, .55rem + .25vw, .78rem); color: var(--muted); margin-top: .25rem; }
+    .flip__back address { font-style: normal; font-size: clamp(.58rem, .5rem + .25vw, .72rem); line-height: 1.5; color: var(--muted); }
+    .use__hint { font: 500 .78rem/1 var(--sans); color: var(--muted); text-align: center; }
+    .paper-stamp { justify-self: center; width: min(100%, 17rem); aspect-ratio: 1; position: relative; background: var(--sheet); border-radius: 3px; box-shadow: 0 1px 2px rgb(28 51 38 / .1), 0 18px 30px -14px rgb(28 51 38 / .3); cursor: pointer; border: 0; padding: 0; }
+    .paper-stamp .stamp { position: absolute; left: 50%; top: 50%; width: 72%; translate: -50% -50%; transform: rotate(var(--r, -12deg)); color: var(--copper); bottom: auto; right: auto; }
+    .motion-ok .paper-stamp .stamp { opacity: 0; }
+    .motion-ok .paper-stamp.is-stamped .stamp { animation: slam2 480ms cubic-bezier(.3, 0, .2, 1) forwards; }
+    @keyframes slam2 { 0% { opacity: 0; transform: rotate(calc(var(--r) + 10deg)) scale(1.8); } 65% { opacity: .95; transform: rotate(calc(var(--r) - 1deg)) scale(.96); } 100% { opacity: .92; transform: rotate(var(--r)) scale(1); } }
+    .cover { justify-self: center; width: min(100%, 15rem); aspect-ratio: 210 / 297; background: var(--forest); color: var(--paper); border-radius: 2px 6px 6px 2px; padding: 12% 11%; display: grid; align-content: space-between; box-shadow: -4px 0 0 var(--forest-deep) inset, 0 24px 40px -18px rgb(28 51 38 / .55); }
+    .cover .tick { width: 32%; color: var(--copper-light); }
+    .cover b { font: 400 clamp(1rem, .8rem + .6vw, 1.35rem)/1.15 var(--serif); display: block; }
+    .cover i { font-style: normal; font-size: .72rem; color: color-mix(in srgb, var(--paper) 70%, var(--forest)); display: block; margin-top: .5rem; }
+    .tabbar { background: color-mix(in srgb, var(--forest) 10%, var(--stone)); border-radius: 10px 10px 0 0; padding: .6rem .6rem 0; display: flex; gap: .4rem; }
+    .tabbar div { display: flex; align-items: center; gap: .55rem; background: var(--sheet); border-radius: 8px 8px 0 0; padding: .65rem .9rem; font-size: .8rem; min-width: 0; }
+    .tabbar div + div { background: transparent; color: var(--muted); }
+    .tabbar img { width: 16px; height: 16px; }
+    .tabbar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browser { background: var(--sheet); border-radius: 0 0 10px 10px; padding: 1rem; font-size: .8rem; color: var(--muted); }
+    .checks { display: grid; gap: .3rem; background: var(--sheet); padding: 1.4rem; border-radius: 4px; box-shadow: 0 1px 2px rgb(28 51 38 / .08); }
+    .check { display: flex; align-items: center; gap: .9rem; background: none; border: 0; padding: .6rem 0; cursor: pointer; text-align: left; font-size: 1rem; }
+    .check__box { position: relative; width: 1.35rem; height: 1.35rem; border: 1.5px solid var(--forest); border-radius: 3px; flex: none; }
+    .check__box .tick { position: absolute; width: 1.9rem; left: .1rem; bottom: .12rem; color: var(--copper); --td: 300ms; }
+    .check[aria-checked='true'] span:last-child { color: var(--muted); }
+
+    /* 07 Farben */
+    .swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .sw { border: 0; border-radius: 4px; padding: 1.2rem; min-height: 12rem; display: grid; align-content: end; text-align: left; cursor: pointer; font: inherit; gap: .2rem; transition: transform 160ms var(--ease-out); }
+    .sw:active { transform: scale(.98); }
+    .sw b { font: 400 1.35rem/1.1 var(--serif); }
+    .sw span { font: 500 .78rem/1.3 var(--sans); opacity: .8; font-variant-numeric: tabular-nums; }
+
+    /* 08 Bewegung */
+    .motion-demo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+    .scrub { background: var(--forest); border-radius: 4px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1.6rem; justify-items: center; }
+    .scrub .tick { width: min(60%, 16rem); color: var(--copper-light); }
+    .scrub input { width: 100%; accent-color: var(--copper-light); }
+    .scrub__row { display: flex; align-items: center; gap: 1rem; width: 100%; color: var(--paper); font: 500 .8rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+    .scrub__row button { background: none; border: 1px solid color-mix(in srgb, var(--paper) 50%, transparent); color: var(--paper); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; font: 500 .8rem/1 var(--sans); white-space: nowrap; }
+    .scrub__row output { min-width: 3.5rem; text-align: right; }
+
+    /* Schluss */
+    .closing { background: var(--forest); color: var(--paper); padding: var(--pad) 0; text-align: center; overflow: clip; }
+    .closing h2 { font: 400 clamp(2.8rem, 1rem + 7vw, 8rem)/.95 var(--serif); letter-spacing: -.04em; }
+    .closing h2 span { display: block; color: var(--copper-light); }
+    .closing .tick { width: clamp(5rem, 10vw, 8rem); color: var(--copper-light); margin: 0 auto 2.5rem; }
+    .closing .btn { background: var(--paper); color: var(--forest); border-color: var(--paper); margin-top: 3rem; }
+    .closing p { margin-top: 2rem; color: color-mix(in srgb, var(--paper) 70%, var(--forest)); font-size: .85rem; }
+
+    @media (max-width: 1000px) {
+      .two, .pad, .motion-demo, .lp-hero__grid { grid-template-columns: 1fr; }
+      .lp-hero__mark { justify-self: start; width: min(70%, 22rem); order: -1; }
+      .words { grid-template-columns: 1fr; }
+      .word { min-height: 0; }
+      .tiles { grid-template-columns: 1fr 1fr; }
+      .tile--wide { grid-column: 1 / -1; }
+      .tile--sq, .tile--third { grid-column: span 1; }
+      .use--6, .use--4, .use--8 { grid-column: 1 / -1; }
+      .swatches { grid-template-columns: 1fr 1fr; }
+      .swatches .sw:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .tiles { grid-template-columns: 1fr; }
+      .tile--sq, .tile--third { grid-column: 1 / -1; }
+      .tile { min-height: 11rem; }
+      .tile--wide { font-size: 1rem; }
+      .pad__canvas { min-height: 22rem; }
+      .lp-top .lockup__word small { display: none; }
+      .lp-top > a:last-child { font-size: .8rem; }
+    }
+    .obj { background: #0f1d15; color: var(--paper); --muted: color-mix(in srgb, var(--paper) 72%, var(--forest)); }
+    .obj .kicker__n { color: var(--copper-light); }
+    .obj__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: center; }
+    .obj__view { position: relative; aspect-ratio: 1 / 1; background: radial-gradient(closest-side, rgb(214 164 110 / .16), transparent 72%); }
+    .obj__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+    .obj__view canvas:active { cursor: grabbing; }
+    .obj__fb { position: absolute; inset: auto 0 1rem; text-align: center; font-size: .9rem; color: var(--muted); }
+    .obj__chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+    .obj__chips button { font: 500 .88rem/1 var(--sans); padding: .75rem 1.1rem; min-height: 44px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); background: transparent; color: var(--paper); cursor: pointer; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out); }
+    .obj__chips button:active { transform: scale(.97); }
+    .obj__chips button[aria-pressed='true'] { background: var(--copper-light); border-color: var(--copper-light); color: var(--forest-deep); }
+    .obj__age { display: grid; gap: .6rem; margin-top: 1.6rem; font: 500 .85rem/1 var(--sans); color: var(--muted); max-width: 26rem; }
+    .obj__age output { color: var(--copper-light); font-variant-numeric: tabular-nums; }
+    .obj__age input { accent-color: var(--copper-light); width: 100%; }
+    @media (max-width: 900px) { .obj__grid { grid-template-columns: 1fr; } .obj__view { aspect-ratio: 4 / 3; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="lp-top" data-top>
+    <a href="../" data-lock aria-label="Zur Website, Version 11"></a>
+    <a href="../">← Zur Website</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="lp-hero" aria-labelledby="lp-title">
+      <div class="wrap lp-hero__grid">
+        <div>
+          <p class="kicker"><span class="kicker__n">IC</span>Das Zeichen von Interconsulta Audit AG</p>
+          <h1 id="lp-title">Der <span>Haken.</span></h1>
+          <p class="serif-lead">Das Arbeitszeichen unseres Berufs. Ab heute hat es einen Absender.</p>
+          <button class="link-btn" type="button" data-redraw>Noch einmal zeichnen</button>
+        </div>
+        <div class="lp-hero__mark" data-hero-mark></div>
+      </div>
+      <p class="lp-hero__scroll" aria-hidden="true">Scrollen ↓</p>
+    </section>
+
+    <section class="sec obj" aria-labelledby="s0">
+      <div class="wrap obj__grid">
+        <div class="obj__view"><canvas data-obj aria-label="Der Haken als Kupferobjekt in 3D. Mit Maus oder Finger drehbar."></canvas><p class="obj__fb" hidden>Ihr Browser zeigt kein 3D an. Das Zeichen bleibt dasselbe.</p></div>
+        <div>
+          <p class="kicker"><span class="kicker__n">00</span>Das Objekt</p>
+          <h2 class="h2" id="s0">Ein Haken zum Anfassen.</h2>
+          <p class="body" style="margin-top:1.6rem">Massiv in Kupfer gegossen und live in Ihrem Browser berechnet. Ziehen Sie daran, und er dreht sich.</p>
+          <p class="body">Und sehen Sie, was die Zeit aus Kupfer macht: Es wird grün. Genau darum sind Kupfer und Waldgrün unsere zwei Farben.</p>
+          <div class="obj__chips" role="group" aria-label="Oberfläche">
+            <button type="button" data-fin="polished" aria-pressed="true">Poliert</button>
+            <button type="button" data-fin="brushed" aria-pressed="false">Gebürstet</button>
+            <button type="button" data-fin="patina" aria-pressed="false">Patina</button>
+          </div>
+          <label class="obj__age"><span>Alter: <output data-obj-year>1964</output></span><input type="range" min="1964" max="2026" value="1964" data-obj-range></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s1">
+      <div class="wrap two">
+        <div data-reveal>
+          <p class="kicker"><span class="kicker__n">01</span>Die Herkunft</p>
+          <h2 class="h2" id="s1">Wer prüft, setzt Haken.</h2>
+          <p class="body" style="margin-top:1.6rem">Neben jede Zahl, die stimmt, setzt die Revisorin oder der Revisor einen Haken. Erst wenn alles abgehakt ist, gilt eine Rechnung als geprüft.</p>
+          <p class="body">Kein Zeichen beschreibt unsere Arbeit genauer. Darum ist es jetzt unser Zeichen.</p>
+        </div>
+        <div class="ledger" data-reveal data-ledger>
+          <p class="ledger__cap"><span>Bilanz per 31. Dezember · Auszug</span><span>CHF</span></p>
+          <ol data-ledger-rows></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--forest" aria-labelledby="s2">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker"><span class="kicker__n">02</span>Die Idee</p>
+          <h2 class="h2" id="s2">Ein Wort, drei Bedeutungen.</h2>
+          <p class="lead">Kaum ein Wort passt so gut zu einer Revisionsstelle. Und es funktioniert in jedem Gespräch.</p>
+        </header>
+        <div class="words" data-words>
+          <article class="word" data-reveal>
+            <div class="word__art" data-art="one"></div>
+            <h3>der Haken</h3>
+            <p>Das Zeichen neben jeder Zahl, die stimmt. Wir setzen ihn erst, wenn wir sicher sind.</p>
+          </article>
+          <article class="word" data-reveal>
+            <div class="word__art"><span class="word__num">565’020.00<svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 24C9 9 44 4 70 5c27 1 46 7 45 19-1 13-30 17-58 16C27 39 5 35 7 21 9 10 30 6 52 5"/></svg></span></div>
+            <h3>einen Haken haben</h3>
+            <p>Wenn etwas nicht stimmt, finden wir es. Lieber wir jetzt als später jemand anderes.</p>
+          </article>
+          <article class="word" data-reveal>
+            <div class="word__art" data-art="three"></div>
+            <h3>nachhaken</h3>
+            <p>Wir fragen, bis wir verstehen. Freundlich, auf Augenhöhe und so lange wie nötig.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s3">
+      <div class="wrap two">
+        <div data-reveal>
+          <p class="kicker"><span class="kicker__n">03</span>Die Konstruktion</p>
+          <h2 class="h2" id="s3">Erst genau hinschauen. Dann weit blicken.</h2>
+          <ul class="facts">
+            <li><strong>55°</strong><span>Der Abstrich: kurz und steil.<em>Genau hinschauen, bevor man urteilt.</em></span></li>
+            <li><strong>1 : 3</strong><span>Der Aufstrich ist dreimal so lang.<em>Weitblick, wie es im Leitsatz steht.</em></span></li>
+            <li><strong>51°</strong><span>Er steigt fast so steil, wie der Abstrich fällt.<em>Ruhig, nicht übermütig.</em></span></li>
+            <li><strong>Feder</strong><span>Schmal angesetzt, kräftig im Knick, spitz auslaufend.<em>Wie von Hand, aber präzise.</em></span></li>
+          </ul>
+          <button class="btn btn--ghost toggle" type="button" data-build-btn aria-pressed="false">Konstruktion zeigen</button>
+        </div>
+        <div class="build" data-build data-reveal></div>
+      </div>
+    </section>
+
+    <section class="sec sec--stone" aria-labelledby="s4">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker"><span class="kicker__n">04</span>Ihr Haken</p>
+          <h2 class="h2" id="s4">Zeichnen Sie einen Haken.</h2>
+          <p class="lead">Mit der Maus oder dem Finger, in einem Zug. Wir vergleichen ihn mit unserem: Winkel, Proportion, Schwung.</p>
+        </header>
+        <div class="pad" data-pad>
+          <div class="pad__canvas" data-reveal>
+            <canvas aria-label="Zeichenfläche für Ihren Haken"></canvas>
+            <p class="pad__ph" aria-hidden="true">Hier zeichnen.<br>Kurz nach unten, lang nach oben.</p>
+          </div>
+          <div class="pad__res" aria-live="polite" data-reveal>
+            <p class="pad__score" data-score>– <small>Übereinstimmung mit unserem Haken</small></p>
+            <p class="pad__msg" data-msg>Noch kein Haken gesetzt.</p>
+            <p class="pad__tip" data-tip>Tipp: Der lange Strich darf ruhig dreimal so lang werden wie der kurze.</p>
+            <ul class="pad__m" data-m></ul>
+            <button class="btn" type="button" data-clear>Neu zeichnen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s5">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker"><span class="kicker__n">05</span>Zeichen und Name</p>
+          <h2 class="h2" id="s5">Steht für sich. Und neben dem Namen.</h2>
+          <p class="lead">Der Haken ragt über den Namen hinaus. Er ist das Einzige, was nach oben will.</p>
+        </header>
+        <div class="grid tiles" data-reveal>
+          <div class="tile tile--paper tile--wide" data-lockup="paper"><small>Hauptversion</small></div>
+          <div class="tile tile--forest tile--sq" data-solo><small>Zeichen allein</small></div>
+          <div class="tile tile--forest tile--third" data-lockup="forest"><small>Auf Waldgrün</small></div>
+          <div class="tile tile--copper tile--third" data-stack><small>Gestapelt, auf Kupfer</small></div>
+          <div class="tile tile--stone tile--third"><div class="sizes" data-sizes></div><small>Kleinste Grössen</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--linen" aria-labelledby="s6">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker"><span class="kicker__n">06</span>Im Alltag</p>
+          <h2 class="h2" id="s6">Überall, wo geprüft wird.</h2>
+        </header>
+        <div class="grid uses">
+          <div class="use use--6" data-reveal>
+            <p>Visitenkarte</p>
+            <button class="flip" type="button" data-flip aria-label="Visitenkarte umdrehen"><span class="flip__in">
+              <span class="flip__face flip__front" data-card-front><span>Interconsulta</span></span>
+              <span class="flip__face flip__back"><span data-card-lock></span><span><b>Claudio Piubel</b><i>Inhaber</i></span><address>Waaggasse 5, CH-8001 Zürich<br>+41 44 360 30 43 · info@interconsulta.ch</address></span>
+            </span></button>
+            <p class="use__hint">Zum Umdrehen antippen</p>
+          </div>
+          <div class="use use--6" data-reveal>
+            <p>Prüfstempel</p>
+            <button class="paper-stamp" type="button" data-stamp aria-label="Stempeln"></button>
+            <p class="use__hint">Antippen, um zu stempeln</p>
+          </div>
+          <div class="use use--4" data-reveal>
+            <p>Berichtsdeckblatt</p>
+            <div class="cover" data-cover><span data-cover-tick></span><span><b>Bericht der Revisionsstelle</b><i>zur Jahresrechnung 2026<br>Muster AG, Zürich</i></span></div>
+          </div>
+          <div class="use use--8" data-reveal>
+            <p>Formulare und Website: das Zeichen wird zum Häkchen</p>
+            <div>
+              <div class="tabbar" aria-hidden="true"><div><img src="../assets/favicon.svg" alt=""><span>Interconsulta Audit AG</span></div><div><span>Neuer Tab</span></div></div>
+              <div class="browser">
+                <div class="checks" role="group" aria-label="Beispiel-Checkliste" data-checks></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s7">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="kicker"><span class="kicker__n">07</span>Farben</p>
+          <h2 class="h2" id="s7">Waldgrün, Kupfer, Papier.</h2>
+          <p class="lead">Der Haken ist immer Kupfer. Alles andere bleibt ruhig. Antippen kopiert den Farbcode.</p>
+        </header>
+        <div class="grid swatches" data-reveal data-swatches></div>
+      </div>
+    </section>
+
+    <section class="sec sec--stone" aria-labelledby="s8">
+      <div class="wrap motion-demo">
+        <div data-reveal>
+          <p class="kicker"><span class="kicker__n">08</span>Bewegung</p>
+          <h2 class="h2" id="s8">Gezeichnet, nie eingeblendet.</h2>
+          <p class="body" style="margin-top:1.6rem">Wo sich das Zeichen bewegt, wird es gezogen wie mit der Feder: schnell angesetzt, ruhig ausgezogen, in weniger als einer Sekunde. Ziehen Sie am Regler und zeichnen Sie selbst.</p>
+        </div>
+        <div class="scrub" data-reveal data-scrub>
+          <div data-scrub-tick style="width:100%;display:grid;justify-items:center"></div>
+          <div class="scrub__row">
+            <button type="button" data-play>Abspielen</button>
+            <input type="range" min="0" max="100" value="100" aria-label="Zeichenfortschritt" data-range>
+            <output data-out>100 %</output>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="s9">
+      <div class="wrap" data-closing>
+        <h2 id="s9">Die Sache hat einen Haken. <span>Unseren.</span></h2>
+        <a class="btn" href="../">Zur Website, Version 11 →</a>
+        <p>Prototyp Version 11 · nicht veröffentlicht · Muster AG und Bilanzzahlen sind Beispiele.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { tick, VB, D, CL } from '../js/tick.js';
+    /* 00 Objekt: 3D-Kupfer */
+    {
+      const cv = document.querySelector('[data-obj]');
+      const yr = document.querySelector('[data-obj-year]'), rg = document.querySelector('[data-obj-range]');
+      const chips = [...document.querySelectorAll('[data-fin]')];
+      let ob = null;
+      const setY = (y) => { rg.value = y; yr.textContent = y; if (ob) { ob.age = (y - 1964) / 62; if (!calm3d) ob.still(); } };
+      const calm3d = !matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      const fin = (f) => {
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.fin === f)));
+        if (!ob) return;
+        ob.rough = f === 'brushed' ? .42 : .17;
+        setY(f === 'patina' ? 2026 : 1964);
+      };
+      chips.forEach((c) => c.addEventListener('click', () => fin(c.dataset.fin)));
+      rg.addEventListener('input', () => { setY(+rg.value); chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.fin === (+rg.value > 2010 ? 'patina' : chips.find((x) => x.getAttribute('aria-pressed') === 'true')?.dataset.fin === 'brushed' ? 'brushed' : 'polished')))); });
+      const io = new IntersectionObserver(async ([e]) => {
+        if (e.isIntersecting && !ob) {
+          try {
+            const { patinaScene } = await import('../js/copper.js');
+            ob = patinaScene(cv);
+            if (calm3d) ob.still(); else ob.start();
+          } catch (err) { document.querySelector('.obj__fb').hidden = false; cv.hidden = true; }
+        } else if (ob && !calm3d) { e.isIntersecting ? ob.start() : ob.stop(); }
+      }, { rootMargin: '200px 0px' });
+      io.observe(cv);
+    }
+
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const motion = document.documentElement.classList.contains('motion-ok');
+    const lockup = () => `<span class="lockup">${tick('lockup__tick')}<span class="lockup__word">Interconsulta<small>Audit AG</small></span></span>`;
+    function draw(els, step = 90, base = 0) {
+      els.forEach((el, i) => {
+        el.style.setProperty('--tdl', `${base + i * step}ms`);
+        requestAnimationFrame(() => el.classList.add('is-drawn'));
+        setTimeout(() => { el.style.opacity = '0.999'; requestAnimationFrame(() => { el.style.opacity = ''; }); }, base + i * step + 1100);
+      });
+    }
+    const drawNow = (els) => els.forEach((el) => el.classList.add('is-drawn'));
+
+    /* Kopf */
+    $('[data-lock]').innerHTML = lockup();
+    const top = $('[data-top]');
+    const hero = $('.lp-hero');
+    const onTop = () => top.classList.toggle('is-light', hero.getBoundingClientRect().bottom < 64);
+    addEventListener('scroll', onTop, { passive: true }); onTop();
+
+    /* Hero */
+    $('[data-hero-mark]').innerHTML = tick('', true);
+    const heroTick = $('[data-hero-mark] .tick');
+    if (motion) setTimeout(() => draw([heroTick]), 300); else drawNow([heroTick]);
+    $('[data-redraw]').addEventListener('click', () => { heroTick.classList.remove('is-drawn'); heroTick.style.setProperty('--tdl', '0ms'); void heroTick.getBoundingClientRect(); setTimeout(() => draw([heroTick]), 60); });
+
+    /* 01 Kontenblatt */
+    const rows = [['Flüssige Mittel', '412’860.15'], ['Forderungen aus L+L', '1’284’300.00'], ['Übrige Forderungen', '38’115.40'], ['Vorräte', '655’020.00'], ['Aktive Rechnungsabgrenzung', '21’470.85'], ['Sachanlagen', '2’318’900.00'], ['Finanzanlagen', '150’000.00'], ['Total Aktiven', '4’880’666.40']];
+    $('[data-ledger-rows]').innerHTML = rows.map(([l, v], i) => `<li class="${i === rows.length - 1 ? 'ledger__total' : ''}"><span>${l}</span><b>${v}</b>${tick('', true)}</li>`).join('');
+
+    /* 02 Kunstwerke */
+    $('[data-art="one"]').innerHTML = tick('', true);
+    $('[data-art="three"]').innerHTML = `<span class="word__ticks">${tick('', true)}${tick('', true)}${tick('', true)}</span>`;
+
+    /* 03 Konstruktion */
+    const [vbw, vbh] = VB.split(' ').slice(2).map(Number);
+    const S = [2.56, 58.17], V = [22.56, 86.17], E = [92.56, 0.17];
+    $('[data-build]').innerHTML = `<svg viewBox="-12 -10 ${vbw + 24} ${vbh + 22}" role="img" aria-label="Konstruktion des Hakens: kurzer Abstrich mit 55 Grad, dreimal so langer Aufstrich mit 51 Grad">
+      <line class="b-guide" x1="-8" y1="${V[1]}" x2="${vbw + 8}" y2="${V[1]}"/>
+      <line class="b-guide" x1="${V[0]}" y1="-6" x2="${V[0]}" y2="${vbh + 8}"/>
+      <path class="b-ink" d="${D}"/>
+      <path class="b-line" pathLength="1" d="M${S} L${V} L${E}"/>
+      <path class="b-guide" d="M${V[0] + 12} ${V[1]} A12 12 0 0 0 ${V[0] + 12 * Math.cos(50.9 * Math.PI / 180)} ${V[1] - 12 * Math.sin(50.9 * Math.PI / 180)}"/>
+      <path class="b-guide" d="M${V[0] - 9} ${V[1]} A9 9 0 0 1 ${V[0] - 9 * Math.cos(54.5 * Math.PI / 180)} ${V[1] - 9 * Math.sin(54.5 * Math.PI / 180)}"/>
+      <circle class="b-pt" cx="${S[0]}" cy="${S[1]}" r="1.1"/><circle class="b-pt" cx="${V[0]}" cy="${V[1]}" r="1.1"/><circle class="b-pt" cx="${E[0]}" cy="${E[1]}" r="1.1"/>
+      <text x="${V[0] + 14}" y="${V[1] - 4}">51°</text>
+      <text x="${V[0] - 20}" y="${V[1] - 4}">55°</text>
+      <text class="b-big" x="${S[0] + 1}" y="${S[1] + 16}">1</text>
+      <text class="b-big" x="${(V[0] + E[0]) / 2 + 6}" y="${(V[1] + E[1]) / 2 + 8}">3</text>
+      <text x="${E[0] - 26}" y="${E[1] + 3}">Weitblick</text>
+      <text x="${S[0] - 4}" y="${S[1] - 5}">genau hinschauen</text>
+    </svg>`;
+    const build = $('[data-build]'); const bb = $('[data-build-btn]');
+    bb.addEventListener('click', () => { const on = !build.classList.contains('is-x'); build.classList.toggle('is-x', on); bb.setAttribute('aria-pressed', String(on)); bb.textContent = on ? 'Konstruktion ausblenden' : 'Konstruktion zeigen'; });
+
+    /* Reveals + Zeichnen */
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target; el.classList.add('is-in'); io.unobserve(el);
+      if (el.matches('[data-ledger]')) draw($$('.tick', el), 240, 400);
+      if (el.matches('.word')) draw($$('.tick', el), 220, 250);
+      if (el.matches('[data-build]')) setTimeout(() => { if (!build.classList.contains('is-x')) bb.click(); }, 700);
+      if (el.matches('[data-closing]')) draw($$('.tick', el), 0, 200);
+    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    $$('[data-reveal], [data-closing]').forEach((el) => (motion ? io.observe(el) : el.classList.add('is-in')));
+    if (!motion) drawNow($$('.tick--draw'));
+
+    /* 05 Zeichen und Name */
+    $$('[data-lockup]').forEach((el) => el.insertAdjacentHTML('afterbegin', lockup()));
+    $('[data-solo]').insertAdjacentHTML('afterbegin', tick('solo'));
+    $('[data-stack]').insertAdjacentHTML('afterbegin', `<div class="stack">${tick()}<b>Interconsulta</b><small>Audit AG</small></div>`);
+    $('[data-sizes]').innerHTML = [48, 32, 24, 16].map((s) => `<div><span style="display:block;width:${s}px">${tick()}</span><span>${s} px</span></div>`).join('');
+
+    /* 06 Anwendungen */
+    $('[data-card-front]').insertAdjacentHTML('afterbegin', tick());
+    $('[data-card-lock]').innerHTML = lockup();
+    $('[data-cover-tick]').innerHTML = tick();
+    const flip = $('[data-flip]');
+    flip.addEventListener('click', () => flip.classList.toggle('is-flipped'));
+    const stampSVG = `<span class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><filter id="ink2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.32" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><path id="sp2" d="M100 100m-79 0a79 79 0 1 1 158 0a79 79 0 1 1-158 0"/></defs><g filter="url(#ink2)"><circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="1.6"/><text style="font:700 12.5px var(--sans);letter-spacing:.06em" fill="currentColor"><textPath href="#sp2" textLength="494" lengthAdjust="spacing">INTERCONSULTA AUDIT AG · ZÜRICH · GEPRÜFT · </textPath></text><g transform="translate(62 54) scale(0.84)"><path d="${D}" fill="currentColor"/></g></g></svg></span>`;
+    const ps = $('[data-stamp]'); ps.innerHTML = stampSVG;
+    const doStamp = () => { ps.classList.remove('is-stamped'); ps.style.setProperty('--r', `${(Math.random() * 30 - 22).toFixed(1)}deg`); void ps.offsetWidth; ps.classList.add('is-stamped'); };
+    ps.addEventListener('click', doStamp);
+    const psIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setTimeout(doStamp, 300); psIO.disconnect(); } }), { threshold: 0.7 });
+    if (motion) psIO.observe(ps); else ps.classList.add('is-stamped');
+    const items = ['Jahresrechnung geprüft', 'Belege vollständig', 'Gespräch vereinbart'];
+    $('[data-checks]').innerHTML = items.map((x, i) => `<button class="check" type="button" role="checkbox" aria-checked="${i === 0}"><span class="check__box">${tick('', true)}</span><span>${x}</span></button>`).join('');
+    $$('.check').forEach((c) => {
+      const tk = $('.tick', c);
+      if (c.getAttribute('aria-checked') === 'true') drawNow([tk]);
+      c.addEventListener('click', () => { const on = c.getAttribute('aria-checked') !== 'true'; c.setAttribute('aria-checked', String(on)); if (on) draw([tk]); else tk.classList.remove('is-drawn'); });
+    });
+
+    /* 07 Farben */
+    const cols = [['Waldgrün', '#1c3326', '#f8f6f1', 'Schrift, dunkle Flächen'], ['Kupfer', '#a85d1c', '#f8f6f1', 'Nur für den Haken'], ['Kupfer hell', '#d6a46e', '#1c3326', 'Haken auf Waldgrün'], ['Papier', '#f8f6f1', '#1c3326', 'Hauptfläche'], ['Stein', '#e6e1d7', '#1c3326', 'Ruhige Flächen']];
+    $('[data-swatches]').innerHTML = cols.map(([n, h, f, u]) => `<button class="sw" type="button" style="background:${h};color:${f};${h === '#f8f6f1' ? 'box-shadow:inset 0 0 0 1px rgb(28 51 38 / .15)' : ''}" data-hex="${h}"><b>${n}</b><span>${h.toUpperCase()}</span><span>${u}</span></button>`).join('');
+    $$('.sw').forEach((b) => b.addEventListener('click', async () => {
+      const s = $('span', b); const old = s.textContent;
+      try { await navigator.clipboard.writeText(b.dataset.hex.toUpperCase()); s.textContent = 'Kopiert'; } catch (e) { s.textContent = old; }
+      setTimeout(() => { s.textContent = old; }, 1400);
+    }));
+
+    /* 08 Bewegung: Regler */
+    $('[data-scrub-tick]').innerHTML = tick('', true);
+    const sTick = $('[data-scrub-tick] .tick'); const pen = $('.tick__pen', sTick);
+    const range = $('[data-range]'); const out = $('[data-out]');
+    pen.style.strokeDasharray = '1 1'; pen.style.transition = 'none';
+    const setP = (v) => { pen.style.strokeDashoffset = String(1 - v / 100); out.textContent = `${Math.round(v)} %`; range.value = v; };
+    setP(100);
+    range.addEventListener('input', () => setP(+range.value));
+    let anim = null;
+    $('[data-play]').addEventListener('click', () => {
+      cancelAnimationFrame(anim); const t0 = performance.now(); const dur = 820;
+      const ease = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const stepF = (now) => { const x = Math.min(1, (now - t0) / dur); setP(ease(x) * 100); if (x < 1) anim = requestAnimationFrame(stepF); };
+      anim = requestAnimationFrame(stepF);
+    });
+
+    /* Schluss */
+    $('[data-closing]').insertAdjacentHTML('afterbegin', tick('', true));
+
+    /* 04 Ihr Haken: Zeichenfläche */
+    const pad = $('[data-pad]'); const box = $('.pad__canvas'); const cv = $('canvas', box); const ctx = cv.getContext('2d');
+    const IDEAL = { a1: 54.5, a2: 50.9, r: 3.22 };
+    const ourPath = new Path2D(D);
+    let pts = []; let drawing = false;
+    function size() { const r = box.getBoundingClientRect(); const d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); repaint(); }
+    function stroke(list, color, w) { if (list.length < 2) return; ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(list[0][0], list[0][1]); for (const p of list.slice(1)) ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+    let overlay = null;
+    function repaint() {
+      const r = box.getBoundingClientRect(); ctx.clearRect(0, 0, r.width, r.height);
+      if (overlay) { ctx.save(); ctx.translate(overlay.x, overlay.y); ctx.scale(overlay.s, overlay.s); ctx.fillStyle = 'rgba(28,51,38,.16)'; ctx.fill(ourPath); ctx.restore(); }
+      stroke(pts, '#a85d1c', 7);
+    }
+    const local = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    box.addEventListener('pointerdown', (e) => { if (e.button !== 0 && e.pointerType === 'mouse') return; box.setPointerCapture(e.pointerId); drawing = true; pts = [local(e)]; overlay = null; pad.classList.add('is-drawing'); pad.classList.remove('has-result'); repaint(); });
+    box.addEventListener('pointermove', (e) => { if (!drawing) return; const p = local(e); const l = pts[pts.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 1.5) { pts.push(p); repaint(); } });
+    const end = () => { if (!drawing) return; drawing = false; pad.classList.remove('is-drawing'); judge(); };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    const fmt = (n, d = 0) => n.toFixed(d).replace('.', ',');
+    function judge() {
+      const msg = $('[data-msg]'), tip = $('[data-tip]'), sc = $('[data-score]'), m = $('[data-m]');
+      pad.classList.add('has-result');
+      const fail = (t) => { sc.innerHTML = '– <small>Übereinstimmung mit unserem Haken</small>'; msg.textContent = 'Das war noch kein Haken.'; tip.textContent = t; m.innerHTML = ''; };
+      if (pts.length < 6) return fail('Ziehen Sie einen Strich in einem Zug: kurz nach unten, dann lang nach oben.');
+      let vi = 0; pts.forEach((p, i) => { if (p[1] > pts[vi][1]) vi = i; });
+      const s = pts[0], v = pts[vi], e = pts[pts.length - 1];
+      const l1 = Math.hypot(v[0] - s[0], v[1] - s[1]), l2 = Math.hypot(e[0] - v[0], e[1] - v[1]);
+      if (l1 < 8 || l2 < 30 || v[0] < s[0] - 6 || e[0] < v[0] + 10 || e[1] > v[1] - 20) return fail('Beginnen Sie oben links, gehen Sie kurz nach unten und ziehen Sie dann lang nach rechts oben.');
+      const a1 = Math.atan2(v[1] - s[1], v[0] - s[0]) * 180 / Math.PI;
+      const a2 = Math.atan2(v[1] - e[1], e[0] - v[0]) * 180 / Math.PI;
+      const r = l2 / l1;
+      const d1 = Math.abs(a1 - IDEAL.a1), d2 = Math.abs(a2 - IDEAL.a2), dr = Math.abs(Math.log(r / IDEAL.r));
+      const score = Math.max(0, Math.min(100, Math.round(100 - 0.85 * d1 - 0.85 * d2 - 30 * dr)));
+      sc.innerHTML = `${score} % <small>Übereinstimmung mit unserem Haken</small>`;
+      msg.textContent = score >= 90 ? 'Revisionsreif. Dieser Haken könnte von uns sein.' : score >= 75 ? 'Sehr nah dran. Ein Haken mit Weitblick.' : score >= 55 ? 'Ein guter Haken. Mit etwas Übung wird er unserer.' : 'Da hat die Sache noch einen Haken.';
+      const worst = [[d1 * 0.85, a1 > IDEAL.a1 ? 'Den kurzen Strich etwas flacher ansetzen.' : 'Den kurzen Strich etwas steiler nach unten ziehen.'], [d2 * 0.85, a2 > IDEAL.a2 ? 'Den langen Strich etwas flacher nach rechts ziehen.' : 'Den langen Strich etwas steiler nach oben ziehen.'], [dr * 30, r < IDEAL.r ? 'Den langen Strich weiter ziehen: dreimal so lang wie der kurze.' : 'Den kurzen Strich etwas länger machen.']].sort((x, y) => y[0] - x[0])[0];
+      tip.textContent = score >= 90 ? 'Kein Tipp nötig. Sie dürfen bei uns abhaken.' : `Tipp: ${worst[1]}`;
+      m.innerHTML = `<li><span>Abstrich</span><span>${fmt(a1)}° · unserer 55°</span></li><li><span>Aufstrich</span><span>${fmt(a2)}° · unserer 51°</span></li><li><span>Verhältnis</span><span>1 : ${fmt(r, 1)} · unserer 1 : 3,2</span></li>`;
+      const sc2 = l2 / 110.9; overlay = { s: sc2, x: v[0] - V[0] * sc2, y: v[1] - V[1] * sc2 }; repaint();
+    }
+    $('[data-clear]').addEventListener('click', () => { pts = []; overlay = null; pad.classList.remove('has-result'); $('[data-score]').innerHTML = '– <small>Übereinstimmung mit unserem Haken</small>'; $('[data-msg]').textContent = 'Noch kein Haken gesetzt.'; $('[data-tip]').textContent = 'Tipp: Der lange Strich darf ruhig dreimal so lang werden wie der kurze.'; $('[data-m]').innerHTML = ''; repaint(); });
+    new ResizeObserver(size).observe(box);
+  </script>
+</body>
+</html>
