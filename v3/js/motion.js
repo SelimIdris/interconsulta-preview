@@ -38,7 +38,6 @@ function markReady() {
   ready = true;
   root.classList.add('ready');
   $$('.hero .reveal, .hero .split').forEach((el) => el.classList.add('is-in'));
-  stamp.schedule();
 }
 
 /* ------------------------------------------------------------------ */
@@ -123,94 +122,6 @@ function countUp(el) {
   el.textContent = String(from);
   requestAnimationFrame(step);
 }
-
-/* ------------------------------------------------------------------ */
-/* Prüfstempel: knallt nach der Korrektur auf den Titel,               */
-/* danach stempeln Besucher selbst (Klick, Tippen oder Knopf)          */
-/* ------------------------------------------------------------------ */
-const STAMP_MAX = 9;
-const stamp = {
-  stage: null, layer: null, main: null, done: false, timer: 0, n: 0,
-
-  bind() {
-    this.stage = $('.hero__stage');
-    this.layer = $('.stamps');
-    this.main = $('.stamp-main');
-    clearTimeout(this.timer);
-    if (!this.main) return;
-    // Nach Sprachwechsel: Stempel ist schon da, ohne erneuten Aufprall
-    if (this.done) this.main.classList.add('is-on');
-    else if (ready) this.schedule();
-  },
-
-  schedule() {
-    if (this.done || !this.main) return;
-    const calm = prefersReducedMotion();
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.slam(this.main, true), calm ? 300 : 2300);
-  },
-
-  /** Aufprall: von oben auf das Papier, kurzer Rückfedern, Bühne zittert. */
-  slam(el, isMain = false) {
-    if (isMain) this.done = true;
-    el.classList.add('is-on');
-    if (prefersReducedMotion() || !el.animate) {
-      el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
-      return;
-    }
-    const rot = getComputedStyle(el).getPropertyValue('--rot').trim() || '-12deg';
-    const tf = (s, r = rot) => `translate(-50%, -50%) rotate(${r}) scale(${s})`;
-    el.animate(
-      [
-        { transform: tf(2.2, `calc(${rot} - 9deg)`), opacity: 0, filter: 'blur(8px)', easing: 'cubic-bezier(0.55, 0, 1, 0.45)' },
-        { offset: 0.5, transform: tf(0.93), opacity: 1, filter: 'blur(0px)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-        { offset: 0.72, transform: tf(1.035) },
-        { transform: tf(1), opacity: 1, filter: 'blur(0px)' },
-      ],
-      { duration: isMain ? 640 : 460, fill: 'both' }
-    );
-    const hit = (isMain ? 640 : 460) * 0.5;
-    this.stage?.animate(
-      [
-        { transform: 'translate(0, 0)' },
-        { transform: `translate(${isMain ? 5 : 2}px, ${isMain ? 4 : 2}px)` },
-        { transform: `translate(${isMain ? -4 : -2}px, ${isMain ? -2 : -1}px)` },
-        { transform: 'translate(1px, 1px)' },
-        { transform: 'translate(0, 0)' },
-      ],
-      { duration: isMain ? 300 : 200, delay: hit, easing: 'ease-out' }
-    );
-  },
-
-  /** Neuer Abdruck an einer Stelle der Bühne (Koordinaten relativ zur Bühne). */
-  at(x, y) {
-    if (!this.layer) return;
-    const words = ui.stampWords || [];
-    const word = words[this.n % Math.max(words.length, 1)] || '✓';
-    this.n++;
-    const el = document.createElement('div');
-    el.className = 'stamp-mark';
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
-    el.style.setProperty('--rot', `${Math.round(Math.random() * 34 - 20)}deg`);
-    el.innerHTML = ui.stampSVG(word);
-    this.layer.append(el);
-    this.slam(el);
-    const marks = this.layer.children;
-    if (marks.length > STAMP_MAX) {
-      const old = marks[0];
-      old.classList.add('is-leaving');
-      setTimeout(() => old.remove(), 400);
-    }
-  },
-
-  random() {
-    if (!this.stage) return;
-    const w = this.stage.clientWidth;
-    const h = this.stage.clientHeight;
-    this.at(w * (0.15 + Math.random() * 0.7), h * (0.2 + Math.random() * 0.6));
-  },
-};
 
 /* ------------------------------------------------------------------ */
 /* Laufband                                                            */
@@ -339,7 +250,6 @@ const cursor = {
         text = open ? ui.cursorClose : ui.cursorOpen;
       } else if (kind === 'call') text = ui.cursorCall;
       else if (kind === 'write') text = ui.cursorWrite;
-      else if (kind === 'stamp') text = ui.cursorStamp;
       else text = ui.cursorGo;
       if (this.label.textContent !== text) this.label.textContent = text;
       this.el.dataset.state = 'label';
@@ -466,7 +376,6 @@ function bindAll() {
   setupObservers();
   statement = $('[data-scrub]');
   words = statement ? $$('.sw', statement) : [];
-  stamp.bind();
   marquee.bind();
   chron.bind();
   cursor.bind();
@@ -503,17 +412,6 @@ export function initMotion(ctx = {}) {
     root.classList.remove('cursor-on');
     cursor.on = false;
   });
-  // Stempeln: Klick oder Tippen auf die Bühne, oder der Knopf «Selbst stempeln»
-  document.addEventListener('click', (e) => {
-    const t = e.target instanceof Element ? e.target : null;
-    if (!t) return;
-    if (t.closest('[data-stamp]')) return stamp.random();
-    const st = t.closest('.hero__stage');
-    if (!st || t.closest('a, button')) return;
-    const r = st.getBoundingClientRect();
-    stamp.at(e.clientX - r.left, e.clientY - r.top);
-  });
-
   reducedMQ.addEventListener('change', () => { setupObservers(); chron.measure(); });
   wideMQ.addEventListener('change', () => chron.measure());
 

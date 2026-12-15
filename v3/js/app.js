@@ -130,32 +130,6 @@ function renderNav() {
 /* ------------------------------------------------------------------ */
 /* Abschnitte                                                          */
 /* ------------------------------------------------------------------ */
-/** Runder Prüfstempel als SVG. Wort in der Mitte, Umschrift im Kreis, heutiges Datum. */
-let stampUid = 0;
-export function stampSVG(word, ring, locale) {
-  const id = `st${++stampUid}`;
-  const date = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
-  return `<svg class="stamp-svg" viewBox="0 0 200 200" focusable="false">
-    <defs><path id="${id}" d="M100,100 m-71,0 a71,71 0 1,1 142,0 a71,71 0 1,1 -142,0"/></defs>
-    <g filter="url(#ink)">
-      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5"/>
-      <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <text class="stamp-svg__ring"><textPath href="#${id}" startOffset="0" textLength="440" lengthAdjust="spacing">${esc(ring.toUpperCase())}</textPath></text>
-      <line x1="38" y1="82" x2="162" y2="82" stroke="currentColor" stroke-width="1.6"/>
-      <line x1="38" y1="122" x2="162" y2="122" stroke="currentColor" stroke-width="1.6"/>
-      <text class="stamp-svg__word" x="100" y="110" text-anchor="middle" textLength="${Math.min(118, 14 * word.length)}" lengthAdjust="spacingAndGlyphs">${esc(word.toUpperCase())}</text>
-      <text class="stamp-svg__date" x="100" y="141" text-anchor="middle">${esc(date)}</text>
-    </g>
-  </svg>`;
-}
-
-/** Texte und Helfer für motion.js (inkl. Stempel der aktuellen Sprache). */
-function motionUI() {
-  const st = T().hero.stamp;
-  return { ...T().ui, stampWords: st.words, stampSVG: (word) => stampSVG(word, st.ring, st.locale) };
-}
-
 function renderHero() {
   const c = T().hero;
   const title = (withId) => `
@@ -170,13 +144,8 @@ function renderHero() {
       <span class="hero__meta-item reveal" style="--d:160ms">${esc(c.metaCenter)}</span>
       <span class="hero__meta-item hero__clock reveal" style="--d:220ms" aria-hidden="true"><span class="hero__pulse"></span>${esc(T().ui.localTime)} <span data-clock>--:--</span></span>
     </div>
-    <div class="hero__stage" data-cursor="stamp">
+    <div class="hero__stage">
       <div class="hero__layer hero__layer--base">${title(true)}</div>
-      <div class="stamps" aria-hidden="true"></div>
-      <div class="stamp-spot">
-        <div class="stamp-main" aria-hidden="true">${stampSVG(c.stamp.main, c.stamp.ring, c.stamp.locale)}</div>
-        <button class="stamp-hint" type="button" data-stamp data-fk="stamp">${esc(c.stamp.hint)}</button>
-      </div>
     </div>
     <div class="hero__foot">
       <div class="hero__intro">
@@ -446,7 +415,7 @@ function renderAll() {
   setSectionIds();
   updateLangLinks();
   checkPhoto();
-  onRendered({ lang: state.lang, ui: motionUI() });
+  onRendered({ lang: state.lang, ui: T().ui });
 }
 
 /* Fallback auf Initialen, falls das Platzhalterbild fehlt */
@@ -773,7 +742,7 @@ function init() {
   try { localStorage.setItem('ic-lang', state.lang); } catch (e) { /* privat */ }
   updateLangLinks();
 
-  initMotion({ ui: motionUI() });
+  initMotion({ ui: T().ui });
 
   const ready = document.fonts?.ready ?? Promise.resolve();
   ready.then(() => handleHash({ initial: true }));
