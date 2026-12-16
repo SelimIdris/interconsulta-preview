@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interconsulta – alle Versionen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b1b19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%231b1b19'/%3E%3Crect x='2' y='2' width='2.6' height='2.6' fill='%23ecebe6'/%3E%3Crect x='5.4' y='2' width='2.6' height='2.6' fill='%23ecebe6'/%3E%3Crect x='2' y='5.4' width='2.6' height='2.6' fill='%23ecebe6'/%3E%3Crect x='5.4' y='5.4' width='2.6' height='2.6' fill='%23b86a2c'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: 'Newsreader'; src: url(../fonts/newsreader-latin-opsz-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url(../fonts/hanken-grotesk-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #ecebe6; color: #1b1b19; font: 400 1rem/1.5 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:root { --m: clamp(1.1rem, 4vw, 3.5rem); --ease: cubic-bezier(.23, 1, .32, 1); --copper: #b86a2c; --muted: #6b6a64; --line: rgb(27 27 25 / .14); }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+/* ---------- Kopf ---------- */
+.top { max-width: 92rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) var(--m) clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: end; }
+.top__k { font: 600 .74rem/1 'Hanken Grotesk'; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.top h1 { margin-top: 1rem; font: 400 clamp(2.6rem, 1.2rem + 4.6vw, 6rem)/.95 'Newsreader', serif; letter-spacing: -.035em; }
+.top h1 span { color: var(--muted); }
+.top__p { margin-top: 1.2rem; max-width: 36rem; color: var(--muted); font-size: 1.05rem; text-wrap: pretty; }
+.top__count { text-align: right; font: 400 clamp(4rem, 2rem + 7vw, 9rem)/.8 'Newsreader', serif; letter-spacing: -.05em; font-variant-numeric: lining-nums; }
+.top__count small { display: block; margin-top: .8rem; font: 500 .8rem/1.2 'Hanken Grotesk'; letter-spacing: .02em; color: var(--muted); }
+@media (max-width: 700px) { .top { grid-template-columns: 1fr; } .top__count { text-align: left; } }
+
+/* ---------- Raster ---------- */
+.grid { max-width: 92rem; margin: 0 auto; padding: 0 var(--m) clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 2rem); }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+.card { position: relative; display: flex; flex-direction: column; background: #f8f7f3; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 rgb(27 27 25 / .06), 0 10px 30px -18px rgb(27 27 25 / .3); transition: transform 300ms var(--ease), box-shadow 300ms var(--ease); }
+@media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgb(27 27 25 / .06), 0 22px 44px -20px rgb(27 27 25 / .4); } }
+.card__open { all: unset; cursor: pointer; display: block; position: relative; }
+.card__open:focus-visible { outline: 3px solid var(--copper); outline-offset: -3px; }
+.card__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #dcdad3; }
+.card__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(15 15 14 / .62) 0%, transparent 46%); pointer-events: none; }
+.card__num { position: absolute; left: 1.1rem; bottom: .6rem; color: #fff; font: 400 clamp(3.4rem, 2.4rem + 2.6vw, 5.2rem)/.9 'Newsreader', serif; letter-spacing: -.05em; font-variant-numeric: lining-nums; text-shadow: 0 2px 18px rgb(0 0 0 / .25); }
+.card__num small { font: 600 .68rem/1 'Hanken Grotesk'; letter-spacing: .16em; text-transform: uppercase; display: block; margin-bottom: .45rem; opacity: .85; }
+.card__badge { position: absolute; right: .8rem; top: .8rem; padding: .42rem .7rem; border-radius: 999px; background: #1b1b19; color: #f8f7f3; font: 600 .72rem/1 'Hanken Grotesk'; letter-spacing: .02em; }
+.card__badge--fav { background: var(--copper); }
+.card__body { padding: 1.1rem 1.2rem 1.2rem; display: grid; gap: .45rem; flex: 1; align-content: start; }
+.card__title { font: 400 1.45rem/1.15 'Newsreader', serif; letter-spacing: -.015em; }
+.card__desc { font-size: .92rem; color: var(--muted); text-wrap: pretty; }
+.card__links { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem .9rem; font: 500 .82rem/1.3 'Hanken Grotesk'; }
+.card__links button, .card__links a { background: none; border: 0; padding: .3rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgb(27 27 25 / .3); text-underline-offset: .25em; }
+@media (hover: hover) { .card__links button:hover, .card__links a:hover { color: var(--copper); text-decoration-color: currentColor; } }
+
+.foot { max-width: 92rem; margin: 0 auto; padding: 1.5rem var(--m) 3rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: .82rem; color: var(--muted); }
+
+/* ---------- Betrachter ---------- */
+.viewer { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: auto 1fr; background: #1b1b19; color: #f4f3ee; opacity: 0; visibility: hidden; transition: opacity 260ms ease, visibility 0s linear 260ms; }
+.viewer.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.vbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem clamp(1rem, 2.4vw, 2.2rem); padding: .7rem clamp(.8rem, 2vw, 1.6rem); border-bottom: 1px solid rgb(244 243 238 / .1); }
+.vbar__num { display: flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
+.vbar__num small { font: 600 .7rem/1 'Hanken Grotesk'; letter-spacing: .16em; text-transform: uppercase; color: rgb(244 243 238 / .6); }
+.vbar__num b { font: 400 clamp(2.4rem, 1.6rem + 2.4vw, 3.6rem)/.9 'Newsreader', serif; letter-spacing: -.04em; font-weight: 400; font-variant-numeric: lining-nums; }
+.vbar__num span { font: 400 clamp(1.1rem, .9rem + .6vw, 1.45rem)/1 'Newsreader', serif; color: rgb(244 243 238 / .55); }
+.vbar__mid { min-width: 0; }
+.vbar__title { font: 400 clamp(1.05rem, .9rem + .5vw, 1.4rem)/1.2 'Newsreader', serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vbar__title em { font-style: normal; color: #e0a46e; }
+.vbar__sub { margin-top: .2rem; font-size: .82rem; color: rgb(244 243 238 / .58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vbar__tools { display: flex; align-items: center; gap: .4rem; }
+.vbtn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 44px; min-height: 44px; padding: 0 .95rem; border-radius: 999px; border: 1px solid rgb(244 243 238 / .2); background: transparent; color: #f4f3ee; cursor: pointer; text-decoration: none; font: 500 .85rem/1 'Hanken Grotesk'; white-space: nowrap; transition: background-color 180ms ease, border-color 180ms ease, transform 160ms var(--ease); }
+.vbtn:active { transform: scale(.96); }
+@media (hover: hover) { .vbtn:hover { background: rgb(244 243 238 / .1); border-color: rgb(244 243 238 / .4); } }
+.vbtn[aria-pressed='true'] { background: #f4f3ee; color: #1b1b19; border-color: #f4f3ee; }
+.vbtn--close { background: #f4f3ee; color: #1b1b19; border-color: #f4f3ee; }
+@media (hover: hover) { .vbtn--close:hover { background: #e0a46e; border-color: #e0a46e; } }
+.vbtn[hidden] { display: none; }
+.frame { position: relative; background: #fff; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.frame__load { position: absolute; inset: 0; display: grid; place-items: center; background: #1b1b19; color: rgb(244 243 238 / .6); font: 400 clamp(6rem, 4rem + 10vw, 14rem)/1 'Newsreader', serif; letter-spacing: -.05em; transition: opacity 300ms ease; pointer-events: none; }
+.frame.is-loaded .frame__load { opacity: 0; }
+@media (max-width: 900px) {
+  .vbar { grid-template-columns: auto minmax(0, 1fr); }
+  .vbar__tools { grid-column: 1 / -1; justify-content: space-between; }
+  .hide-s { display: none; }
+}
+@media (max-width: 420px) { .vbar__mid { display: none; } .vbar { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card, .viewer { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <p class="top__k">Interconsulta Audit AG · Website-Entwürfe</p>
+    <h1>Alle Versionen <span>auf einen Blick.</span></h1>
+    <p class="top__p">Klicken Sie auf ein Bild, um die Version hier anzuschauen. Oben steht immer gross, welche Version gerade offen ist. Mit den Pfeiltasten blättern Sie zur nächsten.</p>
+  </div>
+  <p class="top__count"><span data-total>15</span><small>Versionen bisher</small></p>
+</header>
+
+<main><ol class="grid" data-grid></ol></main>
+
+<footer class="foot"><p>Prototypen, nicht veröffentlicht. Fotos, Zahlen und «Muster AG» sind Beispiele.</p><p>Stand 16. Dezember 2026</p></footer>
+
+<div class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" data-viewer>
+  <div class="vbar">
+    <p class="vbar__num" aria-live="polite"><small>Version</small><b data-v-num>1</b><span data-v-of>/ 15</span></p>
+    <div class="vbar__mid"><p class="vbar__title" id="v-title" data-v-title></p><p class="vbar__sub" data-v-sub></p></div>
+    <div class="vbar__tools">
+      <button class="vbtn" type="button" data-prev aria-label="Vorherige Version">←</button>
+      <button class="vbtn" type="button" data-next aria-label="Nächste Version">→</button>
+      <button class="vbtn" type="button" data-logo aria-pressed="false">Logo-Seite</button>
+      <a class="vbtn hide-s" data-newtab target="_blank" rel="noopener">Neuer Tab ↗</a>
+      <button class="vbtn vbtn--close" type="button" data-close>Alle Versionen</button>
+    </div>
+  </div>
+  <div class="frame" data-frame><iframe title="Vorschau" data-iframe></iframe><div class="frame__load" aria-hidden="true" data-v-big>1</div></div>
+</div>
+
+<script>
+(() => {
+  const V = [
+    { n: 1, path: '../', t: 'Auf Augenhöhe. Mit Weitblick.', d: 'Die erste Version: dunkles Waldgrün, Kupfer, runde Lupe.', fav: true },
+    { n: 2, path: '../v2/', t: 'Korrekturbuchung', d: 'Bekannte Redewendungen, mit Kupferstrich korrigiert: «Auf Herz und Konten geprüft.»' },
+    { n: 3, path: '../v3/', t: 'Korrekturbuchung, ruhiger', d: 'Wie Version 2, Startbereich nur noch mit dem Spruch.' },
+    { n: 4, path: '../v4/', t: 'Klare Sicht', d: 'Nebelfoto, Schiefergrau und Pfirsich. Ganz andere Stimmung.' },
+    { n: 5, path: '../v5/', t: 'Zahlen, bitte.', d: 'Überschrift aus Ziffern, Quittung beim Scrollen, Soll und Haben.' },
+    { n: 6, path: '../v6/', t: 'Version 1, heller', d: 'Aufbau von Version 1 mit hellen, freundlichen Farben.' },
+    { n: 7, path: '../v7/', t: 'Ruhig, mit Augen-Logo', d: 'Papier und Waldgrün, nur zwei Schriften. Logo: zwei Kreise auf Augenhöhe.', logo: true },
+    { n: 8, path: '../v8/', t: 'Der Kupferpunkt', d: 'Wie Version 7, das Auge wird zur Pupille, die dem Mauszeiger folgt.', logo: true },
+    { n: 9, path: '../v9/', t: 'Unterm Strich', d: 'Neues Logo: kleines «ic» über dem doppelten Buchhaltungsstrich.', logo: true },
+    { n: 10, path: '../v10/', t: 'Der Haken', d: 'Verspielt: eigene Haken setzen, Rätsel «Finden Sie den Haken», Stempel.', logo: true },
+    { n: 11, path: '../v11/', t: 'Der Haken in Kupfer', d: 'Der Haken als 3D-Kupferobjekt, Patina von 1964 bis 2026.', logo: true },
+    { n: 12, path: '../v12/', t: 'Vier Richtungen', d: 'Auswahlseite: Ins Lot, Geprüftes Vertrauen, Roter Faden, Klare Verhältnisse.' },
+    { n: 13, path: '../v13/', t: 'Geprüftes Vertrauen', d: 'Richtung B als ganze Website: Nachtblau, Creme, Messing, Siegel.', badge: 'Neu' },
+    { n: 14, path: '../v14/', t: 'Der rote Faden', d: 'Richtung C als ganze Website: Sand, Tinte, ein roter Faden.', badge: 'Neu' },
+    { n: 15, path: '../v15/', t: 'Klare Verhältnisse', d: 'Richtung D als ganze Website: Bauhaus-Formen in Grün, Ocker, Ziegelrot.', badge: 'Neu' },
+  ];
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const two = (n) => String(n).padStart(2, '0');
+  $('[data-total]').textContent = V.length;
+
+  $('[data-grid]').innerHTML = V.map((v) => `
+    <li class="card">
+      <button class="card__open" type="button" data-open="${v.n}" aria-label="Version ${v.n} anschauen: ${esc(v.t)}">
+        <img class="card__img" src="bilder/v${v.n}.webp" alt="" width="960" height="600" loading="${v.n < 7 ? 'eager' : 'lazy'}" decoding="async">
+        <span class="card__shade"></span>
+        <span class="card__num"><small>Version</small>${two(v.n)}</span>
+        ${v.fav ? '<span class="card__badge card__badge--fav">Favorit des Kunden</span>' : v.badge ? `<span class="card__badge">${v.badge}</span>` : ''}
+      </button>
+      <div class="card__body">
+        <h2 class="card__title">${esc(v.t)}</h2>
+        <p class="card__desc">${esc(v.d)}</p>
+        <p class="card__links"><button type="button" data-open="${v.n}">Hier anschauen</button>${v.logo ? `<button type="button" data-open="${v.n}" data-mode="logo">Logo-Seite</button>` : ''}<a href="${v.path}" target="_blank" rel="noopener">Neuer Tab ↗</a></p>
+      </div>
+    </li>`).join('');
+
+  const viewer = $('[data-viewer]'), frame = $('[data-frame]'), iframe = $('[data-iframe]');
+  const logoBtn = $('[data-logo]');
+  let cur = null, mode = 'site', lastFocus = null;
+
+  function show(n, m = 'site', push = true) {
+    const v = V.find((x) => x.n === n); if (!v) return;
+    if (m === 'logo' && !v.logo) m = 'site';
+    cur = v; mode = m;
+    const url = v.path + (m === 'logo' ? 'logo/' : '');
+    $('[data-v-num]').textContent = v.n;
+    $('[data-v-of]').textContent = `/ ${V.length}`;
+    $('[data-v-big]').textContent = two(v.n);
+    $('[data-v-title]').innerHTML = esc(v.t) + (m === 'logo' ? ' <em>· Logo-Seite</em>' : '');
+    $('[data-v-sub]').textContent = v.d;
+    logoBtn.hidden = !v.logo;
+    logoBtn.setAttribute('aria-pressed', String(m === 'logo'));
+    $('[data-newtab]').href = url;
+    $('[data-prev]').disabled = false; $('[data-next]').disabled = false;
+    frame.classList.remove('is-loaded');
+    iframe.src = url;
+    document.title = `Version ${v.n} – ${v.t} · Interconsulta`;
+    if (!viewer.classList.contains('is-open')) {
+      lastFocus = document.activeElement;
+      viewer.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => $('[data-close]').focus(), 50);
+    }
+    const h = `#v${v.n}${m === 'logo' ? '-logo' : ''}`;
+    if (push && location.hash !== h) history.pushState(null, '', h);
+  }
+  function close(push = true) {
+    viewer.classList.remove('is-open');
+    document.body.style.overflow = '';
+    document.title = 'Interconsulta – alle Versionen';
+    setTimeout(() => { if (!viewer.classList.contains('is-open')) iframe.src = 'about:blank'; }, 300);
+    if (push && location.hash) history.pushState(null, '', location.pathname);
+    if (lastFocus) lastFocus.focus();
+  }
+  const step = (d) => { const i = V.indexOf(cur); show(V[(i + d + V.length) % V.length].n, 'site'); };
+
+  iframe.addEventListener('load', () => frame.classList.add('is-loaded'));
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) show(+b.dataset.open, b.dataset.mode || 'site'); });
+  $('[data-prev]').addEventListener('click', () => step(-1));
+  $('[data-next]').addEventListener('click', () => step(1));
+  $('[data-close]').addEventListener('click', () => close());
+  logoBtn.addEventListener('click', () => show(cur.n, mode === 'logo' ? 'site' : 'logo'));
+  addEventListener('keydown', (e) => {
+    if (!viewer.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+  });
+  /* Fokus im Dialog halten */
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = [...viewer.querySelectorAll('button:not([hidden]):not([disabled]), a[href]:not(.hide-s), iframe')].filter((x) => x.offsetParent !== null || x.tagName === 'IFRAME');
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  function fromHash() {
+    const m = location.hash.match(/^#v(\d+)(-logo)?$/);
+    if (m) show(+m[1], m[2] ? 'logo' : 'site', false); else if (viewer.classList.contains('is-open')) close(false);
+  }
+  addEventListener('popstate', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
