@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interconsulta Audit AG – Revision für Zürcher Unternehmen (Prototyp Version 21)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Crect width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%23087a52%27/%3E%3Cpath d=%27M3 2v6M5.5 2.5a2.5 2.5 0 1 0 0 5%27 stroke=%27%23fff%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f3f5f4;--ink:#16191b;--mute:#5d6468;--em:#087a52;--em2:#0fbf7f;--line:#e2e6e4;--m:clamp(1.1rem,4vw,4rem);--ease:cubic-bezier(.23,1,.32,1)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}
+::selection{background:var(--em);color:#fff}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+.prog{position:fixed;inset:0 0 auto;height:3px;background:var(--em);transform-origin:left;transform:scaleX(0);z-index:40}
+.top{position:sticky;top:0;z-index:30;background:rgb(255 255 255/.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;justify-content:space-between;padding:.9rem var(--m)}
+.logo{display:flex;align-items:center;gap:.6rem;font:800 1.15rem/1 'Plus Jakarta Sans';letter-spacing:-.03em;text-decoration:none}
+.logo i{width:1.7rem;height:1.7rem;border-radius:7px;background:var(--em);display:grid;place-items:center;color:#fff;font:800 .8rem/1 'Plus Jakarta Sans';font-style:normal}
+.logo small{font-weight:500;color:var(--mute);font-size:.9rem}
+.top nav{display:flex;align-items:center;gap:1.8rem;font-weight:600;font-size:.95rem}
+.top nav a{text-decoration:none}
+@media(max-width:860px){.top nav a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.3rem;border-radius:10px;background:var(--em);color:#fff;font:700 .95rem/1 'Plus Jakarta Sans';text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#06633f}}
+.btn.w{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.top .btn{padding:.7rem 1rem}
+
+.hero{padding:clamp(4rem,9vw,8rem) var(--m) clamp(3rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+@media(max-width:960px){.hero{grid-template-columns:1fr}}
+.tag{display:inline-flex;gap:.5rem;align-items:center;padding:.45rem .8rem;border-radius:99px;background:var(--soft);font:600 .82rem/1 'Plus Jakarta Sans';color:var(--em)}
+.tag::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--em2)}
+.hero h1{font:800 clamp(2.8rem,1.2rem + 5vw,6.4rem)/.98 'Plus Jakarta Sans';letter-spacing:-.05em;margin-top:1.4rem;text-wrap:balance}
+.hero h1 span{color:var(--em)}
+.hero p{font-size:1.2rem;color:var(--mute);margin-top:1.4rem;max-width:36rem}
+.hero .row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.kpis div{background:#fff;padding:1.4rem}
+.kpis b{display:block;font:800 2.6rem/1 'Plus Jakarta Sans';letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.kpis span{font-size:.88rem;color:var(--mute)}
+.kpis div:first-child{background:var(--ink);color:#fff}.kpis div:first-child span{color:#aab2b5}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:1.1rem 0;background:var(--soft)}
+.marq__t{display:flex;gap:3rem;width:max-content;animation:mq 38s linear infinite;font:700 1.1rem/1 'Plus Jakarta Sans';color:var(--mute)}
+.marq__t span::before{content:"◆";color:var(--em2);margin-right:3rem;font-size:.7rem;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.sec{padding:clamp(5rem,10vw,9rem) var(--m)}
+.sh{max-width:52rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.sh .tag{margin-bottom:1.2rem}
+.sh h2{font:800 clamp(2.2rem,1.2rem + 3vw,4.2rem)/1.02 'Plus Jakarta Sans';letter-spacing:-.045em;text-wrap:balance}
+.sh p{color:var(--mute);margin-top:1rem;font-size:1.1rem}
+
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.tabs button{font:700 1rem/1 'Plus Jakarta Sans';padding:1rem 1.1rem;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);cursor:pointer;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--em)}
+.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem)}
+.panel[hidden]{display:none}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+.panel h3{font:800 2rem/1.1 'Plus Jakarta Sans';letter-spacing:-.04em}
+.panel p{color:var(--mute);margin-top:1rem}
+.panel ul{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:600px){.panel ul{grid-template-columns:1fr}}
+.panel li{padding:1rem 1.1rem;border-radius:12px;background:var(--soft);font-weight:600;font-size:.95rem;display:flex;gap:.7rem}
+.panel li::before{content:"";flex:none;margin-top:.45rem;width:.5rem;height:.5rem;border-radius:2px;background:var(--em)}
+
+/* Revisionspflicht-Check */
+.check{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(1.6rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem)}
+@media(max-width:900px){.check{grid-template-columns:1fr}}
+.check h2{font:800 clamp(2rem,1.2rem + 2.6vw,3.6rem)/1.02 'Plus Jakarta Sans';letter-spacing:-.045em}
+.check .tag{background:rgb(255 255 255/.08);color:var(--em2)}
+.check p.lead{color:#aab2b5;margin-top:1rem}
+.rng{margin-bottom:1.6rem}
+.rng label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.6rem}
+.rng output{font-variant-numeric:tabular-nums;color:var(--em2)}
+input[type=range]{width:100%;accent-color:var(--em2);height:2rem}
+.res{background:rgb(255 255 255/.06);border-radius:18px;padding:1.6rem;margin-top:.6rem}
+.res small{color:#aab2b5;display:block}
+.res b{display:block;font:800 1.8rem/1.15 'Plus Jakarta Sans';letter-spacing:-.03em;margin:.4rem 0}
+.res p{color:#cfd5d7;font-size:.95rem}
+.res .hit{display:flex;gap:.4rem;margin-top:1rem}
+.res .hit i{flex:1;height:6px;border-radius:3px;background:rgb(255 255 255/.12);transition:background-color .3s}
+.res .hit i.on{background:var(--em2)}
+.disc{font-size:.8rem;color:#8a9397;margin-top:1rem}
+
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.why div{border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.why b{display:block;font:800 1.3rem/1.2 'Plus Jakarta Sans';letter-spacing:-.03em;margin:1.4rem 0 .5rem}
+.why span.n{font:800 .9rem/1 'Plus Jakarta Sans';color:var(--em)}
+.why p{color:var(--mute);font-size:.95rem}
+
+.hist{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,5vw,5rem)}
+@media(max-width:860px){.hist{grid-template-columns:1fr}}
+.hist__y{position:sticky;top:6rem;align-self:start;font:800 clamp(5rem,3rem + 6vw,10rem)/.9 'Plus Jakarta Sans';letter-spacing:-.07em;color:var(--em);font-variant-numeric:tabular-nums}
+@media(max-width:860px){.hist__y{display:none}}
+.hist ol li{padding:2rem 0;border-top:1px solid var(--line);min-height:40vh}
+@media(max-width:860px){.hist ol li{min-height:0}}
+.hist ol b{font:800 1rem/1 'Plus Jakarta Sans';color:var(--em)}
+.hist ol h3{font:800 1.8rem/1.15 'Plus Jakarta Sans';letter-spacing:-.04em;margin:.6rem 0}
+.hist ol p{color:var(--mute);max-width:36rem}
+
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media(max-width:860px){.team{grid-template-columns:1fr}}
+.team li{border-radius:18px;background:var(--soft);padding:1.4rem;display:flex;flex-direction:column;min-height:16rem}
+.team .av{width:3.6rem;height:3.6rem;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 1rem/1 'Plus Jakarta Sans'}
+.team b{margin-top:auto;font:800 1.4rem/1.2 'Plus Jakarta Sans';letter-spacing:-.03em}
+.team span{color:var(--mute)}
+.cta{margin:0 var(--m) clamp(3rem,6vw,5rem);border-radius:28px;background:var(--em);color:#fff;padding:clamp(2rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
+@media(max-width:860px){.cta{grid-template-columns:1fr}}
+.cta h2{font:800 clamp(2.2rem,1.2rem + 3vw,4.4rem)/1 'Plus Jakarta Sans';letter-spacing:-.05em;max-width:18ch}
+.cta p{margin-top:1rem;opacity:.85}
+.cta .btn{background:#fff;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:2rem var(--m);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;font-size:.88rem;color:var(--mute)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq__t{animation:none}}
+</style>
+</head>
+<body>
+<div class="prog" data-prog></div>
+<header class="top"><div class="top__in"><a class="logo" href="#"><i>ic</i>Interconsulta <small>Audit AG</small></a><nav><a href="#leistungen">Leistungen</a><a href="#check">Revisionspflicht</a><a href="#ueber">Über uns</a><a href="#team">Team</a><a class="btn" href="#kontakt">Kontakt</a></nav></div></header>
+<main>
+<section class="hero">
+  <div><span class="tag">Zugelassener Revisionsexperte · RAB 501691</span>
+    <h1>Gross genug für Ihre Fragen. <span>Klein genug für Ihren Namen.</span></h1>
+    <p>Revision, Beratung und Rechnungswesen für Zürcher Unternehmen, Stiftungen und Vereine. Mit der Sorgfalt einer grossen Gesellschaft und der Nähe eines Teams, das Sie persönlich kennt.</p>
+    <div class="row"><a class="btn" href="#kontakt">Erstgespräch vereinbaren →</a><a class="btn w" href="#check">Revisionspflicht prüfen</a></div></div>
+  <div class="kpis rv"><div><b data-n="1964" data-from="1900">1964</b><span>Wurzeln in Zürich</span></div><div><b data-n="80" data-suf="+">80+</b><span>Revisionskunden</span></div><div><b data-n="2">2</b><span>zugelassene Revisionsexperten</span></div><div><b data-n="80" data-suf="+">80+</b><span>Jahre gemeinsame Prüfungserfahrung</span></div></div>
+</section>
+<div class="marq" aria-hidden="true"><div class="marq__t"><span>KMU</span><span>Stiftungen</span><span>Vereine</span><span>Start-ups</span><span>Unternehmensgruppen</span><span>International tätige Unternehmen</span><span>Privatkunden</span><span>KMU</span><span>Stiftungen</span><span>Vereine</span><span>Start-ups</span><span>Unternehmensgruppen</span><span>International tätige Unternehmen</span><span>Privatkunden</span></div></div>
+
+<section class="sec" id="leistungen">
+  <div class="sh rv"><span class="tag">Leistungen</span><h2>Alles, was eine Revisionsstelle können muss. Aus einer Hand.</h2></div>
+  <div class="tabs" role="tablist" data-tabs><button role="tab" aria-selected="true" aria-controls="p1">Wirtschaftsprüfung</button><button role="tab" aria-selected="false" aria-controls="p2">Unternehmensberatung</button><button role="tab" aria-selected="false" aria-controls="p3">Rechnungswesen</button></div>
+  <div class="panel" id="p1" role="tabpanel"><div><h3>Unabhängig geprüft, verständlich erklärt.</h3><p>Stimmt Ihre Jahresrechnung, und hält sie den gesetzlichen Vorgaben stand? Wir prüfen nach OR und Swiss GAAP FER und erklären Ihnen das Ergebnis in klaren Worten.</p></div><ul><li>Ordentliche und eingeschränkte Revisionen</li><li>Prüfungen nach OR und Swiss GAAP FER</li><li>Konzernrechnungsprüfungen inkl. Reporting Packages</li><li>Gründungen, Kapitalerhöhungen und -herabsetzungen, Fusionen</li><li>Vorzeitige Löschungen im Handelsregister</li><li>Gutachten und betriebswirtschaftliche Expertisen</li></ul></div>
+  <div class="panel" id="p2" role="tabpanel" hidden><div><h3>Nüchtern beraten, wenn es zählt.</h3><p>Steht in Ihrem Unternehmen ein grosser Schritt an? Wir begleiten Sie von der Planung bis zum Abschluss.</p></div><ul><li>Gründungen</li><li>Umstrukturierungen</li><li>Nachfolgeregelungen</li><li>Unternehmensbewertungen</li><li>Due Diligence bei Kauf und Verkauf</li><li>Begleitung von Akquisitionen und Verkaufsprozessen</li></ul></div>
+  <div class="panel" id="p3" role="tabpanel" hidden><div><h3>Ihre Zahlen, vollständig und aktuell.</h3><p>Wir übernehmen Abschluss, Buchhaltung und Planung oder unterstützen Ihr Team gezielt.</p></div><ul><li>Jahresabschlüsse</li><li>Finanz- und Lohnbuchhaltung</li><li>Budgetierung und Finanzplanung</li><li>Mehrwertsteuerabrechnungen</li><li>Beratung in Rechnungslegungsfragen</li></ul></div>
+</section>
+
+<section class="sec" id="check" style="padding-top:0">
+  <div class="check rv">
+    <div><span class="tag">Revisionspflicht-Check</span><h2 style="margin-top:1.2rem">Ordentlich, eingeschränkt oder gar keine Revision?</h2><p class="lead">Schieben Sie die Regler auf die Werte Ihres Unternehmens. Das Ergebnis zeigt, welche Revision das Gesetz in der Regel verlangt.</p><p class="disc">Vereinfachte Orientierung nach Art. 727 und 727a OR. Massgebend sind zwei aufeinanderfolgende Geschäftsjahre. Ersetzt keine Beratung.</p></div>
+    <div>
+      <div class="rng"><label for="r1">Bilanzsumme <output data-o1></output></label><input id="r1" type="range" min="1" max="60" value="8" data-r1></div>
+      <div class="rng"><label for="r2">Umsatzerlös <output data-o2></output></label><input id="r2" type="range" min="1" max="100" value="15" data-r2></div>
+      <div class="rng"><label for="r3">Vollzeitstellen im Jahresdurchschnitt <output data-o3></output></label><input id="r3" type="range" min="0" max="400" value="25" data-r3></div>
+      <div class="res" aria-live="polite"><small>Ergebnis</small><b data-res></b><p data-why></p><div class="hit" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="sh rv"><span class="tag">Warum Interconsulta</span><h2>Die Qualität der Grossen, ohne Ihre Nummer zu werden.</h2></div>
+  <div class="why"><div class="rv"><span class="n">01</span><b>Dieselben Ansprechpersonen</b><p>Vom ersten Gespräch bis zum Bericht. Sie müssen niemandem Ihr Unternehmen zweimal erklären.</p></div><div class="rv"><span class="n">02</span><b>Unabhängig seit 2026</b><p>Treuhand und Revision sind wirtschaftlich und organisatorisch getrennt. So bleibt die Prüfung frei.</p></div><div class="rv"><span class="n">03</span><b>Starkes Netzwerk</b><p>Über den Juris Verbund holen wir qualifizierte Partner dazu, wenn ein Mandat mehr Fachwissen verlangt.</p></div></div>
+</section>
+
+<section class="sec" id="ueber" style="padding-top:0">
+  <div class="sh rv"><span class="tag">Über uns</span><h2>Seit 1964 in Zürich.</h2></div>
+  <div class="hist"><div class="hist__y" data-hy aria-hidden="true">1964</div>
+    <ol data-hl><li data-y="1964"><b>1964</b><h3>Die Wurzeln</h3><p>Die Geschichte von Interconsulta beginnt in Zürich.</p></li><li data-y="2009"><b>2009</b><h3>Die Zulassung</h3><p>Zulassung als Revisionsexperte durch die Eidgenössische Revisionsaufsichtsbehörde (RAB), Nr. 501691.</p></li><li data-y="2026"><b>2026</b><h3>Die Trennung</h3><p>Seit dem 1. Januar 2026 sind Treuhand und Revision wirtschaftlich und organisatorisch getrennt.</p></li><li data-y="Heute"><b>Heute</b><h3>Unabhängig</h3><p>Die Interconsulta Audit AG arbeitet weiterhin mit der Interconsulta Treuhand AG zusammen und bleibt wirtschaftlich unabhängig. Mitglied von Treuhand Suisse.</p></li></ol></div>
+</section>
+
+<section class="sec" id="team" style="padding-top:0">
+  <div class="sh rv"><span class="tag">Team</span><h2>Sie sprechen mit den Menschen, die Ihr Mandat betreuen.</h2><p>Zurzeit keine offenen Stellen. Spontanbewerbungen sind willkommen.</p></div>
+  <ul class="team"><li class="rv"><span class="av">CP</span><b>Claudio Piubel</b><span>Inhaber</span></li><li class="rv"><span class="av">RA</span><b>Roland Auer</b><span>Revision</span></li><li class="rv"><span class="av">CA</span><b>Claudia Angele</b><span>Revision</span></li></ul>
+</section>
+<section class="cta" id="kontakt"><div><h2>Lassen Sie uns über Ihre Jahresrechnung sprechen.</h2><p>Waaggasse 5, CH-8001 Zürich · +41 44 360 30 43 · info@interconsulta.ch · Antwort innert eines Arbeitstags</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="tel:+41443603043">Anrufen</a><a class="btn" href="mailto:info@interconsulta.ch">E-Mail schreiben</a></div></section>
+</main>
+<footer><span>Interconsulta Audit AG · Mitglied Treuhand Suisse</span><span>Prototyp Version 21 · nicht veröffentlicht · <a href="../uebersicht/">Alle Versionen</a></span></footer>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(cnt)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function cnt(el){if(RM)return;const to=+el.dataset.n,fr=+(el.dataset.from||0),s=el.dataset.suf||'',t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1500);el.textContent=Math.round(fr+(to-fr)*(1-Math.pow(1-p,4)))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+// Tabs
+const tabs=[...document.querySelectorAll('[data-tabs] button')];
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{tabs.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);document.getElementById(x.getAttribute('aria-controls')).hidden=i!==j});const p=document.getElementById(b.getAttribute('aria-controls'));if(!RM)p.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'})});
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();n.click()}})});
+// Revisionspflicht
+const r1=document.querySelector('[data-r1]'),r2=document.querySelector('[data-r2]'),r3=document.querySelector('[data-r3]');
+const o1=document.querySelector('[data-o1]'),o2=document.querySelector('[data-o2]'),o3=document.querySelector('[data-o3]');
+const res=document.querySelector('[data-res]'),why=document.querySelector('[data-why]'),hits=[...document.querySelectorAll('.hit i')];
+function calc(){const a=+r1.value,b=+r2.value,c=+r3.value;o1.textContent=`CHF ${a} Mio.`;o2.textContent=`CHF ${b} Mio.`;o3.textContent=c;
+  const h=[a>20,b>40,c>250];hits.forEach((x,i)=>x.classList.toggle('on',h[i]));const n=h.filter(Boolean).length;
+  if(n>=2){res.textContent='Ordentliche Revision';why.textContent=`${n} von 3 Schwellenwerten überschritten (20 Mio. Bilanzsumme, 40 Mio. Umsatz, 250 Vollzeitstellen).`}
+  else if(c<=10){res.textContent='Eingeschränkte Revision, Verzicht möglich';why.textContent='Mit höchstens 10 Vollzeitstellen können alle Aktionäre auf die eingeschränkte Revision verzichten (Opting-out).'}
+  else{res.textContent='Eingeschränkte Revision';why.textContent=`${n} von 3 Schwellenwerten überschritten. Eine eingeschränkte Revision genügt in der Regel.`}}
+[r1,r2,r3].forEach(r=>r.addEventListener('input',calc));calc();
+// Fortschritt + Jahr
+const prog=document.querySelector('[data-prog]'),hy=document.querySelector('[data-hy]'),hl=[...document.querySelectorAll('[data-hl] li')];
+function sc(){const p=scrollY/(document.documentElement.scrollHeight-innerHeight);prog.style.transform=`scaleX(${p})`;let y=hl[0].dataset.y;hl.forEach(li=>{if(li.getBoundingClientRect().top<innerHeight*.45)y=li.dataset.y});if(hy.textContent!==y){hy.textContent=y;if(!RM)hy.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.23,1,.32,1)'})}}
+addEventListener('scroll',sc,{passive:true});sc();
+})();
+</script>
+</body>
+</html>

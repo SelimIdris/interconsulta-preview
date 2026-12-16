@@ -34,6 +34,12 @@ button { font: inherit; color: inherit; }
 .grid { max-width: 92rem; margin: 0 auto; padding: 0 var(--m) clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 2rem); }
 @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+.sep { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: .3rem 2rem; align-items: baseline; border-top: 1px solid var(--line); padding-top: 1.4rem; margin-top: 1rem; }
+.sep:first-child { margin-top: 0; }
+.sep span { font: 600 .74rem/1 'Hanken Grotesk'; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); grid-column: 1 / -1; }
+.sep b { font: 400 clamp(2rem, 1.4rem + 2vw, 3.2rem)/1 'Newsreader', serif; letter-spacing: -.03em; font-weight: 400; }
+.sep p { color: var(--muted); }
+@media (max-width: 640px) { .sep { grid-template-columns: 1fr; } }
 .card { position: relative; display: flex; flex-direction: column; background: #f8f7f3; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 rgb(27 27 25 / .06), 0 10px 30px -18px rgb(27 27 25 / .3); transition: transform 300ms var(--ease), box-shadow 300ms var(--ease); }
 @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgb(27 27 25 / .06), 0 22px 44px -20px rgb(27 27 25 / .4); } }
 .card__open { all: unset; cursor: pointer; display: block; position: relative; }
@@ -94,7 +100,7 @@ button { font: inherit; color: inherit; }
     <h1>Alle Versionen <span>auf einen Blick.</span></h1>
     <p class="top__p">Klicken Sie auf ein Bild, um die Version hier anzuschauen. Oben steht immer gross, welche Version gerade offen ist. Mit den Pfeiltasten blättern Sie zur nächsten.</p>
   </div>
-  <p class="top__count"><span data-total>15</span><small>Versionen bisher</small></p>
+  <p class="top__count"><span data-total>28</span><small>Versionen bisher</small></p>
 </header>
 
 <main><ol class="grid" data-grid></ol></main>
@@ -103,7 +109,7 @@ button { font: inherit; color: inherit; }
 
 <div class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" data-viewer>
   <div class="vbar">
-    <p class="vbar__num" aria-live="polite"><small>Version</small><b data-v-num>1</b><span data-v-of>/ 15</span></p>
+    <p class="vbar__num" aria-live="polite"><small>Version</small><b data-v-num>1</b><span data-v-of></span></p>
     <div class="vbar__mid"><p class="vbar__title" id="v-title" data-v-title></p><p class="vbar__sub" data-v-sub></p></div>
     <div class="vbar__tools">
       <button class="vbtn" type="button" data-prev aria-label="Vorherige Version">←</button>
@@ -122,25 +128,38 @@ button { font: inherit; color: inherit; }
     { n: 1, path: '../', t: 'Auf Augenhöhe. Mit Weitblick.', d: 'Die erste Version: dunkles Waldgrün, Kupfer, runde Lupe.', fav: true },
     { n: 2, path: '../v2/', t: 'Korrekturbuchung', d: 'Bekannte Redewendungen, mit Kupferstrich korrigiert: «Auf Herz und Konten geprüft.»' },
     { n: 3, path: '../v3/', t: 'Korrekturbuchung, ruhiger', d: 'Wie Version 2, Startbereich nur noch mit dem Spruch.' },
-    { n: 4, path: '../v4/', t: 'Klare Sicht', d: 'Nebelfoto, Schiefergrau und Pfirsich. Ganz andere Stimmung.' },
     { n: 5, path: '../v5/', t: 'Zahlen, bitte.', d: 'Überschrift aus Ziffern, Quittung beim Scrollen, Soll und Haben.' },
     { n: 6, path: '../v6/', t: 'Version 1, heller', d: 'Aufbau von Version 1 mit hellen, freundlichen Farben.' },
     { n: 7, path: '../v7/', t: 'Ruhig, mit Augen-Logo', d: 'Papier und Waldgrün, nur zwei Schriften. Logo: zwei Kreise auf Augenhöhe.', logo: true },
     { n: 8, path: '../v8/', t: 'Der Kupferpunkt', d: 'Wie Version 7, das Auge wird zur Pupille, die dem Mauszeiger folgt.', logo: true },
     { n: 9, path: '../v9/', t: 'Unterm Strich', d: 'Neues Logo: kleines «ic» über dem doppelten Buchhaltungsstrich.', logo: true },
     { n: 10, path: '../v10/', t: 'Der Haken', d: 'Verspielt: eigene Haken setzen, Rätsel «Finden Sie den Haken», Stempel.', logo: true },
-    { n: 11, path: '../v11/', t: 'Der Haken in Kupfer', d: 'Der Haken als 3D-Kupferobjekt, Patina von 1964 bis 2026.', logo: true },
     { n: 12, path: '../v12/', t: 'Vier Richtungen', d: 'Auswahlseite: Ins Lot, Geprüftes Vertrauen, Roter Faden, Klare Verhältnisse.' },
-    { n: 13, path: '../v13/', t: 'Geprüftes Vertrauen', d: 'Richtung B als ganze Website: Nachtblau, Creme, Messing, Siegel.', badge: 'Neu' },
-    { n: 14, path: '../v14/', t: 'Der rote Faden', d: 'Richtung C als ganze Website: Sand, Tinte, ein roter Faden.', badge: 'Neu' },
-    { n: 15, path: '../v15/', t: 'Klare Verhältnisse', d: 'Richtung D als ganze Website: Bauhaus-Formen in Grün, Ocker, Ziegelrot.', badge: 'Neu' },
+    { n: 13, path: '../v13/', t: 'Geprüftes Vertrauen', d: 'Richtung B als ganze Website: Nachtblau, Creme, Messing, Siegel.' },
+    { n: 14, path: '../v14/', t: 'Der rote Faden', d: 'Richtung C als ganze Website: Sand, Tinte, ein roter Faden.' },
+    { n: 15, path: '../v15/', t: 'Klare Verhältnisse', d: 'Richtung D als ganze Website: Bauhaus-Formen in Grün, Ocker, Ziegelrot.' },
+    { n: 16, path: '../v16/', t: 'Genau genommen.', d: 'Schweizer Typografie in Signalrot. Riesige Schrift, die beim Scrollen auseinanderfährt.', badge: 'Neu', g: 2 },
+    { n: 17, path: '../v17/', t: 'Scharf hingeschaut', d: 'Aubergine und Neongelb. Wörter werden scharf, wo die Maus hinschaut.', badge: 'Neu', g: 2 },
+    { n: 18, path: '../v18/', t: 'Alles auf dem Papier', d: 'Blätter zum Verschieben und Ordnen, Leistungen als gestapelte Mappe. Papier und Kobaltblau.', badge: 'Neu', g: 2 },
+    { n: 19, path: '../v19/', t: 'Wir kennen das Gelände', d: 'Lebendige Höhenlinien, die auf die Maus reagieren. Chronik als Höhenprofil.', badge: 'Neu', g: 2 },
+    { n: 20, path: '../v20/', t: 'Alles im Kasten', d: 'Kachel-Raster mit Zürcher Uhr, Fristen-Rechner und aufklappbaren Leistungen.', badge: 'Neu', g: 2 },
+    { n: 21, path: '../v21/', t: 'Gross genug, klein genug', d: 'Auftritt wie eine grosse Gesellschaft, mit Revisionspflicht-Check zum Ausprobieren.', badge: 'Neu', g: 2 },
+    { n: 22, path: '../v22/', t: 'Revision. Ohne Umschweife.', d: 'Gelb und Schwarz, roh und laut. Eigener Mauszeiger, drehendes Siegel.', badge: 'Neu', g: 2 },
+    { n: 23, path: '../v23/', t: 'Auf die Minute', d: 'Weinrot und Knochenweiss. Echte Zürcher Uhrzeit, Termin per Uhrzeiger wählen.', badge: 'Neu', g: 2 },
+    { n: 24, path: '../v24/', t: 'Schwarz auf weiss', d: 'Ein Brief, der sich entfaltet. Abschnitte klappen auf, Kontakt wird zum Umschlag.', badge: 'Neu', g: 2 },
+    { n: 25, path: '../v25/', t: 'Jedes Detail zählt', d: 'Mosaik aus farbigen Steinen, die zu «ic» werden. 63 Jahre als Steinfeld.', badge: 'Neu', g: 2 },
+    { n: 26, path: '../v26/', t: 'Das Magazin', d: 'Titelseite wie eine Zeitschrift, Spalten, Fussnoten und ein Zitat, das sich beim Lesen füllt.', badge: 'Neu', g: 2 },
+    { n: 27, path: '../v27/', t: 'Wir bringen es in Ordnung', d: 'Himmelblau und Tomatenrot. Begriffe zum Werfen, ein Knopf räumt alles auf.', badge: 'Neu', g: 2 },
+    { n: 28, path: '../v28/', t: 'Nächster Halt: Klarheit', d: 'Nachtzug unter dem Mond, Abfahrtstafel für die Leistungen, Kontakt als Billett.', badge: 'Neu', g: 2 },
+    { n: 29, path: '../v29/', t: 'Durchsichtig', d: 'Mattglas, das beim Scrollen klar wird. Weiche Farbwolken, Glas-Karten.', badge: 'Neu', g: 2 },
+    { n: 30, path: '../v30/', t: 'Prüfung läuft', d: 'Terminal in Bernstein. Befehlsfenster mit ⌘K, Prüflauf und Chronik als Logbuch.', badge: 'Neu', g: 2 },
   ];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const two = (n) => String(n).padStart(2, '0');
   $('[data-total]').textContent = V.length;
 
-  $('[data-grid]').innerHTML = V.map((v) => `
+  $('[data-grid]').innerHTML = V.map((v) => (v.n === 16 ? `<li class="sep"><span>Neue Runde</span><b>Version 16 bis 30</b><p>Fünfzehn ganz verschiedene Richtungen, jede mit eigenen Farben, Schriften und Spielereien.</p></li>` : v.n === 1 ? `<li class="sep"><span>Erste Runde</span><b>Version 1 bis 15</b><p>Ohne Version 4 und 11.</p></li>` : '') + `
     <li class="card">
       <button class="card__open" type="button" data-open="${v.n}" aria-label="Version ${v.n} anschauen: ${esc(v.t)}">
         <img class="card__img" src="bilder/v${v.n}.webp" alt="" width="960" height="600" loading="${v.n < 7 ? 'eager' : 'lazy'}" decoding="async">
@@ -165,7 +184,7 @@ button { font: inherit; color: inherit; }
     cur = v; mode = m;
     const url = v.path + (m === 'logo' ? 'logo/' : '');
     $('[data-v-num]').textContent = v.n;
-    $('[data-v-of]').textContent = `/ ${V.length}`;
+    $('[data-v-of]').textContent = '';
     $('[data-v-big]').textContent = two(v.n);
     $('[data-v-title]').innerHTML = esc(v.t) + (m === 'logo' ? ' <em>· Logo-Seite</em>' : '');
     $('[data-v-sub]').textContent = v.d;
