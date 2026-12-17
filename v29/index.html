@@ -90,11 +90,61 @@ footer{padding:1.6rem var(--m);display:flex;flex-wrap:wrap;justify-content:space
 .rv.in{opacity:1;transform:none;filter:none}
 .card.rv.in{transform:rotateX(var(--rx,0)) rotateY(var(--ry,0))}
 @media(prefers-reduced-motion:reduce){.blobs i,.scrollhint i::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+
+/* --- Ergänzung: Team, Jobs, Kunden, Fusszeile --- */
+.ic-team{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(1rem,2.4vw,2rem);align-items:end;margin-top:clamp(2rem,4vw,3rem)}
+.ic-p{margin:0}
+.ic-p:nth-child(2){margin-bottom:clamp(0rem,6vw,5rem)}
+.ic-ph{position:relative;overflow:hidden;border-radius:28px;aspect-ratio:4/5;background:rgb(255 255 255/.45);transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.ic-p:first-child .ic-ph{aspect-ratio:1/1.08}
+.ic-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.85);transition:filter .6s ease,transform .9s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover){.ic-p:hover .ic-ph img{filter:saturate(1);transform:scale(1.035)}}
+.ic-ph span{position:absolute;left:.8rem;bottom:.7rem;font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.12em;color:#fff;text-shadow:0 1px 6px rgb(0 0 0/.5)}
+.ic-p figcaption{padding-top:1rem}
+.ic-p figcaption b{display:block;font-family:'Onest',serif;font-weight:600;letter-spacing:-.05em;font-size:clamp(1.5rem,1rem + 1.3vw,2.4rem);line-height:1.05;color:#121314}
+.ic-p figcaption small{display:block;margin-top:.45rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#121314;font-weight:600}
+.ic-note{margin-top:1.6rem;font-size:.85rem;color:#62666a;display:flex;gap:.6rem;align-items:center}
+.ic-note::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#121314;flex:none}
+.ic-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-top:clamp(2.4rem,5vw,4rem);border-top:1px solid rgb(18 19 20/.1);padding-top:1.6rem}
+.ic-stats b{display:block;font-family:'Onest',serif;font-weight:600;letter-spacing:-.05em;font-size:clamp(3rem,1.6rem + 4vw,6rem);line-height:.9;color:#121314}
+.ic-stats span{display:block;margin-top:.6rem;font-size:.92rem;color:#62666a;max-width:14rem}
+.ic-juris{margin:clamp(2rem,4vw,3rem) 0 0 auto;max-width:40rem;font-family:'Onest',serif;font-weight:600;letter-spacing:-.05em;font-size:clamp(1.3rem,1rem + 1vw,2rem);line-height:1.2;color:#121314;text-wrap:pretty}
+.ic-clients{margin-top:clamp(2.4rem,5vw,4rem);border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:1.4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1.4rem}
+.ic-clients ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.ic-clients li{padding:.55rem .9rem;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:.95rem;color:inherit}
+.ic-clients .ic-lab{color:inherit;opacity:.65}
+.ic-lab{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#62666a;margin:0 0 .9rem}
+.ic-jobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.6rem,5vw,5rem);align-items:start;margin-top:clamp(2rem,4vw,3rem)}
+.ic-big{font-family:'Onest',serif;font-weight:600;letter-spacing:-.05em;font-size:clamp(1.8rem,1rem + 2.1vw,3.3rem);hyphens:auto;overflow-wrap:break-word;line-height:1.02;color:#121314;text-wrap:balance;margin:0}
+.ic-status{display:flex;align-items:center;gap:.6rem;font-weight:600;color:#121314;margin:0}
+.ic-status i{width:.6rem;height:.6rem;border-radius:50%;border:2px solid #121314}
+.ic-jt{margin:1rem 0 1.6rem;color:#62666a;font-size:1.08rem;max-width:32rem}
+.ic-btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.4rem;border-radius:999px;background:#121314;color:#f3f2ef;text-decoration:none;font-weight:600;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .2s}
+.ic-btn:active{transform:scale(.97)}
+@media(hover:hover){.ic-btn:hover{opacity:.88}.ic-btn:hover span{transform:translateX(3px)}}
+.ic-btn span{transition:transform .25s}
+.ic-foot{background:rgb(255 255 255/.4);color:#121314;padding:clamp(3rem,6vw,5rem) clamp(1.1rem,4vw,4rem) 1.4rem;overflow:hidden}
+.ic-foot a{color:inherit}
+.ic-fg{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.3fr;gap:2rem;font-size:.95rem;line-height:1.6}
+.ic-fg p{margin:0 0 .8rem}
+.ic-foot .ic-lab{color:#62666a}
+.ic-fg nav{display:flex;flex-direction:column;gap:.35rem}
+.ic-fg nav a,.ic-fg a{text-decoration:none}
+@media(hover:hover){.ic-fg a:hover{color:#121314}}
+.ic-fb{font-family:'Onest',serif;font-weight:600;letter-spacing:-.05em;font-size:1.6rem;line-height:1}
+.ic-fb small{display:block;margin-top:.4rem;font:600 .7rem/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#121314}
+.ic-fm{color:#62666a}
+.ic-top{display:inline-block;margin-top:.4rem;font-weight:600;border-bottom:1px solid currentColor}
+.ic-wm{font-family:'Onest',serif;font-weight:600;letter-spacing:-.05em;font-size:clamp(3.4rem,15.4vw,17rem);line-height:.85;margin:clamp(2rem,5vw,4rem) 0 0;white-space:nowrap;color:#121314;opacity:.95}
+.ic-fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;border-top:1px solid rgb(18 19 20/.1);margin-top:1.6rem;padding-top:1.1rem;font-size:.82rem;color:#62666a}
+@media(max-width:900px){.ic-fg{grid-template-columns:1fr 1fr}.ic-jobs{grid-template-columns:1fr}.ic-clients{grid-template-columns:1fr}}
+@media(max-width:700px){.ic-team{grid-template-columns:1fr 1fr}.ic-p:first-child{grid-column:1/-1}.ic-p:nth-child(2){margin:0}.ic-stats{grid-template-columns:1fr}.ic-fg{grid-template-columns:1fr}}
+.ic-ph{box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),0 24px 50px -30px rgb(0 0 0/.3)}.ic-foot{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgb(255 255 255/.7)}.ic-jobs{background:rgb(255 255 255/.42);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:28px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.7);padding:clamp(1.4rem,4vw,3rem)}
 </style>
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="top"><a class="logo" href="#">Interconsulta</a><nav><a href="#leistungen">Leistungen</a><a href="#ueber">Über uns</a><a href="#team">Team</a></nav><a class="pill" href="#kontakt">Kontakt</a></header>
+<header class="top"><a class="logo" href="#">Interconsulta</a><nav><a href="#leistungen">Leistungen</a><a href="#ueber">Über uns</a><a href="#team">Team</a><a href="#jobs">Jobs</a></nav><a class="pill" href="#kontakt">Kontakt</a></header>
 <main>
 <section class="hero">
   <div class="stage">
@@ -119,19 +169,17 @@ footer{padding:1.6rem var(--m);display:flex;flex-wrap:wrap;justify-content:space
     <ol class="glass tl rv"><li><b>1964</b><div><h3>Die Wurzeln</h3><p>Die Geschichte von Interconsulta beginnt in Zürich.</p></div></li><li><b>2009</b><div><h3>Die Zulassung</h3><p>Zulassung als Revisionsexperte durch die RAB, Nr. 501691.</p></div></li><li><b>2026</b><div><h3>Die Trennung</h3><p>Treuhand und Revision sind seit dem 1. Januar wirtschaftlich und organisatorisch getrennt.</p></div></li><li><b>Heute</b><div><h3>Unabhängig</h3><p>Weiterhin Zusammenarbeit mit der Interconsulta Treuhand AG.</p></div></li></ol>
     <div class="st"><div class="glass rv"><b>80+</b><span>Revisionskunden</span></div><div class="glass rv"><b>2</b><span>zugelassene Revisionsexperten</span></div><div class="glass rv"><b>501691</b><span>RAB-Zulassungsnummer</span></div><div class="glass rv"><b>80+</b><span>Jahre gemeinsame Prüfungserfahrung</span></div></div>
   </div>
-</section>
+<div class="ic-clients rv"><p class="ic-lab">Für wen wir prüfen</p><ul><li>KMU</li><li>Stiftungen</li><li>Vereine</li><li>Start-ups</li><li>Unternehmensgruppen</li><li>International tätige Unternehmen mit Sitz in der Schweiz</li><li>Privatkundinnen und Privatkunden in Beratungsmandaten</li></ul></div></section>
 
 <section class="sec" id="team" style="padding-top:0">
   <div class="sh rv"><p class="k">Team</p><h2>Gesichter statt <span>Fassaden.</span></h2></div>
-  <ul class="team"><li class="glass rv"><span class="av">CP</span><div><b>Claudio Piubel</b><span>Inhaber</span></div></li><li class="glass rv"><span class="av">RA</span><div><b>Roland Auer</b><span>Revision</span></div></li><li class="glass rv"><span class="av">CA</span><div><b>Claudia Angele</b><span>Revision</span></div></li></ul>
-  <p class="fine">Mitglied von Treuhand Suisse. Über den Juris Verbund haben wir Zugang zu qualifizierten Partnern. Jobs: zurzeit keine offenen Stellen, Spontanbewerbungen sind willkommen.</p>
-</section>
+  <div class="ic-team"><figure class="ic-p rv"><div class="ic-ph" data-file="~/team/cpiubel.jpg"><img src="assets/team-1.webp" alt="Platzhalterbild für Claudio Piubel" width="724" height="724" loading="lazy" decoding="async"><span>01</span></div><figcaption><b>Claudio Piubel</b><small>Inhaber</small></figcaption></figure><figure class="ic-p rv"><div class="ic-ph" data-file="~/team/rauer.jpg"><img src="assets/team-2.webp" alt="Platzhalterbild für Roland Auer" width="724" height="724" loading="lazy" decoding="async"><span>02</span></div><figcaption><b>Roland Auer</b><small>Revision</small></figcaption></figure><figure class="ic-p rv"><div class="ic-ph" data-file="~/team/cangele.jpg"><img src="assets/team-3.webp" alt="Platzhalterbild für Claudia Angele" width="724" height="724" loading="lazy" decoding="async"><span>03</span></div><figcaption><b>Claudia Angele</b><small>Revision</small></figcaption></figure></div><p class="ic-note">Illustrative Platzhalterbilder. Die Fotos zeigen nicht die genannten Personen.</p><div class="ic-stats rv"><div><b>3</b><span>qualifizierte Revisionsfachleute</span></div><div><b>2</b><span>zugelassene Revisionsexperten</span></div><div><b>80+</b><span>Jahre gemeinsame Prüfungserfahrung</span></div></div><p class="ic-juris rv">Über den Juris Verbund haben wir Zugang zu qualifizierten Partnern, wenn ein Mandat zusätzliches Fachwissen verlangt.</p></section><section class="sec" id="jobs" style="padding-top:0"><div class="sh rv"><p class="k">Jobs</p><h2>Offen <span>für Neues.</span></h2></div><div class="ic-jobs rv"><p class="ic-big">Spontanbewerbungen sind jederzeit willkommen.</p><div><p class="ic-status"><i></i>Zurzeit sind keine Stellen offen.</p><p class="ic-jt">Erzählen Sie uns kurz, wer Sie sind und was Sie interessiert. Ob Revision, Rechnungswesen oder Beratung: Wir freuen uns auf Menschen, die genau hinschauen.</p><a class="ic-btn" href="mailto:info@interconsulta.ch?subject=Spontanbewerbung">Spontanbewerbung schreiben <span aria-hidden="true">→</span></a></div></div></section>
 
 <section class="sec" id="kontakt" style="padding-top:0">
   <div class="glass ct rv"><p class="k">Kontakt</p><h2 style="margin-top:.8rem">Fragen Sie uns. Wir antworten klar.</h2><p>Innert eines Arbeitstags. Waaggasse 5, CH-8001 Zürich.</p><div class="row"><a class="pill" href="tel:+41443603043">+41 44 360 30 43</a><a class="pill g" href="mailto:info@interconsulta.ch">info@interconsulta.ch</a></div></div>
 </section>
 </main>
-<footer><span>Interconsulta Audit AG</span><span>Prototyp Version 29 · nicht veröffentlicht · <a href="../uebersicht/">Alle Versionen</a></span></footer>
+<footer class="ic-foot"><div class="ic-fg"><div><p class="ic-fb">Interconsulta<small>Audit AG</small></p><p class="ic-fm">Revisionsstelle in Zürich seit 1964. Auf Augenhöhe. Mit Weitblick.</p></div><nav aria-label="Fusszeile"><p class="ic-lab">Seiten</p><a href="#leistungen">Leistungen</a><a href="#ueber">Über uns</a><a href="#team">Team</a><a href="#jobs">Jobs</a><a href="#kontakt">Kontakt</a></nav><div><p class="ic-lab">Kontakt</p><p>Interconsulta Audit AG<br>Waaggasse 5<br>CH-8001 Zürich</p><p><a href="tel:+41443603043">+41 44 360 30 43</a><br><a href="mailto:info@interconsulta.ch">info@interconsulta.ch</a></p></div><div><p class="ic-lab">Rechtliches</p><p>Zugelassener Revisionsexperte RAB Nr. 501691<br>Mitglied Treuhand Suisse</p><p class="ic-fm">Impressum und Datenschutz folgen vor der Veröffentlichung.</p><a class="ic-top" href="#">Nach oben ↑</a></div></div><p class="ic-wm" aria-hidden="true">Interconsulta</p><div class="ic-fl"><span>© 2026 Interconsulta Audit AG</span><span>Prototyp Version 29 · nicht veröffentlicht · <a href="../uebersicht/">Alle Versionen</a></span></div></footer>
 <script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
