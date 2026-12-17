@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Interconsulta Audit AG – Massarbeit (Prototyp Version 33)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8df;--tape:#f6cf3a;--tape2:#ffe58a;--ink:#141310;--mute:#6f6752;--red:#e0412a;--line:#eadfb9;--card:#fffdf3;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 'Archivo',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{width:min(1260px,100% - 48px);margin-inline:auto}
+.lab{font:600 .74rem/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+h2{font-weight:800;font-stretch:72%;font-size:clamp(2.8rem,1.4rem + 5.2vw,6.6rem);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;hyphens:auto}
+h2 span{font-stretch:108%;font-weight:300;letter-spacing:-.04em}
+p{text-wrap:pretty}
+.ticks{background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px) bottom/100% 8px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px) bottom/100% 14px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 100px) bottom/100% 22px no-repeat,var(--tape)}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;background:rgb(255 248 223 / .9);backdrop-filter:blur(10px)}
+.hd .in{display:flex;justify-content:space-between;align-items:center;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:44px;height:44px}
+.brand b{font-weight:800;font-stretch:125%;font-size:1.1rem;letter-spacing:-.02em;display:block;line-height:1}
+.brand small{font:500 .66rem/1 'JetBrains Mono';color:var(--mute);letter-spacing:.04em}
+.nav{display:flex;gap:24px;align-items:center;font-size:.92rem;font-weight:500}
+.nav a{text-decoration:none}.nav a:hover{color:var(--red)}
+.nav .cta{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:4px}.nav .cta:hover{background:var(--red);color:#fff}
+.prog{height:12px;position:relative;background:var(--line)}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;background-size:auto;}
+.prog i.ticks{background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 8px) bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 40px) bottom/100% 9px no-repeat,var(--tape)}
+.prog em{position:absolute;top:14px;font:600 .66rem 'JetBrains Mono';font-style:normal;background:var(--ink);color:var(--tape);padding:2px 6px;border-radius:2px;transform:translateX(-50%);white-space:nowrap}
+/* hero */
+.hero{min-height:100svh;padding:130px 0 40px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(40px,8vh,90px);cursor:crosshair}
+.hero h1{font-weight:900;font-size:clamp(4rem,1rem + 11.6vw,14rem);line-height:.8;letter-spacing:-.03em;text-transform:uppercase;padding:0 18px;white-space:nowrap}
+.hero h1 .l{display:inline-block;font-stretch:var(--w,100%);transition:font-stretch .35s var(--ease)}
+.hero .tag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:32px;align-items:end;padding:0 24px}
+.hero .tag p{font-size:clamp(1.05rem,.9rem + .5vw,1.35rem);max-width:30rem}
+.hero .tag .k{font:500 .8rem/1.7 'JetBrains Mono';color:var(--mute)}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:16px 24px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:4px;transition:transform .16s var(--ease),background .2s}
+.btn:hover{background:var(--ink)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.tape{position:relative;height:96px;margin-top:20px;transform-origin:left}
+.tape .body{position:absolute;inset:0 0 0 0;width:0;animation:unroll 1.8s .2s var(--ease) forwards;background:linear-gradient(180deg,rgb(255 255 255 / .35),transparent 30%,rgb(0 0 0 / .06)),var(--tape);box-shadow:0 10px 24px -12px rgb(0 0 0 / .35);overflow:hidden}
+@keyframes unroll{to{width:100%}}
+.tape svg{position:absolute;left:0;top:0;height:100%}
+.tape .hook{position:absolute;left:0;top:-6px;width:16px;height:108px;background:linear-gradient(90deg,#9a9a9a,#e8e8e8,#8a8a8a);border-radius:2px;animation:hk 1.8s .2s var(--ease) forwards}
+@keyframes hk{from{left:0}to{left:calc(100% - 16px)}}
+.cursor{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--red);pointer-events:none;opacity:0;transition:opacity .2s;z-index:3}
+.cursor b{position:absolute;top:92px;left:6px;font:600 .74rem 'JetBrains Mono';background:var(--red);color:#fff;padding:3px 7px;border-radius:2px;white-space:nowrap}
+.hero:hover .cursor{opacity:1}
+section{padding:130px 0}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end;margin-bottom:60px}
+.head p{color:var(--mute)}
+/* services as tailor tags */
+.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tg{background:var(--card);border-radius:6px 6px 6px 6px;padding:34px 28px 30px;position:relative;box-shadow:0 1px 0 var(--line),0 26px 50px -36px rgb(60 45 0 / .5);transition:transform .5s var(--ease)}
+.tg:hover{transform:rotate(-1deg) translateY(-6px)}
+.tg::before{content:"";position:absolute;top:18px;right:22px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink)}
+.tg::after{content:"";position:absolute;top:-30px;right:29px;width:2px;height:50px;background:var(--red);transform:rotate(14deg);transform-origin:bottom}
+.tg .sz{font:600 .74rem 'JetBrains Mono';color:var(--red)}
+.tg h3{font-weight:800;font-stretch:80%;font-size:2.2rem;line-height:.95;text-transform:uppercase;margin:14px 0 12px}
+.tg p{color:#4d4738;font-size:.97rem}
+.tg ul{list-style:none;margin-top:22px;border-top:2px solid var(--ink)}
+.tg li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #cfc29a;font-size:.92rem}
+.tg li span{font:500 .72rem 'JetBrains Mono';color:var(--mute);white-space:nowrap}
+/* logo */
+.lg{background:var(--ink);color:var(--bg);border-radius:20px;margin:0 14px}
+.lg .lab{color:var(--tape)}
+.lg h2 span{color:var(--tape)}
+.lg h2{font-size:clamp(2.4rem,1rem + 3.8vw,4.8rem)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.lstage{aspect-ratio:1;border-radius:14px;background:#1f1d18;display:grid;place-items:center;position:relative;overflow:hidden}
+.lstage svg{width:72%;overflow:visible}
+.lstage .cap{position:absolute;left:18px;bottom:16px;font:500 .72rem 'JetBrains Mono';color:#a69d82}
+#bigTape{transition:stroke-dashoffset 1.6s var(--ease)}
+.lstage:hover #bigTape{stroke-dashoffset:0!important}
+.pts{margin-top:30px;display:grid;gap:0;border-top:1px solid #3a372f}
+.pts div{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #3a372f}
+.pts b{font:600 .8rem 'JetBrains Mono';color:var(--tape);padding-top:4px}
+.pts h4{font-weight:700;font-stretch:110%;font-size:1.1rem}
+.pts p{color:#bfb69b;font-size:.95rem}
+.vars{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px;margin-top:56px}
+.vars div{border-radius:10px;min-height:130px;display:flex;align-items:center;justify-content:center;gap:14px}
+.vars svg{width:56px;height:56px}
+.vars b{font-weight:800;font-stretch:125%;font-size:1.3rem;letter-spacing:-.02em}
+/* ruler timeline */
+.ruler{position:relative;margin-top:40px;padding-top:160px}
+.ruler .bar{height:70px;border-radius:3px;box-shadow:0 12px 30px -18px rgb(0 0 0 / .4)}
+.ruler .yrs{position:absolute;left:0;right:0;top:0;height:160px}
+.ruler .ev{position:absolute;bottom:0;transform:translateX(-1px);border-left:2px solid var(--red);padding:0 0 12px 12px;width:min(240px,22vw)}
+.ruler .ev b{font-weight:900;font-stretch:72%;font-size:2.6rem;line-height:1;display:block}
+.ruler .ev h4{font-size:.98rem;font-weight:700}
+.ruler .ev p{font-size:.86rem;color:var(--mute);line-height:1.4}
+.ruler .scale{position:relative;height:18px;font:500 .7rem 'JetBrains Mono';color:var(--mute);margin-top:8px}
+.ruler .scale span{position:absolute;transform:translateX(-50%)}.ruler .scale span:first-child{transform:none}.ruler .scale span:last-child{transform:translateX(-100%)}
+.ruler .ev.r{transform:translateX(calc(-100% + 1px));border-left:0;border-right:2px solid var(--red);padding:0 12px 12px 0;text-align:right}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:90px;border-top:2px solid var(--ink)}
+.nums div{padding:22px 18px 0 0;border-right:1px dashed #cfc29a;padding-left:18px}
+.nums div:first-child{padding-left:0}.nums div:last-child{border-right:0}
+.nums b{display:block;font-weight:900;font-stretch:72%;font-size:clamp(2.8rem,1.6rem + 3vw,5rem);line-height:1}
+.nums span{font:500 .78rem 'JetBrains Mono';color:var(--mute)}
+.sizes{margin-top:72px;display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:32px}
+.sz-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.sz-list li{display:flex;align-items:center;gap:10px;background:var(--card);padding:8px 14px 8px 8px;border-radius:4px;box-shadow:0 1px 0 var(--line);font-size:.94rem}
+.sz-list li i{font:600 .7rem 'JetBrains Mono';font-style:normal;background:var(--tape);padding:4px 7px;border-radius:2px}
+.note{margin-top:22px;padding:18px 22px;border:2px dashed var(--ink);border-radius:6px;font-size:.96rem;max-width:46rem}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.steps div{padding:28px 24px 10px 0;position:relative}
+.steps div+div{padding-left:24px;border-left:1px dashed #cfc29a}
+.steps .n{font:600 .74rem 'JetBrains Mono';color:var(--red)}
+.steps h4{font-weight:800;font-stretch:80%;font-size:1.9rem;text-transform:uppercase;line-height:1;margin:10px 0 8px}
+.steps p{color:var(--mute);font-size:.95rem}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.team figure{position:relative}
+.team .ph{aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:var(--line)}
+.team img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.team figure:hover img{transform:scale(1.04)}
+.team .lbl{position:absolute;left:-8px;bottom:70px;padding:8px 14px;font-weight:800;font-stretch:115%;font-size:1.2rem;box-shadow:0 10px 20px -10px rgb(0 0 0 / .4);transform:rotate(-2deg)}
+.team figcaption{display:flex;justify-content:space-between;padding-top:14px;font:500 .78rem 'JetBrains Mono';color:var(--mute)}
+.team figcaption b{color:var(--red);text-transform:uppercase}
+.phn{font-size:.8rem;color:var(--mute);margin-top:22px}
+.tf{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:44px;align-items:end;margin-top:44px}
+.tf b{display:block;font-weight:900;font-stretch:72%;font-size:3.6rem;line-height:1}
+.tf span{font:500 .76rem 'JetBrains Mono';color:var(--mute)}
+.tf p{justify-self:end;max-width:30rem;font-size:1.05rem}
+/* jobs */
+.jobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;background:var(--tape);padding:56px;border-radius:10px;position:relative;overflow:hidden}
+.jobs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px) bottom/100% 8px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 50px) bottom/100% 18px no-repeat}
+.jobs .big{font-weight:900;font-stretch:75%;font-size:clamp(2.2rem,1.2rem + 3vw,4.2rem);line-height:.92;text-transform:uppercase}
+.status{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:12px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.jobs p{margin-bottom:22px}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.ct dl{border-top:2px solid var(--ink)}
+.ct dl div{display:grid;grid-template-columns:130px 1fr;padding:18px 0;border-bottom:1px dashed #cfc29a;align-items:baseline}
+.ct dt{font:500 .74rem 'JetBrains Mono';color:var(--mute);text-transform:uppercase}
+.ct dd{font-weight:700;font-stretch:110%;font-size:1.3rem}
+.ct dd a{text-decoration:none}.ct dd a:hover{color:var(--red)}
+footer{background:var(--ink);color:#efe6c6;padding:0 0 26px;margin-top:60px}
+footer .ticks{height:40px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-top:80px}
+footer h5{font:600 .7rem 'JetBrains Mono';color:var(--tape);text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none}footer li{margin-bottom:8px}
+footer a{text-decoration:none}footer a:hover{color:var(--tape)}
+footer p{color:#bdb497;font-size:.94rem}
+.fwm{font-weight:900;font-size:clamp(3rem,12.4vw,12.6rem);line-height:.8;text-transform:uppercase;margin-top:80px;white-space:nowrap;letter-spacing:-.03em;font-stretch:var(--fw,72%);transition:font-stretch .6s var(--ease)}
+.fwm:hover{--fw:62%}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #34322b;margin-top:34px;padding-top:18px;font:500 .74rem 'JetBrains Mono';color:#958c70}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+.nav a:not(.cta){display:none}
+.hero h1{font-size:17.5vw;white-space:nowrap;padding:0 14px}.hero h1 .l{font-stretch:62%!important}h2{font-size:clamp(2.2rem,11vw,3.4rem)}
+.hero .tag{grid-template-columns:1fr}
+.head,.lgrid,.sizes,.jobs,.ct{grid-template-columns:1fr}
+.tags,.team{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}.steps div+div{border-left:0;padding-left:0}
+.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0}
+.ruler{padding-top:0}.ruler .yrs{position:static;height:auto;display:grid;gap:14px;margin-bottom:14px}.ruler .ev,.ruler .scale span{position:absolute;transform:translateX(-50%)}.ruler .scale span:first-child{transform:none}.ruler .scale span:last-child{transform:translateX(-100%)}
+.ruler .ev.r{position:static;transform:none;width:auto;text-align:left;border-right:0;border-left:2px solid var(--red);padding:0 0 0 12px}
+.vars{grid-template-columns:1fr}
+.tf{grid-template-columns:repeat(3,1fr);gap:16px}.tf p{grid-column:1/-1;justify-self:start}
+.jobs{padding:34px 24px 50px}
+.fg{grid-template-columns:1fr 1fr}
+section{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tape .body{width:100%}.tape .hook{left:calc(100% - 16px)}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="m" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#f6cf3a" stroke-width="12" stroke-dasharray="76 25" transform="rotate(20 24 24)"/><circle cx="24" cy="24" r="16" fill="none" stroke="#141310" stroke-width="5" stroke-dasharray="1 2.4" transform="rotate(20 24 24)" opacity=".75" mask="url(#mm)"/><mask id="mm"><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="76 25" transform="rotate(20 24 24)"/></mask><rect x="36" y="2" width="5" height="16" rx="1" fill="#e0412a" transform="rotate(20 38 10)"/><circle cx="24" cy="24" r="5" fill="#141310"/></symbol></defs></svg>
+<header class="hd">
+ <div class="in">
+  <a class="brand" href="#top" aria-label="Interconsulta Audit AG, nach oben"><svg aria-hidden="true"><use href="#m"/></svg><span><b>INTERCONSULTA</b><small>AUDIT AG · ZÜRICH · SEIT 1964</small></span></a>
+  <nav class="nav"><a href="#leistungen">Leistungen</a><a href="#zeichen">Zeichen</a><a href="#ueber">Über uns</a><a href="#team">Team</a><a href="#jobs">Jobs</a><a class="cta" href="#kontakt">Kontakt</a></nav>
+ </div>
+ <div class="prog"><i class="ticks" id="pg"></i><em id="pgv" style="left:0">0 cm</em></div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" style="padding-bottom:40px">
+ <div class="cursor" id="cur"><b id="curv">0.0 cm</b></div>
+ <div>
+  <p class="lab" style="padding:0 24px 18px">Revisionsstelle in Zürich · RAB 501691</p>
+  <h1 id="h1" aria-label="Massarbeit."></h1>
+  <div class="tape" aria-hidden="true"><div class="body"><svg id="tapeSvg"></svg></div><div class="hook"></div></div>
+ </div>
+ <div class="tag">
+  <p>Für Ihre Jahresrechnung nehmen wir genau Mass. Revision, Beratung und Rechnungswesen für KMU, Stiftungen und Vereine, seit 1964 von der Waaggasse in Zürich.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#kontakt">Mass nehmen lassen →</a><a class="btn ghost" href="#leistungen">Leistungen</a></div>
+  <p class="k">Waaggasse 5<br>CH-8001 Zürich<br>+41 44 360 30 43</p>
+ </div>
+</section>
+
+<section id="leistungen">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">01 · Leistungen</p><h2 style="margin-top:18px">Nichts von <span>der Stange.</span></h2></div><p>Jedes Mandat wird zugeschnitten. Vom ersten Gespräch bis zum Bericht haben Sie dieselben Ansprechpersonen.</p></div>
+  <div class="tags">
+   <article class="tg rv"><span class="sz">GRÖSSE 01 · REVISION</span><h3>Wirtschafts&shy;prüfung</h3><p>Stimmt Ihre Jahresrechnung, und hält sie den gesetzlichen Vorgaben stand? Wir prüfen unabhängig und erklären Ihnen das Ergebnis verständlich.</p>
+    <ul><li>Ordentliche und eingeschränkte Revision<span>OR</span></li><li>Prüfungen nach OR und Swiss GAAP FER<span>FER</span></li><li>Konzernrechnungen inkl. Reporting Packages<span>Konzern</span></li><li>Gründung, Kapitalerhöhung, -herabsetzung, Fusion<span>Spezial</span></li><li>Vorzeitige Löschung im Handelsregister<span>HR</span></li><li>Gutachten und Expertisen<span>Gutachten</span></li></ul></article>
+   <article class="tg rv"><span class="sz">GRÖSSE 02 · BERATUNG</span><h3>Unternehmens&shy;beratung</h3><p>Steht in Ihrem Unternehmen ein grosser Schritt an? Wir begleiten Sie mit einer nüchternen Einschätzung von der Planung bis zum Abschluss.</p>
+    <ul><li>Gründung und Umstrukturierung<span>Start</span></li><li>Nachfolgeregelung<span>Nachfolge</span></li><li>Unternehmensbewertung<span>Wert</span></li><li>Due Diligence bei Kauf und Verkauf<span>DD</span></li><li>Akquisitionen und Verkaufsprozesse<span>M&amp;A</span></li></ul></article>
+   <article class="tg rv"><span class="sz">GRÖSSE 03 · RECHNUNGSWESEN</span><h3>Rechnungs&shy;wesen</h3><p>Wer sorgt dafür, dass Ihre Zahlen vollständig und aktuell sind? Wir übernehmen Abschluss, Buchhaltung und Planung oder unterstützen Ihr Team gezielt.</p>
+    <ul><li>Jahresabschlüsse<span>Abschluss</span></li><li>Finanz- und Lohnbuchhaltung<span>FiBu · Lohn</span></li><li>Budgetierung und Finanzplanung<span>Budget</span></li><li>Mehrwertsteuerabrechnungen<span>MWST</span></li><li>Beratung in Rechnungslegungsfragen<span>Beratung</span></li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="lg" id="zeichen">
+ <div class="wrap">
+  <div class="lgrid">
+   <div class="lstage rv"><svg viewBox="0 0 200 200" aria-label="Das Zeichen: ein aufgerolltes Massband"><circle id="bigTape" cx="100" cy="100" r="64" fill="none" stroke="#f6cf3a" stroke-width="48" stroke-dasharray="302 100" stroke-dashoffset="302" transform="rotate(20 100 100)"/><circle cx="100" cy="100" r="64" fill="none" stroke="#141310" stroke-width="20" stroke-dasharray="1.2 5.5" transform="rotate(20 100 100)" opacity=".7" mask="url(#bm)"/><mask id="bm"><circle cx="100" cy="100" r="64" fill="none" stroke="#fff" stroke-width="48" stroke-dasharray="302 100" transform="rotate(20 100 100)"/></mask><rect x="150" y="6" width="18" height="62" rx="3" fill="#e0412a" transform="rotate(20 159 37)"/><circle cx="100" cy="100" r="20" fill="#f6cf3a"/><text x="100" y="107" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="19" fill="#141310">ic</text></svg><span class="cap">Fahren Sie darüber: das Band rollt sich auf.</span></div>
+   <div class="rv">
+    <p class="lab">02 · Das Zeichen</p>
+    <h2 style="margin-top:18px">Ein Massband, <span>aufgerollt.</span></h2>
+    <p style="color:#bfb69b;margin-top:22px;max-width:31rem">Das Zeichen ist ein Massband, zu einem fast geschlossenen Kreis gerollt. Der rote Haken am Ende ist der Punkt, an dem jede Messung beginnt. In der Mitte stehen unsere Initialen. Der Kreis bleibt offen, weil gute Prüfung nie aufhört, Fragen zu stellen.</p>
+    <div class="pts">
+     <div><b>Band</b><div><h4>Genau gemessen</h4><p>Jeder Strich ist eine Zahl, die wir nachrechnen.</p></div></div>
+     <div><b>Haken</b><div><h4>Fester Anfang</h4><p>Wir setzen bei den Belegen an, nicht bei Annahmen.</p></div></div>
+     <div><b>Lücke</b><div><h4>Offen für Fragen</h4><p>Der Kreis schliesst sich erst, wenn alles geklärt ist.</p></div></div>
+    </div>
+   </div>
+  </div>
+  <div class="vars rv">
+   <div style="background:var(--bg);color:var(--ink)"><svg><use href="#m"/></svg><b>INTERCONSULTA</b></div>
+   <div style="background:var(--tape)"><svg><use href="#m"/></svg></div>
+   <div style="background:#fff"><svg><use href="#m"/></svg></div>
+  </div>
+ </div>
+</section>
+
+<section id="ueber">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">03 · Über uns</p><h2 style="margin-top:18px">62 Jahre, <span>im Massstab.</span></h2></div><p>Der Name Interconsulta begleitet Zürcher Unternehmen seit 1964. Heute prüfen wir als wirtschaftlich unabhängige Revisionsgesellschaft. Die Zeitachse unten ist im richtigen Massstab gezeichnet.</p></div>
+  <div class="ruler rv">
+   <div class="yrs">
+    <div class="ev" style="left:0%"><b>1964</b><h4>Die Wurzeln</h4><p>Die Geschichte von Interconsulta beginnt in Zürich.</p></div>
+    <div class="ev r" style="left:72.6%;"><b>2009</b><h4>Die Zulassung</h4><p>Zulassung als Revisionsexperte durch die RAB, Nr. 501691.</p></div>
+    <div class="ev r" style="left:100%"><b>2026</b><h4>Trennung und Unabhängigkeit</h4><p>Seit 1. Januar 2026 sind Treuhand und Revision getrennt. Zusammenarbeit mit der Interconsulta Treuhand AG bleibt.</p></div>
+   </div>
+   <div class="bar ticks"></div>
+   <div class="scale"><span style="left:0.00%">1964</span><span style="left:16.13%">1974</span><span style="left:32.26%">1984</span><span style="left:48.39%">1994</span><span style="left:64.52%">2004</span><span style="left:80.65%">2014</span><span style="left:100.00%">2026</span></div>
+  </div>
+  <div class="nums rv"><div><b>80+</b><span>Revisionskunden</span></div><div><b>2</b><span>zugelassene Revisionsexperten</span></div><div><b>501691</b><span>RAB-Zulassungsnummer</span></div><div><b>80+</b><span>Jahre gemeinsame Prüfungserfahrung</span></div></div>
+  <div class="sizes rv"><div><p class="lab">Für wen wir prüfen</p><p style="color:var(--mute);margin-top:12px">Passend für jede Grösse.</p></div><div><ul class="sz-list"><li><i>M</i>KMU</li><li><i>S–L</i>Stiftungen</li><li><i>S–M</i>Vereine</li><li><i>XS</i>Start-ups</li><li><i>XL</i>Unternehmensgruppen</li><li><i>INT</i>International tätige Unternehmen mit Sitz in der Schweiz</li><li><i>PRIV</i>Privatkundinnen und Privatkunden in Beratungsmandaten</li></ul><p class="note"><b>Klar abgegrenzt.</b> Betreffen Revision und Buchführung dasselbe Unternehmen, klären wir vorab mit Ihnen, was die Unabhängigkeitsvorschriften zulassen.</p></div></div>
+ </div>
+</section>
+
+<section style="padding-top:30px">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">04 · So arbeiten wir</p><h2 style="margin-top:18px">Wie beim <span>Schneider.</span></h2></div><p>Vier Schritte, und Sie wissen bei jedem, woran Sie sind.</p></div>
+  <div class="steps rv">
+   <div><span class="n">01</span><h4>Mass nehmen</h4><p>Erstes Gespräch: Was braucht Ihr Unternehmen, was verlangt das Gesetz?</p></div>
+   <div><span class="n">02</span><h4>Zuschnitt</h4><p>Wir planen Umfang, Termine und Ansprechpersonen. Schriftlich und ohne Überraschungen.</p></div>
+   <div><span class="n">03</span><h4>Anprobe</h4><p>Wir prüfen gründlich und klären Fragen direkt mit Ihrem Team.</p></div>
+   <div><span class="n">04</span><h4>Übergabe</h4><p>Bericht und Schlussbesprechung in klarer Sprache.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="team">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">05 · Team</p><h2 style="margin-top:18px">Drei, die <span>Mass halten.</span></h2></div><p>Sie sprechen mit den Menschen, die Ihr Mandat betreuen.</p></div>
+  <div class="team">
+   <figure class="rv"><div class="ph"><img src="assets/team-1.webp" alt="Platzhalterbild für Claudio Piubel" loading="lazy" width="724" height="724"></div><span class="lbl ticks" style="padding-bottom:26px">Claudio Piubel</span><figcaption><b>Inhaber</b><span>01</span></figcaption></figure>
+   <figure class="rv"><div class="ph"><img src="assets/team-2.webp" alt="Platzhalterbild für Roland Auer" loading="lazy" width="724" height="724"></div><span class="lbl ticks" style="padding-bottom:26px">Roland Auer</span><figcaption><b>Revision</b><span>02</span></figcaption></figure>
+   <figure class="rv"><div class="ph"><img src="assets/team-3.webp" alt="Platzhalterbild für Claudia Angele" loading="lazy" width="724" height="724"></div><span class="lbl ticks" style="padding-bottom:26px">Claudia Angele</span><figcaption><b>Revision</b><span>03</span></figcaption></figure>
+  </div>
+  <p class="phn">Illustrative Platzhalterbilder. Die Fotos zeigen nicht die genannten Personen.</p>
+  <div class="tf rv"><div><b>3</b><span>qualifizierte Revisionsfachleute</span></div><div><b>2</b><span>zugelassene Revisionsexperten</span></div><div><b>80+</b><span>Jahre gemeinsame Prüfungserfahrung</span></div><p>Über den Juris Verbund haben wir Zugang zu qualifizierten Partnern, wenn ein Mandat zusätzliches Fachwissen verlangt.</p></div>
+ </div>
+</section>
+
+<section id="jobs" style="padding-top:30px">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">06 · Jobs</p><h2 style="margin-top:18px">Passt wie <span>angegossen?</span></h2></div></div>
+  <div class="jobs rv"><p class="big">Spontan&shy;bewerbungen sind jederzeit willkommen.</p><div><p class="status">Zurzeit sind keine Stellen offen.</p><p>Erzählen Sie uns kurz, wer Sie sind und was Sie interessiert. Ob Revision, Rechnungswesen oder Beratung: Wir freuen uns auf Menschen, die genau hinschauen.</p><a class="btn" href="mailto:info@interconsulta.ch?subject=Spontanbewerbung" style="background:var(--ink)">Spontanbewerbung schreiben →</a></div></div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wrap ct">
+  <div class="rv"><p class="lab">07 · Kontakt</p><h2 style="margin-top:18px">Termin zur <span>Anprobe.</span></h2><p style="color:var(--mute);margin-top:22px;max-width:28rem">Rufen Sie an oder schreiben Sie uns. Wir melden uns persönlich, in der Regel innert eines Arbeitstags.</p></div>
+  <dl class="rv"><div><dt>Telefon</dt><dd><a href="tel:+41443603043">+41 44 360 30 43</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:info@interconsulta.ch">info@interconsulta.ch</a></dd></div><div><dt>Adresse</dt><dd>Waaggasse 5, CH-8001 Zürich</dd></div><div><dt>Antwort</dt><dd>innert eines Arbeitstags</dd></div></dl>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="ticks"></div>
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="brand" href="#top"><svg><use href="#m"/></svg><span><b>INTERCONSULTA</b><small style="color:#958c70">AUDIT AG</small></span></a><p style="margin-top:18px">Revisionsstelle in Zürich seit 1964. Auf Augenhöhe. Mit Weitblick.</p></div>
+   <div><h5>Seiten</h5><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#zeichen">Das Zeichen</a></li><li><a href="#ueber">Über uns</a></li><li><a href="#team">Team</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+   <div><h5>Kontakt</h5><p>Interconsulta Audit AG<br>Waaggasse 5<br>CH-8001 Zürich<br><br><a href="tel:+41443603043">+41 44 360 30 43</a><br><a href="mailto:info@interconsulta.ch">info@interconsulta.ch</a></p></div>
+   <div><h5>Rechtliches</h5><p>Zugelassener Revisionsexperte RAB Nr. 501691<br>Mitglied Treuhand Suisse<br><br>Impressum und Datenschutz folgen vor der Veröffentlichung.</p><p style="margin-top:14px"><a href="#top">Nach oben ↑</a></p></div>
+  </div>
+  <div class="fwm" aria-hidden="true">Interconsulta</div>
+  <div class="fb"><span>© 2026 Interconsulta Audit AG</span><span>Prototyp Version 33 · nicht veröffentlicht · <a href="../uebersicht/">Alle Versionen</a></span></div>
+ </div>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+// headline letters
+const h1=document.getElementById('h1');const word='MASSARBEIT.';
+h1.innerHTML=[...word].map(c=>`<span class="l" aria-hidden="true">${c}</span>`).join('');
+const L=[...h1.children];
+// tape ticks
+const ts=document.getElementById('tapeSvg');const W=Math.max(innerWidth,1600);ts.setAttribute('width',W);ts.setAttribute('viewBox',`0 0 ${W} 96`);
+let g='';const px=10;for(let i=0;i*px<W;i++){const x=i*px+16,h=i%10===0?34:i%5===0?22:12;g+=`<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#141310" stroke-width="${i%10===0?1.6:1}"/>`;if(i%10===0&&i)g+=`<text x="${x+4}" y="56" font-family="Archivo" font-weight="800" font-size="22" fill="${(i/10)%10===0?'#e0412a':'#141310'}">${i/10}</text>`}
+g+=`<line x1="0" y1="95" x2="${W}" y2="95" stroke="#141310" stroke-opacity=".2"/>`;ts.innerHTML=g;
+// pointer
+const hero=document.getElementById('hero'),cur=document.getElementById('cur'),curv=document.getElementById('curv');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=e.clientX-r.left;cur.style.left=x+'px';curv.textContent=((x-16)/(px*10)).toFixed(1).replace('-0.0','0.0')+' cm';
+ if(RM)return;L.forEach(l=>{const b=l.getBoundingClientRect(),c=b.left+b.width/2,d=Math.abs(e.clientX-c);l.style.setProperty('--w',(70+40*Math.max(0,1-d/(innerWidth*.28)))+'%')})});
+hero.addEventListener('pointerleave',()=>L.forEach(l=>l.style.setProperty('--w','92%')));
+if(!RM){L.forEach((l,i)=>{l.style.setProperty('--w','62%');setTimeout(()=>l.style.setProperty('--w','92%'),300+i*70)})}
+// progress tape
+const pg=document.getElementById('pg'),pgv=document.getElementById('pgv');
+function prog(){const p=scrollY/(document.documentElement.scrollHeight-innerHeight||1);pg.style.width=(p*100)+'%';pgv.style.left=Math.max(24,Math.min(innerWidth-40,p*innerWidth))+'px';pgv.textContent=Math.round(p*document.documentElement.scrollHeight/37.8)+' cm'}
+addEventListener('scroll',prog,{passive:true});prog();
+</script>
+</body>
+</html>

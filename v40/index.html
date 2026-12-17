@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Interconsulta Audit AG – Für bare Münze nehmen wir nichts (Prototyp Version 40)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ea;--paper:#f7faf4;--ink:#1f4d3a;--ink2:#163a2c;--mute:#5d7268;--line:#d3dfd2;--cu:#b5673a;--cu2:#e8c3a6;--li:#d9d3ea;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink2);font:400 17px/1.6 'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+h2,.serif{font-family:'Bodoni Moda',serif;font-optical-sizing:auto}
+h2{font-weight:500;font-size:clamp(2.5rem,1.4rem + 4vw,5.4rem);line-height:.98;letter-spacing:-.02em;text-wrap:balance;color:var(--ink)}
+h2 em{font-style:italic;color:var(--cu)}
+p{text-wrap:pretty}
+.micro{font:600 .62rem/1 'Hanken Grotesk';letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;overflow:hidden;color:var(--ink);opacity:.55}
+.lab{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cu)}
+.lab::before{content:"";width:22px;height:1px;background:currentColor;box-shadow:0 3px 0 currentColor,0 -3px 0 currentColor;opacity:.8}
+.hd{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;transition:background .3s,box-shadow .3s}
+.hd.on{background:rgb(238 243 234 / .9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand canvas,.brand .rs{width:46px;height:46px}
+.brand b{font:600 1.3rem/1 'Bodoni Moda';display:block;color:var(--ink)}
+.brand small{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.nav{display:flex;gap:24px;align-items:center;font-size:.92rem;font-weight:500}
+.nav a{text-decoration:none}.nav a:hover{color:var(--cu)}
+.nav .cta{padding:10px 18px;border-radius:99px;background:var(--ink);color:#fff}.nav .cta:hover{background:var(--cu);color:#fff}
+/* hero */
+.hero{min-height:100svh;padding:100px 24px 30px;position:relative;display:grid;place-items:center}
+.note{position:relative;width:min(1240px,100%);aspect-ratio:2.05/1;border-radius:22px;background:linear-gradient(120deg,#f8fbf5,#eaf1e6 40%,#f3ece6 70%,#ece9f3);box-shadow:0 50px 90px -50px rgb(22 58 44 / .45),0 0 0 1px var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.note canvas{position:absolute;inset:0;width:100%;height:100%}
+.note .frame{position:absolute;inset:14px;border:1px solid rgb(31 77 58 / .25);border-radius:14px;pointer-events:none}
+.note .frame::after{content:"";position:absolute;inset:5px;border:1px solid rgb(31 77 58 / .14);border-radius:10px}
+.note .mt{position:absolute;left:34px;right:34px;top:24px}
+.note .mb{position:absolute;left:34px;right:34px;bottom:22px}
+.note .ct{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;padding:7% 6%}
+.note h1{font:500 clamp(2.4rem,.6rem + 5.4vw,7rem)/.94 'Bodoni Moda',serif;letter-spacing:-.025em;color:var(--ink)}
+.note h1 em{font-style:italic;color:var(--cu)}
+.note .sub{max-width:28rem;margin-top:18px;color:#2f5545;font-size:clamp(.92rem,.8rem + .35vw,1.08rem)}
+.note .val{justify-self:end;text-align:right;color:var(--ink)}
+.note .val b{display:block;font:600 clamp(3rem,1rem + 7vw,9rem)/.8 'Bodoni Moda';letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px var(--ink);background:repeating-linear-gradient(90deg,rgb(31 77 58 / .55) 0 1px,transparent 1px 4px);-webkit-background-clip:text;background-clip:text}
+.note .val span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.note .serial{position:absolute;right:42px;top:46px;font:500 .9rem 'Bodoni Moda';letter-spacing:.18em;color:var(--cu)}
+.note .seal{position:absolute;left:52%;bottom:13%;width:clamp(70px,9vw,120px);aspect-ratio:1}
+.holo{position:absolute;right:6%;top:18%;width:clamp(60px,8vw,110px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from var(--h,0deg),#f2c7b0,#d8e9cf,#c9d7f2,#e3cdf0,#f2c7b0);opacity:.85;mix-blend-mode:multiply;filter:saturate(1.2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:14px 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:transform .16s var(--ease),background .2s}
+.btn:hover{background:var(--cu)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgb(255 255 255 / .6);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.hint{margin-top:16px;font-size:.8rem;color:var(--mute);text-align:center}
+section{padding:130px 0}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end;margin-bottom:56px}
+.head p{color:var(--mute)}
+/* services as denominations */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.s{background:var(--paper);border-radius:18px;padding:30px 28px 32px;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.s::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:12px;pointer-events:none}
+.s .dn{display:flex;justify-content:space-between;align-items:flex-start}
+.s .dn b{font:600 4.4rem/.8 'Bodoni Moda';color:transparent;-webkit-text-stroke:1px var(--c);background:repeating-linear-gradient(0deg,var(--c) 0 1px,transparent 1px 4px);-webkit-background-clip:text;background-clip:text}
+.s .dn canvas{width:70px;height:70px}
+.s h3{font:500 1.9rem/1.05 'Bodoni Moda';margin:22px 0 6px;color:var(--ink)}
+.s .k{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:14px}
+.s p{color:#2f5545;font-size:.96rem}
+.s ul{list-style:none;margin-top:18px}
+.s li{padding:8px 0;border-top:1px dashed var(--line);font-size:.92rem;display:flex;gap:10px}
+.s li::before{content:"✦";color:var(--c);font-size:.7rem;margin-top:3px}
+/* logo */
+.lg{background:var(--ink);color:#e8efe6;border-radius:34px;margin:0 14px;position:relative;overflow:hidden}
+.lg h2{color:#fff}.lg h2 em{color:var(--cu2)}
+.lg .lab{color:var(--cu2)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.lstage{aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;cursor:crosshair}
+.lstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.lstage .cap{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:.78rem;color:#a9c0b4}
+.parts{margin-top:28px;border-top:1px solid rgb(255 255 255 / .2)}
+.parts div{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgb(255 255 255 / .2)}
+.parts b{font:italic 500 1.3rem 'Bodoni Moda';color:var(--cu2)}
+.parts h4{font-weight:600}.parts p{color:#b9cdc2;font-size:.95rem}
+.lv{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin-top:70px}
+.lv div{border-radius:20px;min-height:140px;display:flex;align-items:center;justify-content:center;gap:14px}
+.lv canvas{width:72px;height:72px}
+/* about */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper)}
+.tl div{padding:28px 24px;position:relative}
+.tl div+div{border-left:1px solid var(--line)}
+.tl .y{font:500 2.8rem/1 'Bodoni Moda';color:var(--ink);display:block;margin-bottom:16px}
+.tl .st{display:inline-block;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);border:1px solid var(--cu);border-radius:99px;padding:3px 9px;margin-bottom:12px;font-weight:600}
+.tl h4{font-weight:600}.tl p{color:var(--mute);font-size:.94rem}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:70px;border-top:1px solid var(--ink)}
+.nums div{padding:24px 20px 0 0}
+.nums b{display:block;font:500 clamp(2.8rem,1.8rem + 2.6vw,4.6rem)/1 'Bodoni Moda';color:var(--ink)}
+.nums span{font-size:.86rem;color:var(--mute)}
+.who{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:30px;margin-top:64px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{padding:9px 16px;border-radius:99px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:.93rem}
+.nt{margin-top:20px;padding:20px 24px;border-radius:16px;background:var(--li);font-size:.96rem}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps div{padding:26px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--line);position:relative}
+.steps .n{font:italic 500 3rem/1 'Bodoni Moda';color:var(--cu);display:block;margin-bottom:16px}
+.steps h4{font-weight:600;font-size:1.1rem}
+.steps p{color:var(--mute);font-size:.94rem}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.team figure{background:var(--paper);border-radius:22px;padding:14px;box-shadow:0 0 0 1px var(--line)}
+.team .ph{aspect-ratio:4/5;overflow:hidden;border-radius:14px;position:relative}
+.team .ph::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 6px,rgb(31 77 58 / .08) 6px 7px);mix-blend-mode:multiply;opacity:0;transition:opacity .6s}
+.team figure:hover .ph::after{opacity:1}
+.team img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) hue-rotate(40deg) saturate(.85);transition:filter .6s}
+.team figure:hover img{filter:none}
+.team figcaption{padding:16px 6px 4px;display:flex;justify-content:space-between;align-items:baseline}
+.team b{font:500 1.6rem/1 'Bodoni Moda';color:var(--ink)}
+.team span{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cu);font-weight:600}
+.phn{font-size:.8rem;color:var(--mute);margin-top:18px}
+.tf{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:44px;margin-top:44px;align-items:end}
+.tf b{display:block;font:500 3.6rem/1 'Bodoni Moda';color:var(--ink)}
+.tf span{font-size:.86rem;color:var(--mute)}
+.tf p{justify-self:end;max-width:30rem;font:italic 500 1.35rem/1.35 'Bodoni Moda';color:var(--ink)}
+.jobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;background:var(--paper);border-radius:22px;padding:54px;margin-top:20px;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.jobs::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:14px;pointer-events:none}
+.jobs .big{font:500 clamp(2rem,1.2rem + 2.4vw,3.6rem)/1.02 'Bodoni Moda';color:var(--ink)}
+.status{display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:12px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--cu)}
+.jobs p{color:var(--mute);margin-bottom:22px}
+.ctc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.cc{display:grid;gap:12px}
+.cc a,.cc div{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-radius:18px;background:var(--paper);text-decoration:none;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .3s var(--ease)}
+.cc a:hover{box-shadow:0 0 0 1.5px var(--ink);transform:translateX(5px)}
+.cc small{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.cc b{font:500 1.4rem/1.2 'Bodoni Moda';color:var(--ink)}
+footer{margin-top:80px;background:var(--ink);color:#e8efe6;padding:0 0 26px;overflow:hidden;position:relative}
+footer .band{height:60px;position:relative}
+footer .band canvas{width:100%;height:100%}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-top:60px}
+footer h5{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cu2);margin-bottom:14px}
+footer ul{list-style:none}footer li{margin-bottom:8px}
+footer a{text-decoration:none}footer a:hover{color:var(--cu2)}
+footer p{color:#b9cdc2;font-size:.94rem}
+footer .brand b{color:#fff}
+.fwm{font:500 clamp(3.2rem,13.2vw,13.6rem)/.85 'Bodoni Moda';letter-spacing:-.03em;margin-top:70px;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #e8efe6;background:repeating-linear-gradient(0deg,rgb(232 239 230 / .6) 0 1px,transparent 1px 5px);-webkit-background-clip:text;background-clip:text}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgb(255 255 255 / .15);margin-top:30px;padding-top:18px;font-size:.8rem;color:#9fb6aa}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+.nav a:not(.cta){display:none}
+.hero{padding-top:90px}
+.note{aspect-ratio:auto;min-height:640px}
+.note .ct{grid-template-columns:1fr;padding:64px 26px 70px;align-content:start;gap:26px}
+.note .val{justify-self:start;text-align:left}
+.note .seal,.hint{display:none}
+.note .serial{right:26px;top:40px;font-size:.74rem}
+.holo{top:auto;bottom:140px;right:30px}
+.head,.lgrid,.who,.jobs,.ctc{grid-template-columns:1fr}
+.svc,.team{grid-template-columns:1fr}
+.tl{grid-template-columns:1fr 1fr}.tl div:nth-child(3){border-left:0}.tl div:nth-child(n+3){border-top:1px solid var(--line)}
+.nums,.steps{grid-template-columns:1fr 1fr}
+.lv{grid-template-columns:1fr}
+.tf{grid-template-columns:repeat(3,1fr);gap:16px}.tf p{grid-column:1/-1;justify-self:start}
+.jobs{padding:30px}
+.fg{grid-template-columns:1fr 1fr}
+section{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+ <a class="brand" href="#top" aria-label="Interconsulta Audit AG, nach oben"><canvas class="ros" data-c="#1f4d3a" data-k="7" data-mono="1" aria-hidden="true"></canvas><span><b>Interconsulta</b><small>Audit AG · Zürich</small></span></a>
+ <nav class="nav"><a href="#leistungen">Leistungen</a><a href="#zeichen">Zeichen</a><a href="#ueber">Über uns</a><a href="#team">Team</a><a href="#jobs">Jobs</a><a class="cta" href="#kontakt">Kontakt</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+ <div style="width:100%;display:grid;place-items:center">
+  <div class="note" id="note">
+   <canvas id="gc" aria-hidden="true"></canvas>
+   <div class="frame"></div>
+   <div class="micro mt" aria-hidden="true" data-micro="INTERCONSULTA AUDIT AG · WAAGGASSE 5 · ZÜRICH · RAB 501691 · "></div>
+   <div class="micro mb" aria-hidden="true" data-micro="ECHT GEPRÜFT · SEIT 1964 · REVISION · BERATUNG · RECHNUNGSWESEN · "></div>
+   <span class="serial">IC 1964 · 501691</span>
+   <div class="holo" id="holo" aria-hidden="true"></div>
+   <div class="ct">
+    <div>
+     <h1>Für bare Münze<br>nehmen wir <em>nichts.</em></h1>
+     <p class="sub">Wir prüfen jede Zahl, bevor wir sie bestätigen. Unabhängig, gründlich und verständlich erklärt. Ihre Revisionsstelle in Zürich, seit 1964.</p>
+     <div class="btns"><a class="btn" href="#kontakt">Gespräch vereinbaren →</a><a class="btn ghost" href="#leistungen">Leistungen</a></div>
+    </div>
+    <div class="val"><b>1964</b><span>Echt geprüft seit</span></div>
+   </div>
+   <canvas class="ros seal" data-c="#b5673a" data-k="9" aria-hidden="true"></canvas>
+  </div>
+  <p class="hint">Bewegen Sie die Maus über den Schein: das Muster reagiert wie ein Sicherheitsmerkmal.</p>
+ </div>
+</section>
+
+<section id="leistungen">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">Leistungen</p><h2>Drei Werte, <em>gedeckt.</em></h2></div><p>Prüfung, Beratung und Rechnungswesen. Vom ersten Gespräch bis zum Bericht haben Sie dieselben Ansprechpersonen.</p></div>
+  <div class="svc">
+   <article class="s rv" style="--c:var(--ink)"><div class="dn"><b>01</b><canvas class="ros" data-c="#1f4d3a" data-k="5"></canvas></div><h3>Wirtschaftsprüfung</h3><p class="k">OR · Swiss GAAP FER · Konzern</p><p>Stimmt Ihre Jahresrechnung, und hält sie den gesetzlichen Vorgaben stand? Wir prüfen unabhängig und erklären Ihnen das Ergebnis verständlich.</p>
+    <ul><li>Ordentliche und eingeschränkte Revisionen</li><li>Prüfungen nach OR und Swiss GAAP FER</li><li>Konzernrechnungsprüfungen inkl. Reporting Packages</li><li>Gründungen, Kapitalerhöhungen und -herabsetzungen, Fusionen</li><li>Prüfungen bei vorzeitiger Löschung im Handelsregister</li><li>Gutachten und betriebswirtschaftliche Expertisen</li></ul></article>
+   <article class="s rv" style="--c:var(--cu)"><div class="dn"><b>02</b><canvas class="ros" data-c="#b5673a" data-k="6"></canvas></div><h3>Unternehmensberatung</h3><p class="k">Nachfolge · Bewertung · Due Diligence</p><p>Steht in Ihrem Unternehmen ein grosser Schritt an? Wir begleiten Sie mit einer nüchternen Einschätzung von der Planung bis zum Abschluss.</p>
+    <ul><li>Gründung und Umstrukturierung</li><li>Nachfolgeregelung</li><li>Unternehmensbewertung</li><li>Due Diligence bei Kauf und Verkauf</li><li>Begleitung bei Akquisitionen und Verkaufsprozessen</li></ul></article>
+   <article class="s rv" style="--c:#6a5a9a"><div class="dn"><b>03</b><canvas class="ros" data-c="#6a5a9a" data-k="8"></canvas></div><h3>Rechnungswesen</h3><p class="k">Abschluss · Lohn · Budget · MWST</p><p>Wer sorgt dafür, dass Ihre Zahlen vollständig und aktuell sind? Wir übernehmen Abschluss, Buchhaltung und Planung oder unterstützen Ihr Team gezielt.</p>
+    <ul><li>Jahresabschlüsse</li><li>Finanz- und Lohnbuchhaltung</li><li>Budgetierung und Finanzplanung</li><li>Mehrwertsteuerabrechnungen</li><li>Beratung in Rechnungslegungsfragen</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="lg" id="zeichen">
+ <div class="wrap">
+  <div class="lgrid">
+   <div class="lstage rv" id="lstage"><canvas id="lc" aria-label="Das Zeichen: eine Guilloche-Rosette mit den Initialen ic"></canvas><span class="cap">Bewegen Sie die Maus: die Rosette verändert ihr Muster.</span></div>
+   <div class="rv">
+    <p class="lab">Das Zeichen</p>
+    <h2>Eine Rosette, <em>fälschungssicher.</em></h2>
+    <p style="color:#b9cdc2;margin-top:22px;max-width:31rem">Banknoten schützen sich mit Guillochen: feinen, ineinander verschlungenen Linien, die sich kaum nachmachen lassen. Unser Zeichen ist eine solche Rosette, in der Mitte die Initialen ic. Sie steht für das, was eine Revisionsstelle liefert: Echtheit, die man prüfen kann.</p>
+    <div class="parts">
+     <div><b>Linien</b><div><h4>Hunderte Kurven, eine Regel</h4><p>Wie eine Buchhaltung: viele Einträge, ein klares System.</p></div></div>
+     <div><b>Kreis</b><div><h4>Geschlossen und vollständig</h4><p>Nichts fehlt, nichts steht über.</p></div></div>
+     <div><b>ic</b><div><h4>Das Wasserzeichen</h4><p>Unsere Initialen im Zentrum: wer geprüft hat, ist erkennbar.</p></div></div>
+    </div>
+   </div>
+  </div>
+  <div class="lv rv">
+   <div style="background:var(--bg)"><canvas class="ros" data-c="#1f4d3a" data-k="7" data-mono="1"></canvas><b class="serif" style="font-size:1.6rem;color:var(--ink);font-weight:600">Interconsulta</b></div>
+   <div style="background:var(--paper)"><canvas class="ros" data-c="#b5673a" data-k="7" data-mono="1"></canvas></div>
+   <div style="background:var(--li)"><canvas class="ros" data-c="#1f4d3a" data-k="7" data-mono="1"></canvas></div>
+  </div>
+ </div>
+</section>
+
+<section id="ueber">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">Über uns</p><h2>Seit 1964 im <em>Umlauf.</em></h2></div><p>Der Name Interconsulta begleitet Zürcher Unternehmen seit 1964. Heute prüfen wir als wirtschaftlich unabhängige Revisionsgesellschaft die Abschlüsse von KMU, Stiftungen, Vereinen, Start-ups und Unternehmensgruppen.</p></div>
+  <div class="tl rv">
+   <div><span class="st">Erste Ausgabe</span><span class="y">1964</span><h4>Die Wurzeln</h4><p>Die Geschichte von Interconsulta beginnt in Zürich.</p></div>
+   <div><span class="st">Beglaubigt</span><span class="y">2009</span><h4>Die Zulassung</h4><p>Zulassung als Revisionsexperte durch die Eidgenössische Revisionsaufsichtsbehörde (RAB), Nr. 501691.</p></div>
+   <div><span class="st">Neue Serie</span><span class="y">2026</span><h4>Die Trennung</h4><p>Seit dem 1. Januar 2026 sind Treuhand und Revision wirtschaftlich und organisatorisch getrennt.</p></div>
+   <div><span class="st">Gültig</span><span class="y">Heute</span><h4>Unabhängig</h4><p>Weiterhin Zusammenarbeit mit der Interconsulta Treuhand AG, wirtschaftlich unabhängig.</p></div>
+  </div>
+  <div class="nums rv"><div><b>80+</b><span>Revisionskunden</span></div><div><b>2</b><span>zugelassene Revisionsexperten</span></div><div><b>501691</b><span>RAB-Zulassungsnummer</span></div><div><b>80+</b><span>Jahre gemeinsame Prüfungserfahrung</span></div></div>
+  <div class="who rv"><p class="lab">Für wen wir prüfen</p><div><ul class="chips"><li>KMU</li><li>Stiftungen</li><li>Vereine</li><li>Start-ups</li><li>Unternehmensgruppen</li><li>International tätige Unternehmen mit Sitz in der Schweiz</li><li>Privatkundinnen und Privatkunden in Beratungsmandaten</li></ul><p class="nt"><b>Drei Bereiche, klar abgegrenzt.</b> Betreffen Revision und Buchführung dasselbe Unternehmen, klären wir vorab mit Ihnen, was die Unabhängigkeitsvorschriften zulassen.</p></div></div>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">So arbeiten wir</p><h2>Vier Prüfmerkmale, <em>jedes Mal.</em></h2></div><p>Sie wissen bei jedem Schritt, wo Ihre Prüfung steht.</p></div>
+  <div class="steps">
+   <div class="rv"><span class="n">i</span><h4>Gespräch</h4><p>Wir klären, was Ihr Unternehmen braucht und was das Gesetz verlangt.</p></div>
+   <div class="rv"><span class="n">ii</span><h4>Planung</h4><p>Umfang, Termine und Ansprechpersonen, schriftlich festgehalten.</p></div>
+   <div class="rv"><span class="n">iii</span><h4>Prüfung</h4><p>Gründlich und risikoorientiert, mit kurzen Wegen zu Ihrem Team.</p></div>
+   <div class="rv"><span class="n">iv</span><h4>Bericht</h4><p>Ergebnis und Schlussbesprechung in klarer Sprache.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="team">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">Team</p><h2>Drei, für die wir <em>bürgen.</em></h2></div><p>Sie sprechen mit den Menschen, die Ihr Mandat betreuen.</p></div>
+  <div class="team">
+   <figure class="rv"><div class="ph"><img src="assets/team-1.webp" alt="Platzhalterbild für Claudio Piubel" loading="lazy" width="724" height="724"></div><figcaption><b>Claudio Piubel</b><span>Inhaber</span></figcaption></figure>
+   <figure class="rv"><div class="ph"><img src="assets/team-2.webp" alt="Platzhalterbild für Roland Auer" loading="lazy" width="724" height="724"></div><figcaption><b>Roland Auer</b><span>Revision</span></figcaption></figure>
+   <figure class="rv"><div class="ph"><img src="assets/team-3.webp" alt="Platzhalterbild für Claudia Angele" loading="lazy" width="724" height="724"></div><figcaption><b>Claudia Angele</b><span>Revision</span></figcaption></figure>
+  </div>
+  <p class="phn">Illustrative Platzhalterbilder. Die Fotos zeigen nicht die genannten Personen.</p>
+  <div class="tf rv"><div><b>3</b><span>qualifizierte Revisionsfachleute</span></div><div><b>2</b><span>zugelassene Revisionsexperten</span></div><div><b>80+</b><span>Jahre gemeinsame Prüfungserfahrung</span></div><p>Über den Juris Verbund haben wir Zugang zu qualifizierten Partnern, wenn ein Mandat zusätzliches Fachwissen verlangt.</p></div>
+ </div>
+</section>
+
+<section id="jobs" style="padding-top:30px">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lab">Jobs</p><h2>Echtes Talent <em>gesucht.</em></h2></div></div>
+  <div class="jobs rv"><p class="big">Spontanbewerbungen sind jederzeit willkommen.</p><div><p class="status">Zurzeit sind keine Stellen offen.</p><p>Erzählen Sie uns kurz, wer Sie sind und was Sie interessiert. Ob Revision, Rechnungswesen oder Beratung: Wir freuen uns auf Menschen, die genau hinschauen.</p><a class="btn" href="mailto:info@interconsulta.ch?subject=Spontanbewerbung">Spontanbewerbung schreiben →</a></div></div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wrap ctc">
+  <div class="rv"><p class="lab">Kontakt</p><h2>Ein Gespräch ist <em>Gold wert.</em></h2><p style="color:var(--mute);margin-top:22px;max-width:28rem">Rufen Sie an oder schreiben Sie uns. Wir melden uns persönlich, in der Regel innert eines Arbeitstags.</p></div>
+  <div class="cc rv">
+   <a href="tel:+41443603043"><span><small>Telefon</small><b>+41 44 360 30 43</b></span>→</a>
+   <a href="mailto:info@interconsulta.ch"><span><small>E-Mail</small><b>info@interconsulta.ch</b></span>→</a>
+   <div><span><small>Adresse</small><b>Waaggasse 5, CH-8001 Zürich</b></span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="band"><canvas id="band" aria-hidden="true"></canvas></div>
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="brand" href="#top"><canvas class="ros" data-c="#e8c3a6" data-k="7" data-mono="1"></canvas><span><b>Interconsulta</b><small style="color:#9fb6aa">Audit AG</small></span></a><p style="margin-top:18px">Revisionsstelle in Zürich seit 1964. Auf Augenhöhe. Mit Weitblick.</p></div>
+   <div><h5>Seiten</h5><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#zeichen">Das Zeichen</a></li><li><a href="#ueber">Über uns</a></li><li><a href="#team">Team</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+   <div><h5>Kontakt</h5><p>Interconsulta Audit AG<br>Waaggasse 5<br>CH-8001 Zürich<br><br><a href="tel:+41443603043">+41 44 360 30 43</a><br><a href="mailto:info@interconsulta.ch">info@interconsulta.ch</a></p></div>
+   <div><h5>Rechtliches</h5><p>Zugelassener Revisionsexperte RAB Nr. 501691<br>Mitglied Treuhand Suisse<br><br>Impressum und Datenschutz folgen vor der Veröffentlichung.</p><p style="margin-top:14px"><a href="#top">Nach oben ↑</a></p></div>
+  </div>
+  <div class="fwm" aria-hidden="true">Interconsulta</div>
+  <div class="fb"><span>© 2026 Interconsulta Audit AG</span><span>Prototyp Version 40 · nicht veröffentlicht · <a href="../uebersicht/">Alle Versionen</a></span></div>
+ </div>
+</footer>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+document.querySelectorAll('[data-micro]').forEach(m=>m.textContent=m.dataset.micro.repeat(12));
+// rosette drawer
+function rosette(cx,ctx,w,h,o){const {c,k=7,mono,ph=0,a=1}=o;const R=Math.min(w,h)/2*.94;ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);ctx.strokeStyle=c;ctx.globalAlpha=a;
+ const rings=mono?3:5;for(let r=0;r<rings;r++){const r0=R*(1-r*.14),amp=R*(.08+.03*r),n=k*(r+2);ctx.lineWidth=Math.max(.5,R/120);ctx.beginPath();
+  for(let s=0;s<=720;s++){const t=s/720*Math.PI*2;const rr=r0-amp*(1+Math.sin(n*t+ph*(r%2?1:-1)))*.5-amp*.4*(1+Math.cos((n+1)*t-ph));const x=rr*Math.cos(t),y=rr*Math.sin(t);s?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+  // second phase-shifted copy
+  ctx.globalAlpha=a*.55;ctx.beginPath();for(let s=0;s<=720;s++){const t=s/720*Math.PI*2;const rr=r0-amp*(1+Math.sin(n*t+Math.PI/n+ph))*.5-amp*.4*(1+Math.cos((n+1)*t+ph));const x=rr*Math.cos(t),y=rr*Math.sin(t);s?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.globalAlpha=a}
+ ctx.fillStyle=c;ctx.font=`600 ${R*.42}px "Bodoni Moda"`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ic',0,R*.02);ctx.restore()}
+function setup(cv){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]}
+function drawAll(){document.querySelectorAll('canvas.ros').forEach(cv=>{const[x,w,h]=setup(cv);rosette(cv,x,w,h,{c:cv.dataset.c,k:+cv.dataset.k,mono:cv.dataset.mono})})}
+// hero guilloche field
+const gc=document.getElementById('gc'),note=document.getElementById('note'),holo=document.getElementById('holo');let G,gw,gh,mx=.5,my=.5,tmx=.5,tmy=.5,T=0;
+function gsize(){[G,gw,gh]=setup(gc)}
+function field(){G.clearRect(0,0,gw,gh);const lines=34;const cx=gw*(.25+mx*.5),cy=gh*(.3+my*.4);
+ for(let i=0;i<lines;i++){G.beginPath();const base=gh*(i/(lines-1));const hue=i%3===0?'rgba(181,103,58,.30)':i%3===1?'rgba(31,77,58,.22)':'rgba(106,90,154,.22)';G.strokeStyle=hue;G.lineWidth=.8;
+  for(let x=0;x<=gw;x+=8){const dx=(x-cx)/gw,dy=(base-cy)/gh;const d=Math.sqrt(dx*dx+dy*dy);const y=base+Math.sin(x/gw*Math.PI*6+i*.5+T)*gh*.018+Math.sin(d*18-T*1.4)*gh*.03*Math.exp(-d*2.2);x?G.lineTo(x,y):G.moveTo(x,y)}G.stroke()}
+ // big rosette right
+ G.save();const R=Math.min(gw,gh)*.42;G.translate(gw*.76,gh*.52);G.lineWidth=.7;
+ for(let r=0;r<4;r++){G.strokeStyle=r%2?'rgba(181,103,58,.35)':'rgba(31,77,58,.28)';G.beginPath();const n=12+r*6,amp=R*(.1+r*.04),r0=R*(1-r*.17);
+  for(let s=0;s<=600;s++){const t=s/600*Math.PI*2;const rr=r0-amp*(1+Math.sin(n*t+T*(r%2?1:-1)+mx*4))*.5-amp*.5*(1+Math.cos((n-1)*t-T+my*4));const x=rr*Math.cos(t),y=rr*Math.sin(t);s?G.lineTo(x,y):G.moveTo(x,y)}G.stroke()}
+ G.restore()}
+let gvis=true,lvis=false;new IntersectionObserver(es=>es.forEach(e=>gvis=e.isIntersecting)).observe(document.getElementById('note'));new IntersectionObserver(es=>es.forEach(e=>lvis=e.isIntersecting)).observe(document.getElementById('lstage'));
+function gloop(){if(!gvis){requestAnimationFrame(gloop);return}mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;if(!RM)T+=.006;field();holo.style.setProperty('--h',(mx*360+T*40)+'deg');requestAnimationFrame(gloop)}
+note.addEventListener('pointermove',e=>{const r=note.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width;tmy=(e.clientY-r.top)/r.height;if(!RM&&matchMedia('(pointer:fine)').matches)note.style.transform=`perspective(1400px) rotateY(${(tmx-.5)*6}deg) rotateX(${-(tmy-.5)*5}deg)`});
+note.addEventListener('pointerleave',()=>{note.style.transform='';tmx=.5;tmy=.5});
+// logo stage
+const lc=document.getElementById('lc'),ls=document.getElementById('lstage');let L,lw,lh,lp=0,lt=0;
+function lsize(){[L,lw,lh]=setup(lc)}
+ls.addEventListener('pointermove',e=>{const r=ls.getBoundingClientRect();lt=((e.clientX-r.left)/r.width-.5)*6});
+function lloop(){if(!lvis){requestAnimationFrame(lloop);return}lp+=(lt-lp)*.05+(RM?0:.004);rosette(lc,L,lw,lh,{c:'#e8c3a6',k:7,ph:lp});requestAnimationFrame(lloop)}
+// footer band
+function band(){const[x,w,h]=setup(document.getElementById('band'));x.lineWidth=.8;for(let i=0;i<8;i++){x.strokeStyle=i%2?'rgba(232,195,166,.5)':'rgba(232,239,230,.35)';x.beginPath();for(let p=0;p<=w;p+=3){const y=h/2+Math.sin(p/26+i*.8)*h*.32*Math.sin(p/180+i);p?x.lineTo(p,y):x.moveTo(p,y)}x.stroke()}}
+document.fonts.ready.then(()=>{drawAll();gsize();lsize();band();requestAnimationFrame(gloop);requestAnimationFrame(lloop)});
+addEventListener('resize',()=>{drawAll();gsize();lsize();band()});
+</script>
+</body>
+</html>
