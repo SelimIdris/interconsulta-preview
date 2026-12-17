@@ -100,7 +100,7 @@ button { font: inherit; color: inherit; }
     <h1>Alle Versionen <span>auf einen Blick.</span></h1>
     <p class="top__p">Klicken Sie auf ein Bild, um die Version hier anzuschauen. Oben steht immer gross, welche Version gerade offen ist. Mit den Pfeiltasten blättern Sie zur nächsten.</p>
   </div>
-  <p class="top__count"><span data-total>28</span><small>Versionen bisher</small></p>
+  <p class="top__count"><span data-total>25</span><small>Versionen bisher</small></p>
 </header>
 
 <main><ol class="grid" data-grid></ol></main>
@@ -144,22 +144,19 @@ button { font: inherit; color: inherit; }
     { n: 19, path: '../v19/', t: 'Wir kennen das Gelände', d: 'Lebendige Höhenlinien, die auf die Maus reagieren. Chronik als Höhenprofil.', badge: 'Neu', g: 2 },
     { n: 20, path: '../v20/', t: 'Alles im Kasten', d: 'Kachel-Raster mit Zürcher Uhr, Fristen-Rechner und aufklappbaren Leistungen.', badge: 'Neu', g: 2 },
     { n: 21, path: '../v21/', t: 'Gross genug, klein genug', d: 'Auftritt wie eine grosse Gesellschaft, mit Revisionspflicht-Check zum Ausprobieren.', badge: 'Neu', g: 2 },
-    { n: 22, path: '../v22/', t: 'Revision. Ohne Umschweife.', d: 'Gelb und Schwarz, roh und laut. Eigener Mauszeiger, drehendes Siegel.', badge: 'Neu', g: 2 },
     { n: 23, path: '../v23/', t: 'Auf die Minute', d: 'Weinrot und Knochenweiss. Echte Zürcher Uhrzeit, Termin per Uhrzeiger wählen.', badge: 'Neu', g: 2 },
     { n: 24, path: '../v24/', t: 'Schwarz auf weiss', d: 'Ein Brief, der sich entfaltet. Abschnitte klappen auf, Kontakt wird zum Umschlag.', badge: 'Neu', g: 2 },
     { n: 25, path: '../v25/', t: 'Jedes Detail zählt', d: 'Mosaik aus farbigen Steinen, die zu «ic» werden. 63 Jahre als Steinfeld.', badge: 'Neu', g: 2 },
     { n: 26, path: '../v26/', t: 'Das Magazin', d: 'Titelseite wie eine Zeitschrift, Spalten, Fussnoten und ein Zitat, das sich beim Lesen füllt.', badge: 'Neu', g: 2 },
     { n: 27, path: '../v27/', t: 'Wir bringen es in Ordnung', d: 'Himmelblau und Tomatenrot. Begriffe zum Werfen, ein Knopf räumt alles auf.', badge: 'Neu', g: 2 },
-    { n: 28, path: '../v28/', t: 'Nächster Halt: Klarheit', d: 'Nachtzug unter dem Mond, Abfahrtstafel für die Leistungen, Kontakt als Billett.', badge: 'Neu', g: 2 },
     { n: 29, path: '../v29/', t: 'Durchsichtig', d: 'Mattglas, das beim Scrollen klar wird. Weiche Farbwolken, Glas-Karten.', badge: 'Neu', g: 2 },
-    { n: 30, path: '../v30/', t: 'Prüfung läuft', d: 'Terminal in Bernstein. Befehlsfenster mit ⌘K, Prüflauf und Chronik als Logbuch.', badge: 'Neu', g: 2 },
   ];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const two = (n) => String(n).padStart(2, '0');
   $('[data-total]').textContent = V.length;
 
-  $('[data-grid]').innerHTML = V.map((v) => (v.n === 16 ? `<li class="sep"><span>Neue Runde</span><b>Version 16 bis 30</b><p>Fünfzehn ganz verschiedene Richtungen, jede mit eigenen Farben, Schriften und Spielereien.</p></li>` : v.n === 1 ? `<li class="sep"><span>Erste Runde</span><b>Version 1 bis 15</b><p>Ohne Version 4 und 11.</p></li>` : '') + `
+  $('[data-grid]').innerHTML = V.map((v) => (v.n === 16 ? `<li class="sep"><span>Neue Runde</span><b>Version 16 bis 29</b><p>Zwölf ganz verschiedene Richtungen, jede mit eigenen Farben, Schriften und Spielereien.</p></li>` : v.n === 1 ? `<li class="sep"><span>Erste Runde</span><b>Version 1 bis 15</b><p>Ohne Version 4 und 11.</p></li>` : '') + `
     <li class="card">
       <button class="card__open" type="button" data-open="${v.n}" aria-label="Version ${v.n} anschauen: ${esc(v.t)}">
         <img class="card__img" src="bilder/v${v.n}.webp" alt="" width="960" height="600" loading="${v.n < 7 ? 'eager' : 'lazy'}" decoding="async">
